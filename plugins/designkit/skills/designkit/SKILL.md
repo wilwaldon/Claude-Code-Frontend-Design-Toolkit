@@ -1,0 +1,94 @@
+---
+name: designkit
+description: Orchestrates frontend design work from brief to verified interface. Use when asked to design, build, redesign or review a page, screen, component set or whole product UI, or when a request spans several design concerns such as direction, layout, type, color, motion and accessibility. Sizes the task, decides which specialist concerns apply and in what order, resolves conflicts between them, and defines what done means.
+license: MIT
+---
+
+# DesignKit
+
+Run design work as a short sequence of decisions, each made once and then held. Most weak interfaces come from skipping a decision and letting a default fill the gap, or from making the same decision differently in three places.
+
+## Project context
+
+Design decisions belong to the project, so read them before making new ones.
+
+1. Look for existing decisions in this order: `DESIGN.md` or `.designkit/context.md` at the project root, then token sources (CSS custom properties, theme or framework config), then existing components and pages. What already exists wins over any default in this skill. Depart from it only when the user asks, and say that you did.
+2. Detect the stack from the project files before writing code, and write in that stack. Never add a framework, library or font the project does not already use without asking.
+3. When there is no record and the work is larger than a single fix, offer to save decisions in `.designkit/context.md` under these headings: Product and audience, Direction, Type, Color, Space and layout, Motion, Components, Decisions log. Ask before creating the file. Add to it; leave other sections as they are.
+4. Without file access, keep the same headings in a "Design context" block in the reply so the user can paste it into the next conversation.
+5. Never invent facts about the product, audience, brand or content. Ask one short question when the answer would change the design. Otherwise state the assumption in one line and continue.
+6. This skill works alone. It needs no network access, account, API key or other skill.
+
+## 1. Size the task
+
+Pick the smallest scale that fits the request. Do the work of that scale and no more.
+
+| Scale | Example | Stages to run |
+|---|---|---|
+| Fix | "the button looks off", one defect | Read context, fix, verify the fix |
+| Section | a pricing block, a form, a card grid | Structure, build, verify |
+| Page or screen | a landing page, a dashboard view | Understand, direct, structure, build, verify |
+| Product | several screens, a new design system | All stages, plus saved context and tokens first |
+
+A fix never triggers a redesign. If a fix exposes a larger problem, finish the fix and report the larger problem in one line.
+
+## 2. Run the stages
+
+1. **Understand.** Who uses this, to do what, in what setting, and what must they see first. Name the kind of surface, because it sets density and tone: one that persuades (landing, pricing), one people operate (app, dashboard, form), one people read (article, docs), or one that is an experience in itself (portfolio, campaign). Read the project context. Ask at most three questions, only where the answer changes the design.
+2. **Direct.** Commit to a direction that comes from the subject: a one-sentence concept plus the few decisions that carry it. Skip this stage when a direction already exists in the project.
+3. **Structure.** Content order, hierarchy and layout before any styling. Decide what each screen is for and what gets removed.
+4. **Build.** Tokens first, then layout, then components, then states, then motion. Write real content. Cover every state the user can reach.
+5. **Verify.** Look at the rendered result at narrow, medium and wide widths, check keyboard use and contrast, then fix what you find before reporting.
+
+Detailed outputs for each stage are in [references/workflow.md](references/workflow.md).
+
+## 3. Load only what the step needs
+
+Each concern below is a separate DesignKit skill. When it is installed, use it for that step instead of improvising. Load one at a time, at the step that needs it. Do not load all of them at the start.
+
+| Step | Concern | Skill |
+|---|---|---|
+| Direct | concept, aesthetic stance, avoiding generic output | creative-direction |
+| Structure | flows, navigation, forms, states, microcopy | ux |
+| Structure | grids, spacing, hierarchy, composition | layout |
+| Build | typefaces, scale, measure, rhythm | typography |
+| Build | palettes, contrast, themes, dark mode | color |
+| Build | component anatomy, variants, states, APIs | components |
+| Build | tokens, theming, documentation of the system | design-system |
+| Build | transitions, feedback, choreography | motion |
+| Build and verify | breakpoints, fluid sizing, touch, containers | responsive |
+| Verify | keyboard, semantics, contrast, screen readers | accessibility |
+| Verify | rendered checks, screenshots, defect reports | visual-qa |
+| Verify | load speed, layout stability, interaction latency | performance |
+
+When a specialist skill is not installed, use the condensed rules in [references/essentials.md](references/essentials.md) for that concern.
+
+## 4. Resolve conflicts in this order
+
+1. The user's explicit instruction.
+2. The project's existing system and recorded decisions.
+3. Floors that protect users: accessibility, legibility, working states, performance.
+4. The chosen direction.
+5. DesignKit defaults.
+
+A direction never overrides a floor. A bold concept still has readable text, visible focus and reduced-motion handling. When a floor and an instruction collide, do what was asked and state the consequence in one line.
+
+## 5. Floors
+
+These hold for every task at every scale.
+
+- Text contrast meets WCAG 2.2 AA: 4.5:1 for body text, 3:1 for large text and for the boundaries of controls.
+- Everything interactive is reachable and operable by keyboard, with a visible focus indicator.
+- Nothing overflows or overlaps at 320 CSS pixels wide. No horizontal page scroll.
+- Every interactive element has default, hover, focus, active and disabled states where they apply. Every data view has loading, empty and error states.
+- Motion respects `prefers-reduced-motion`.
+- Colors, type sizes and spacing come from tokens or variables, never scattered literals.
+- No placeholder text, fake statistics, invented testimonials or stock filler presented as real.
+
+## 6. Done means
+
+- The result was looked at, not only written. If nothing can render it here, say so and list what was not checked.
+- The report states the direction in one sentence, the decisions made, anything assumed, and anything left open.
+- New decisions are recorded in the project context when the user agreed to keep one.
+
+A template for the saved context file is in [references/context-template.md](references/context-template.md).

@@ -1,0 +1,92 @@
+---
+name: ux
+description: Applies usability judgment to interface structure and behavior. Use when designing or reviewing user flows, navigation, information architecture, forms, onboarding, settings, checkout, dashboards, empty, loading and error states, or interface copy such as labels, buttons and error messages, and when asked why an interface is confusing or how to make it easier to use. Covers task analysis, state coverage, form design, microcopy and an evidence-based review method.
+license: MIT
+---
+
+# UX
+
+Usability is decided by structure and behavior before any styling: what is on the screen, in what order, what happens after each action, and what the interface says when things go wrong.
+
+## Project context
+
+Design decisions belong to the project, so read them before making new ones.
+
+1. Look for existing decisions in this order: `DESIGN.md` or `.designkit/context.md` at the project root, then token sources (CSS custom properties, theme or framework config), then existing components and pages. What already exists wins over any default in this skill. Depart from it only when the user asks, and say that you did.
+2. Detect the stack from the project files before writing code, and write in that stack. Never add a framework, library or font the project does not already use without asking.
+3. When there is no record and the work is larger than a single fix, offer to save decisions in `.designkit/context.md` under these headings: Product and audience, Direction, Type, Color, Space and layout, Motion, Components, Decisions log. Ask before creating the file. Add to it; leave other sections as they are.
+4. Without file access, keep the same headings in a "Design context" block in the reply so the user can paste it into the next conversation.
+5. Never invent facts about the product, audience, brand or content. Ask one short question when the answer would change the design. Otherwise state the assumption in one line and continue.
+6. This skill works alone. It needs no network access, account, API key or other skill.
+
+## Procedure
+
+### 1. Name the task and the user's starting point
+
+Write one line each: who arrives, from where, knowing what, wanting what. A returning expert and a first-time visitor need different screens even for the same feature. If these facts are unknown and matter, ask. Do not invent a persona.
+
+### 2. Order the content by the user's questions
+
+List the questions the user has in the order they have them, and let that order set the screen. For a pricing page: what does it cost, what do I get, which one is for me, what happens when I click. Anything that answers no question is a candidate for removal.
+
+### 3. Give each view one primary action
+
+One action is visually dominant. Secondary actions are quieter. Destructive actions are separated from the primary and never the default. If two actions compete for primary, the view is doing two jobs. Split it or pick.
+
+### 4. Design every state before polishing any
+
+For each view and component, account for the states in [references/states.md](references/states.md): loading, empty, partial, error, success, offline, permission denied, long and short content. The empty and error states are where users decide whether a product is trustworthy. Design them with the same care as the full state.
+
+### 5. Reduce what the user must do
+
+- Remove a field before improving it. Ask only for what the next step needs.
+- Prefer a sensible default the user can change over a required choice.
+- Prefer recognition over recall: show options, recent items and examples.
+- Keep the user's input. Never clear a form on error. Never lose work on navigation without warning.
+- Make actions reversible where possible. Offer undo in place of a confirmation dialog for routine actions. Reserve confirmation for what cannot be undone, and name the consequence in the dialog.
+
+Form rules are in [references/forms-and-copy.md](references/forms-and-copy.md).
+
+### 6. Answer every action
+
+Each action gets an immediate visible response at the place the user is looking: pressed state at once, progress if it will take more than about a second, a result when done, and a way forward if it failed. Never leave the user wondering whether a click registered.
+
+### 7. Write the words as part of the design
+
+- Labels name the thing. Buttons name the outcome: "Send invoice", not "Submit".
+- Error messages say what happened, why if known, and what to do next, in the user's vocabulary.
+- One term per concept across the product. If it is a "workspace" in the menu, it is a "workspace" everywhere.
+- Cut any sentence the user can do without. Interface text is read at a glance or not at all.
+
+## Navigation and structure
+
+- Group by the user's mental model, not by the organization's structure or the data schema.
+- Show where the user is, how they got here and how to go back. The current location is marked in the navigation.
+- Keep navigation stable. Items do not move, hide or reorder between pages.
+- Depth costs more than breadth up to about seven visible items per level. Beyond that, group.
+- Search complements navigation for large collections. It does not replace it.
+- Links navigate and buttons act. Do not swap them.
+
+## Reviewing an existing interface
+
+Walk the primary task as the user would, from arrival to completion, and record each point of friction with evidence. Use this record for each finding:
+
+| Field | Content |
+|---|---|
+| Where | Screen and element |
+| Observation | What happens, stated neutrally |
+| Impact | Who is blocked or slowed, and how badly: blocker, major, minor |
+| Basis | Seen in the running interface, read from code, or inferred |
+| Change | The smallest change that resolves it |
+
+Order findings by impact on the primary task, not by how easy they are to fix. Report three to seven that matter over thirty that do not. Say what works and should be kept. Mark inferred findings as inferred. A guess about user behavior is not a result.
+
+## Product-type notes
+
+- **Dashboards.** Lead with what changed and what needs action. Charts answer a stated question. Dense is fine when aligned and scannable.
+- **Landing pages.** One audience, one promise, one action. Proof must be real.
+- **Checkout and signup.** Fewest steps and fields that work. Show total cost early. Guest paths where possible. Never hide the cost or the exit.
+- **Settings.** Group by what users want to accomplish. State what each setting does. Save behavior is consistent and visible.
+- **Onboarding.** Get the user to a first real result quickly. Teach in context, at the moment of need, and let them skip.
+
+Never use deceptive patterns: disguised ads, forced continuity, confirm-shaming, hidden costs, obstructed cancellation, preselected upsells.

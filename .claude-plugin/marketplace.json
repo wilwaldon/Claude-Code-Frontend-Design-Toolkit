@@ -3,12 +3,16 @@
   "owner": {
     "name": "Wil Waldon"
   },
+  "metadata": {
+    "description": "Free, open-source frontend design plugins for Claude."
+  },
   "plugins": [
     {
       "name": "designkit",
       "source": "./plugins/designkit",
-      "description": "Free frontend design workflows",
-      "version": "0.1.0"
+      "description": "Modular frontend design skills: creative direction, UX, typography, color, layout, components, motion, responsive, accessibility, visual QA, performance and design systems. Skill-only, no network, no telemetry.",
+      "category": "design",
+      "tags": ["design", "frontend", "ui", "ux", "accessibility", "design-system"]
     }
   ]
 }

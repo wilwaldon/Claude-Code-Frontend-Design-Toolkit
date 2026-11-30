@@ -29,7 +29,7 @@ const LIMITS = {
 };
 const FRONTMATTER_KEYS = new Set(['name', 'description', 'license']); // portable subset only
 const PLUGIN_KEYS = new Set([
-  'name', 'displayName', 'version', 'description', 'author', 'homepage', 'repository', 'license', 'keywords',
+  'name', 'version', 'description', 'author', 'homepage', 'repository', 'license', 'keywords',
 ]);
 const RESERVED_NAME_PARTS = ['anthropic', 'claude'];
 const ALLOWED_PLUGIN_EXT = new Set(['.md', '.json']);

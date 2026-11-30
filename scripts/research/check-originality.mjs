@@ -34,14 +34,19 @@ const SKIP_DIR = /[\\/](\.git|node_modules|dist|build|\.next|vendor)[\\/]/;
 const SKIP_FILE = /(^|[\\/])(licen[sc]e|copying|notice|code_of_conduct|package-lock|pnpm-lock|yarn\.lock)/i;
 
 const words = (text) => text.toLowerCase().replace(/[^a-z0-9\s]+/g, ' ').split(/\s+/).filter(Boolean);
+// Prose only: fenced code is syntax, and number runs (scales, ratios) are facts. Neither is expression.
+const prose = (text) => text.replace(/```[\s\S]*?```/g, ' ').replace(/`[^`\n]*`/g, ' ');
+const isProse = (shingle) => shingle.filter((w) => /^[a-z]{2,}$/.test(w)).length >= shingle.length - 1;
 
 // Index every N-word shingle of the plugin text.
 const index = new Map(); // shingle -> "file"
 for (const f of walk(pluginRoot)) {
   if (extname(f.path) !== '.md') continue;
-  const w = words(readFileSync(f.path, 'utf8'));
+  const w = words(prose(readFileSync(f.path, 'utf8')));
   for (let i = 0; i + N <= w.length; i++) {
-    const key = w.slice(i, i + N).join(' ');
+    const sh = w.slice(i, i + N);
+    if (!isProse(sh)) continue;
+    const key = sh.join(' ');
     if (!index.has(key)) index.set(key, rel(f.path));
   }
 }
