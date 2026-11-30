@@ -49,7 +49,7 @@ Name the parts: for example container, label, icon, control, helper text, error 
 
 ### 5. Cover every state
 
-Design and implement default, hover, focus-visible, active, disabled, loading, selected or current, invalid and read-only wherever they apply. Add the content cases: longest text, shortest text, missing optional parts, overflow behavior. The full matrix and a checklist per component type are in [references/contracts.md](references/contracts.md).
+Design and implement default, hover, focus-visible, active, disabled, loading, selected or current, invalid and read-only wherever they apply. Add the content cases: longest text, shortest text, missing optional parts, overflow behavior. Before building or reviewing a button, input, select, dialog, tabs, tooltip, card, table, toast or navigation component, read its section in [references/contracts.md](references/contracts.md).
 
 ### 6. Shape the interface
 
@@ -87,3 +87,11 @@ Each interactive pattern has expected keyboard behavior, roles and names. Follow
 - Works with keyboard only, and has correct role and name.
 - Holds up with the longest and shortest plausible content, in every theme.
 - No literal style values.
+
+## Reference files
+
+These files hold detail that this file leaves out on purpose. When a trigger below matches the work in front of you, read that file before doing that part. Skip the ones whose trigger does not apply.
+
+| File | Read it when |
+|---|---|
+| [contracts.md](references/contracts.md) | You are building or reviewing a specific component type. It gives that type's anatomy, states, keyboard behavior and common mistakes, plus the state matrix to fill in for a new component. |

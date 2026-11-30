@@ -59,7 +59,7 @@ Three levels, matching how Agent Skills load:
 
 1. **Always in context: descriptions.** Thirteen descriptions, each under 1,024 characters. This is the only fixed cost. Descriptions name the user's own words for the task so the right skill triggers.
 2. **Loaded on trigger: SKILL.md.** A procedure with decision rules and thresholds, under 150 lines. Enough to do the common case without opening anything else.
-3. **Loaded on demand: one reference file.** Worked examples, tables, checklists, snippets. SKILL.md links each reference at the step where it is needed, so a model reads only the one that step calls for.
+3. **Loaded on demand: one reference file.** Worked examples, tables, checklists, snippets. SKILL.md tells the model to read a reference at the step where it is needed, with a concrete trigger ("Before building a form, read ..."), and ends with a "Reference files" table of triggers. This wording was changed in 0.2.1: with passive pointers, no reference was opened in sixteen benchmark runs. Whether the triggers work is not yet measured.
 
 The orchestrator tells the model to load one specialist at the step that needs it and not to load them all up front.
 

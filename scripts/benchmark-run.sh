@@ -42,7 +42,10 @@ plugin_args=()
 if [ "$cond" = "with" ]; then
   p="$repo_root/plugins/designkit"
   case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) p="$(cygpath -m "$p")" ;; esac
-  plugin_args=(--plugin-dir "$p")
+  # --add-dir lets the model read the skill's reference files. The plugin lives outside the run
+  # directory here, and a headless session denies reads outside its working directories. An
+  # installed plugin does not have this problem. (Added after pilot 2; not yet exercised by a run.)
+  plugin_args=(--plugin-dir "$p" --add-dir "$p")
 fi
 
 meta="$runs/$id/$cond-$n.meta.txt"

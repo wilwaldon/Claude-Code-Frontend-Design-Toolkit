@@ -47,7 +47,7 @@ For a small fix, a reduced sweep is fine: the affected view at narrow, medium an
 
 ### 3. Read each screenshot systematically
 
-Do not glance and approve. Scan in a fixed order: edges, then structure, then text, then details. The full list of defect types and what each looks like is in [references/reading-screenshots.md](references/reading-screenshots.md). In brief:
+Do not glance and approve. Scan in a fixed order: edges, then structure, then text, then details. Before reviewing the first screenshot, read [references/reading-screenshots.md](references/reading-screenshots.md). It lists each defect type, what it looks like, its usual cause and how to confirm it. In brief:
 
 1. **Edges.** Anything cut off, touching the viewport edge, or causing horizontal scroll.
 2. **Overlap.** Elements on top of each other, text over text, sticky elements covering content.
@@ -71,7 +71,7 @@ A screenshot suggests a defect. A measurement confirms it. When the tool can run
 - Contrast: compute the ratio from computed foreground and background colors.
 - Target size: read bounding rectangles of interactive elements.
 
-Measurement snippets are in [references/measurements.md](references/measurements.md). Also read the console for errors and failed requests. A missing font or image explains many visual defects.
+When the tool can run script in the page, read [references/measurements.md](references/measurements.md) and use its snippets instead of writing new ones. Also read the console for errors and failed requests. A missing font or image explains many visual defects.
 
 ### 5. Record findings
 
@@ -101,3 +101,12 @@ When nothing can render the page, reason through the same checklist against the 
 ### 8. Report coverage
 
 End with what was checked and what was not: widths, states, themes, tools used, and anything that could not be reached, such as views behind sign-in. "Verified" means it was seen. Otherwise say "not verified".
+
+## Reference files
+
+These files hold detail that this file leaves out on purpose. When a trigger below matches the work in front of you, read that file before doing that part. Skip the ones whose trigger does not apply.
+
+| File | Read it when |
+|---|---|
+| [reading-screenshots.md](references/reading-screenshots.md) | You have a rendered page or screenshot to review. |
+| [measurements.md](references/measurements.md) | A browser tool that can evaluate script is available and you need to confirm overflow, clipping, overlap, alignment, contrast, target size, fonts or images. |

@@ -71,7 +71,7 @@ A small window on a desktop has a mouse. A large tablet has fingers. Detect capa
 
 ### 6. Adapt the hard components deliberately
 
-Navigation, tables, forms, images and modals each need a chosen strategy. Options and trade-offs are in [references/patterns.md](references/patterns.md).
+Navigation, tables, forms, images and modals each need a chosen strategy. Before adapting any of these, read its section in [references/patterns.md](references/patterns.md) and choose one strategy.
 
 ### 7. Verify at real widths
 
@@ -95,3 +95,11 @@ Check at 320, about 375, about 768, about 1024, 1280 or 1440, and at least one w
 - All functionality is reachable by touch, by mouse and by keyboard.
 - Layout holds at 200 percent zoom and with larger default font size.
 - Components behave when placed in a narrow container on a wide screen.
+
+## Reference files
+
+These files hold detail that this file leaves out on purpose. When a trigger below matches the work in front of you, read that file before doing that part. Skip the ones whose trigger does not apply.
+
+| File | Read it when |
+|---|---|
+| [patterns.md](references/patterns.md) | The page contains navigation with more than a few items, a data table, a form, responsive images, a dialog or a dashboard that must work on a narrow screen. |

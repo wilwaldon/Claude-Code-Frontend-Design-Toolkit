@@ -78,7 +78,7 @@ Different checks need different evidence. Do not claim more than was checked.
 | Rendered page with a browser tool | Computed results | Contrast from computed colors, focus order by tabbing, visible focus, reflow at 320 px, zoom, target sizes, accessible names from the accessibility tree |
 | A person with assistive technology | Actual experience | Whether a screen reader flow makes sense, whether announcements are timely, cognitive load |
 
-Automated checks find perhaps a third to a half of issues. Passing them is not conformance. State which levels were performed. The detailed checklist by level is in [references/checklist.md](references/checklist.md).
+Automated checks find perhaps a third to a half of issues. Passing them is not conformance. State which levels were performed. Before auditing a page or signing off new UI, read [references/checklist.md](references/checklist.md) and work through the level your tools allow.
 
 ### 6. Report findings with evidence
 
@@ -90,7 +90,7 @@ Fix at the source: the component, not each use of it. After fixing, repeat the c
 
 ## Common patterns
 
-Keyboard and ARIA expectations for dialogs, menus, tabs, disclosures, comboboxes and other widgets are summarized in [references/patterns.md](references/patterns.md).
+Before building or reviewing a dialog, menu, tabs, disclosure, combobox, tooltip, carousel or any other custom widget, read [references/patterns.md](references/patterns.md) for its expected roles, states and keys.
 
 ## Rules
 
@@ -100,3 +100,12 @@ Keyboard and ARIA expectations for dialogs, menus, tabs, disclosures, comboboxes
 - Do not add `role="button"` to a link or a `div` when a `button` would do.
 - Do not hide content from assistive technology that sighted users can see and need, or the reverse.
 - Do not rely on an overlay or widget that claims to make a site accessible automatically.
+
+## Reference files
+
+These files hold detail that this file leaves out on purpose. When a trigger below matches the work in front of you, read that file before doing that part. Skip the ones whose trigger does not apply.
+
+| File | Read it when |
+|---|---|
+| [checklist.md](references/checklist.md) | You are auditing a page, or about to report that new UI is accessible. It lists what to check at each evidence level, with WCAG criterion numbers, and the coverage statement to end with. |
+| [patterns.md](references/patterns.md) | The work includes a custom interactive widget or any focus management. It gives the role, state and keyboard contract for each widget. |

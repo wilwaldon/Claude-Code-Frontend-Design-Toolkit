@@ -53,7 +53,7 @@ Keyboard-initiated actions and anything a power user repeats should feel instant
 | Large or full-screen change | 300 to 500 ms | ease-in-out |
 | Expressive, once | Up to about 800 ms | authored curve or spring |
 
-Rules behind the table: duration grows with distance travelled and size of the element, and shrinks with frequency of use. Entering elements decelerate into place. Elements moving from one point to another on screen accelerate and decelerate. Exits are quicker than entrances because the user has already decided. Linear easing is for continuous things such as spinners and progress, not for movement. Reasoning, curves and springs are in [references/timing.md](references/timing.md).
+Rules behind the table: duration grows with distance travelled and size of the element, and shrinks with frequency of use. Entering elements decelerate into place. Elements moving from one point to another on screen accelerate and decelerate. Exits are quicker than entrances because the user has already decided. Linear easing is for continuous things such as spinners and progress, not for movement. Before writing motion tokens, a spring, a stagger, a loading indicator or a scroll-linked effect, read [references/timing.md](references/timing.md).
 
 ### 4. Choreograph by subtraction
 
@@ -77,7 +77,7 @@ CSS transitions handle retargeting by default. Keyframe animations do not. Prefe
 
 ### 6. Handle reduced motion
 
-Under `prefers-reduced-motion: reduce`, remove movement and keep information. Replace large translations, scaling, parallax and zooming with a short opacity change or an instant change. Keep feedback that carries meaning, such as progress and state changes. Do not simply set every duration to zero if that would leave a state change unexplained. The replacement for each motion type is in [references/reduced-motion-and-performance.md](references/reduced-motion-and-performance.md).
+Under `prefers-reduced-motion: reduce`, remove movement and keep information. Replace large translations, scaling, parallax and zooming with a short opacity change or an instant change. Keep feedback that carries meaning, such as progress and state changes. Do not simply set every duration to zero if that would leave a state change unexplained. Before finishing any work that adds or changes animation, read [references/reduced-motion-and-performance.md](references/reduced-motion-and-performance.md) and apply the replacement for each motion type you used.
 
 ### 7. Use the platform first
 
@@ -106,3 +106,12 @@ Count and judge. Report: number of distinct durations and easings (aim for three
 - Rapid repeated input does not break or queue anything.
 - Reduced-motion mode loses movement but no information.
 - No dropped frames on a mid-range device, or the claim is marked unverified.
+
+## Reference files
+
+These files hold detail that this file leaves out on purpose. When a trigger below matches the work in front of you, read that file before doing that part. Skip the ones whose trigger does not apply.
+
+| File | Read it when |
+|---|---|
+| [timing.md](references/timing.md) | You are choosing durations or easings beyond the table above, or adding springs, stagger, loading states, scroll-linked motion or shared-element transitions. |
+| [reduced-motion-and-performance.md](references/reduced-motion-and-performance.md) | You added or changed any animation, or an animation stutters. It has the reduced-motion replacement table, the property cost guide and a symptom-to-cause table. |

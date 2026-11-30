@@ -2,7 +2,7 @@
 
 Free, open-source frontend design skills for Claude. One orchestrator and twelve specialists that load only when the task needs them.
 
-**Status: development preview (0.2.0).** Not yet released. Licensing review and benchmark runs are still in progress.
+**Status: development preview (0.2.1).** Not yet released. Licensing review and benchmark runs are still in progress.
 
 ## What it does
 

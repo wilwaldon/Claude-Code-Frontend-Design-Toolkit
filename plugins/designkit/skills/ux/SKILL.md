@@ -35,7 +35,7 @@ One action is visually dominant. Secondary actions are quieter. Destructive acti
 
 ### 4. Design every state before polishing any
 
-For each view and component, account for the states in [references/states.md](references/states.md): loading, empty, partial, error, success, offline, permission denied, long and short content. The empty and error states are where users decide whether a product is trustworthy. Design them with the same care as the full state.
+For each view and component, account for loading, empty, partial, error, success, offline, permission denied, and long and short content. Before building any view that loads or lists data, read [references/states.md](references/states.md). The empty and error states are where users decide whether a product is trustworthy. Design them with the same care as the full state.
 
 ### 5. Reduce what the user must do
 
@@ -45,7 +45,7 @@ For each view and component, account for the states in [references/states.md](re
 - Keep the user's input. Never clear a form on error. Never lose work on navigation without warning.
 - Make actions reversible where possible. Offer undo in place of a confirmation dialog for routine actions. Reserve confirmation for what cannot be undone, and name the consequence in the dialog.
 
-Form rules are in [references/forms-and-copy.md](references/forms-and-copy.md).
+Before building or reviewing a form, or writing button labels, error messages or empty-state text, read [references/forms-and-copy.md](references/forms-and-copy.md).
 
 ### 6. Answer every action
 
@@ -90,3 +90,12 @@ Order findings by impact on the primary task, not by how easy they are to fix. R
 - **Onboarding.** Get the user to a first real result quickly. Teach in context, at the moment of need, and let them skip.
 
 Never use deceptive patterns: disguised ads, forced continuity, confirm-shaming, hidden costs, obstructed cancellation, preselected upsells.
+
+## Reference files
+
+These files hold detail that this file leaves out on purpose. When a trigger below matches the work in front of you, read that file before doing that part. Skip the ones whose trigger does not apply.
+
+| File | Read it when |
+|---|---|
+| [states.md](references/states.md) | The view loads, lists or saves data, or includes a destructive action. It says what the user needs in each state and the usual failure. |
+| [forms-and-copy.md](references/forms-and-copy.md) | The work includes a form, validation, or interface text such as labels, buttons, errors and empty states. |

@@ -71,7 +71,7 @@ Applications can carry more script, but the first route still needs to show some
 
 ### 5. Diagnose by metric
 
-When a metric is poor, work the causes for that metric in order of likelihood. The cause lists, checks and fixes for LCP, CLS and INP, with long lists and third-party scripts, are in [references/diagnosis.md](references/diagnosis.md).
+When a metric is poor, work the causes for that metric in order of likelihood. Before diagnosing a slow page or a poor metric, read [references/diagnosis.md](references/diagnosis.md). It lists causes, checks and fixes for LCP, CLS and INP, and for script weight, images, long lists and third-party scripts.
 
 ### 6. Fix in order of impact
 
@@ -95,3 +95,11 @@ Suggest a guard the project can maintain: a size budget in the existing build, a
 ## Reporting
 
 State the evidence type, the conditions (device profile, network, page), the numbers before and after, what was changed, and what was not measured. A recommendation with no measurement behind it is labelled as a likely improvement, not a result.
+
+## Reference files
+
+These files hold detail that this file leaves out on purpose. When a trigger below matches the work in front of you, read that file before doing that part. Skip the ones whose trigger does not apply.
+
+| File | Read it when |
+|---|---|
+| [diagnosis.md](references/diagnosis.md) | A page is reported as slow, a metric is poor, or you are reviewing a page for performance. |

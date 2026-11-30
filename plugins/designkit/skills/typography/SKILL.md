@@ -39,7 +39,7 @@ Use a small set of named steps. Six to eight sizes cover almost every interface.
 - Sizes in `rem`, so user font settings are respected.
 - Large headings may scale fluidly between a minimum and maximum. Body text should not shrink with the viewport.
 
-Construction steps and a worked example are in [references/scale-and-rhythm.md](references/scale-and-rhythm.md).
+Before defining a type scale or fluid sizes, read [references/scale-and-rhythm.md](references/scale-and-rhythm.md).
 
 ### 3. Set measure, leading and tracking
 
@@ -75,7 +75,7 @@ Hierarchy comes from size, weight, color and space, usually in that order of str
 
 ### 6. Load fonts without harm
 
-Rules for loading, fallback matching and variable fonts are in [references/font-loading.md](references/font-loading.md). In short: self-host or use what the project has, subset, preload only the critical file, use `font-display: swap` or `optional`, and tune a fallback so the swap does not shift layout.
+Before adding, changing or loading a web font, read [references/font-loading.md](references/font-loading.md). In short: self-host or use what the project has, subset, preload only the critical file, use `font-display: swap` or `optional`, and tune a fallback so the swap does not shift layout.
 
 ## Checks before finishing
 
@@ -85,3 +85,12 @@ Rules for loading, fallback matching and variable fonts are in [references/font-
 - Numbers in tables align.
 - Headings are in order and each belongs visibly to its content.
 - Text passes contrast, including muted text and text over images.
+
+## Reference files
+
+These files hold detail that this file leaves out on purpose. When a trigger below matches the work in front of you, read that file before doing that part. Skip the ones whose trigger does not apply.
+
+| File | Read it when |
+|---|---|
+| [scale-and-rhythm.md](references/scale-and-rhythm.md) | You are creating a type scale, setting fluid heading sizes, or tuning a dense interface or a long-form reading page. |
+| [font-loading.md](references/font-loading.md) | The work adds a web font, changes how fonts load, or text shifts or flashes while the page loads. |

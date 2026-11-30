@@ -38,6 +38,8 @@ benchmarks/                         prompts, rubric, static checks
 
 - **One job per skill.** If a section belongs to another skill's concern, it goes there.
 - **SKILL.md is a procedure.** Numbered steps a model can follow, with decision rules and thresholds. At most 150 lines. Detail goes in `references/`, at most 250 lines per file, each linked directly from SKILL.md.
+- **Tell the model when to open a reference.** In the first sixteen benchmark runs no reference file was read, because every pointer was passive ("details are in X") and SKILL.md was enough to proceed. Write each pointer as an instruction with a trigger at the step where it applies: "Before building a form, read [forms-and-copy.md](references/forms-and-copy.md)". End every SKILL.md with a "Reference files" table that gives a "Read it when" trigger per file. The validator enforces both.
+- **Anything that must always apply goes in SKILL.md.** A reference is for detail needed in some tasks. If a rule matters in every task, a file that may not be opened is the wrong place for it.
 - **Self-contained.** A skill never links outside its own directory. A skill uploaded alone must work. Shared text is authored in `shared/project-context.md` and copied in by `node scripts/sync-shared.mjs`.
 - **Frontmatter.** Only `name`, `description`, `license`, each on one line. The description is third person, says what the skill does and when to use it ("Use when ..."), includes the words users actually say, and stays under 1,024 characters.
 - **Concrete over inspirational.** Give the number, the property, the check. Explain the reason in a clause so the model can generalize. Avoid lists of banned styles. Prefer a question that tests fit to the subject.

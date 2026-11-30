@@ -40,7 +40,7 @@ A fix never triggers a redesign. If a fix exposes a larger problem, finish the f
 4. **Build.** Tokens first, then layout, then components, then states, then motion. Write real content. Cover every state the user can reach.
 5. **Verify.** Look at the rendered result at narrow, medium and wide widths, check keyboard use and contrast, then fix what you find before reporting.
 
-Detailed outputs for each stage are in [references/workflow.md](references/workflow.md).
+For page or product scale work, read [references/workflow.md](references/workflow.md) before starting. It says what each stage must produce.
 
 ## 3. Load only what the step needs
 
@@ -61,7 +61,7 @@ Each concern below is a separate DesignKit skill. When it is installed, use it f
 | Verify | rendered checks, screenshots, defect reports | visual-qa |
 | Verify | load speed, layout stability, interaction latency | performance |
 
-When a specialist skill is not installed, use the condensed rules in [references/essentials.md](references/essentials.md) for that concern.
+When a specialist skill is not available in this session, read the block for that concern in [references/essentials.md](references/essentials.md) and use it in its place.
 
 ## 4. Resolve conflicts in this order
 
@@ -91,4 +91,14 @@ These hold for every task at every scale.
 - The report states the direction in one sentence, the decisions made, anything assumed, and anything left open.
 - New decisions are recorded in the project context when the user agreed to keep one.
 
-A template for the saved context file is in [references/context-template.md](references/context-template.md).
+When the user agrees to save design decisions, read [references/context-template.md](references/context-template.md) and use its structure.
+
+## Reference files
+
+These files hold detail that this file leaves out on purpose. When a trigger below matches the work in front of you, read that file before doing that part. Skip the ones whose trigger does not apply.
+
+| File | Read it when |
+|---|---|
+| [workflow.md](references/workflow.md) | The task is a whole page, screen or product. Not needed for a fix or a single section. |
+| [essentials.md](references/essentials.md) | A concern in the table above applies and its specialist skill is not available. |
+| [context-template.md](references/context-template.md) | You are about to create or update `.designkit/context.md`. |

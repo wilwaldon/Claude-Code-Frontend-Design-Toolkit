@@ -42,7 +42,7 @@ One sentence, plain words, that a stranger could use to judge the result.
 
 ### 3. Commit to the carrying decisions
 
-Decide each of these once. Record them. Positions for each axis are in [references/axes.md](references/axes.md).
+Decide each of these once. Record them. When you are choosing a direction from scratch, read [references/axes.md](references/axes.md) first for the positions available on each axis and what each suits.
 
 | Decision | What to commit to |
 |---|---|
@@ -60,7 +60,7 @@ Pick a single memorable element: an unusual headline treatment, a distinctive da
 
 ### 5. Run the defaults audit
 
-For each visible choice ask: did I choose this, or did it arrive? Then ask the second question: is my replacement only the next most common choice? Swapping a purple gradient for cream paper and a serif headline moves from one template to another. The test is fit to subject, not novelty. The common arrivals and what to ask instead are in [references/defaults-audit.md](references/defaults-audit.md).
+For each visible choice ask: did I choose this, or did it arrive? Then ask the second question: is my replacement only the next most common choice? Swapping a purple gradient for cream paper and a serif headline moves from one template to another. The test is fit to subject, not novelty. Before calling a new page or redesign finished, read [references/defaults-audit.md](references/defaults-audit.md) and run the audit against what you built.
 
 ### 6. State it, then build
 
@@ -74,3 +74,12 @@ For small work, state the concept and decisions in two or three lines and procee
 - Apply the direction to the dull parts: forms, tables, empty states, error messages, the footer. A direction that only exists in the hero is decoration.
 - Real content shapes the design. Ask for it or write plausible specifics the user can correct. Never design around filler.
 - When the user names a style, deliver that style done well. Then check it against the subject and mention any mismatch once.
+
+## Reference files
+
+These files hold detail that this file leaves out on purpose. When a trigger below matches the work in front of you, read that file before doing that part. Skip the ones whose trigger does not apply.
+
+| File | Read it when |
+|---|---|
+| [axes.md](references/axes.md) | There is no existing direction and you are about to choose one, or you are offering alternative directions. |
+| [defaults-audit.md](references/defaults-audit.md) | You have a draft of a new page or a redesign and are about to present it, or the user says the result looks generic. |

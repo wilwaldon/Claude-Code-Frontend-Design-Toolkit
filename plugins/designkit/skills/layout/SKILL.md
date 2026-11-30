@@ -35,7 +35,7 @@ The rule for any pair of gaps: space inside a group is smaller than space betwee
 
 Pick spacing from a fixed scale and nothing else. A base of 4 pixels with steps such as 4, 8, 12, 16, 24, 32, 48, 64, 96 covers nearly everything. Small steps separate related items. Large steps separate sections. Arbitrary values such as 13 or 22 pixels are the usual cause of a layout that feels slightly off.
 
-Details and token definitions are in [references/spacing-and-grids.md](references/spacing-and-grids.md).
+Before setting up spacing tokens or a grid, or when diagnosing a layout defect, read [references/spacing-and-grids.md](references/spacing-and-grids.md).
 
 ### 4. Choose the pattern from the content
 
@@ -93,3 +93,11 @@ Match density to the audience and task. Expert tools used all day want compact r
 - The number of distinct alignment edges is small and deliberate.
 - No container exists only to draw a box.
 - Nothing stretches to an unreadable width on a wide screen or collapses at a narrow one.
+
+## Reference files
+
+These files hold detail that this file leaves out on purpose. When a trigger below matches the work in front of you, read that file before doing that part. Skip the ones whose trigger does not apply.
+
+| File | Read it when |
+|---|---|
+| [spacing-and-grids.md](references/spacing-and-grids.md) | You are defining a spacing scale or grid, writing grid or flex CSS for a page structure, or a layout shows a symptom such as horizontal scroll, ragged card heights or boxes inside boxes. It has a symptom-to-cause table. |

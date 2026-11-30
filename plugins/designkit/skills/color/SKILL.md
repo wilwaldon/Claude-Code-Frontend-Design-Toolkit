@@ -47,7 +47,7 @@ Take the hue from something specific to the product: an existing brand color, a 
 
 Work in OKLCH, where equal lightness numbers look equally light across hues. Build a ramp of about ten to twelve steps per hue by stepping lightness evenly and adjusting chroma so the ends are less saturated than the middle. Tint the neutrals slightly toward the accent hue, or its complement, so grays have a temperature.
 
-Ramp construction and worked values are in [references/palettes.md](references/palettes.md).
+Before defining a new palette or extending one, read [references/palettes.md](references/palettes.md) for ramp construction, worked values and how to measure contrast.
 
 ### 4. Measure contrast
 
@@ -69,7 +69,7 @@ Pair status color with an icon, a label or a shape. Links in running text need a
 
 ### 6. Theme by remapping roles
 
-Dark mode is a second mapping of the same roles, not an inversion. Rules are in [references/themes.md](references/themes.md). In short: dark surfaces get lighter as they rise, saturated colors are reduced in chroma and raised in lightness, pure black and pure white are avoided for large areas, and shadows give way to surface steps and borders.
+Dark mode is a second mapping of the same roles, not an inversion. Before adding or changing a dark mode or any other theme, read [references/themes.md](references/themes.md). In short: dark surfaces get lighter as they rise, saturated colors are reduced in chroma and raised in lightness, pure black and pure white are avoided for large areas, and shadows give way to surface steps and borders.
 
 ## Rules of thumb
 
@@ -96,3 +96,12 @@ Dark mode is a second mapping of the same roles, not an inversion. Rules are in 
 - Status and selection are distinguishable without color.
 - Accent appears only on actionable or selected things.
 - Focus indicator is visible on every background it can land on.
+
+## Reference files
+
+These files hold detail that this file leaves out on purpose. When a trigger below matches the work in front of you, read that file before doing that part. Skip the ones whose trigger does not apply.
+
+| File | Read it when |
+|---|---|
+| [palettes.md](references/palettes.md) | You are creating or extending a palette, deriving state colors, or need to compute a contrast ratio by hand. |
+| [themes.md](references/themes.md) | The task adds, changes or fixes dark mode, high contrast or a brand theme. It has the dark ramp, the theme switch structure and the per-theme test list. |

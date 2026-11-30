@@ -29,7 +29,7 @@ Before proposing anything, read the project.
 - De facto values: search styles for colors, font sizes, spacing, radii, shadows and durations, and count how often each value occurs.
 - Components: which exist, where, and which are near duplicates.
 
-Report what was found as counts: for example "14 distinct grays, 9 font sizes, 23 spacing values, 3 button implementations". Numbers make the case for consolidation and show where to start. The search method is in [references/audit.md](references/audit.md).
+Report what was found as counts: for example "14 distinct grays, 9 font sizes, 23 spacing values, 3 button implementations". Numbers make the case for consolidation and show where to start. Before auditing a codebase, read [references/audit.md](references/audit.md) for what to search and how to summarize it.
 
 ### 2. Structure tokens in three tiers
 
@@ -41,7 +41,7 @@ Report what was found as counts: for example "14 distinct grays, 9 font sizes, 2
 
 Components reference semantic tokens. Themes remap semantic tokens to different primitives. Component tokens exist only where a component needs a knob that differs from the general role. Skip the third tier until it is needed.
 
-Full structure, naming rules and a starter set are in [references/tokens.md](references/tokens.md).
+Before creating or restructuring tokens, read [references/tokens.md](references/tokens.md) for the starter set, tier rules and naming patterns.
 
 ### 3. Cover the categories
 
@@ -88,3 +88,12 @@ Code holds the values. Documentation holds roles, reasons and rules: when to use
 - Semantic tokens are complete for each theme.
 - The system's rules are written down in the repository.
 - The audit counts went down, and the numbers are in the report.
+
+## Reference files
+
+These files hold detail that this file leaves out on purpose. When a trigger below matches the work in front of you, read that file before doing that part. Skip the ones whose trigger does not apply.
+
+| File | Read it when |
+|---|---|
+| [audit.md](references/audit.md) | You are asked to audit, consolidate or clean up styles, or to check for values that bypass the tokens. |
+| [tokens.md](references/tokens.md) | You are defining tokens for a project, adding a theme or density mode, or writing the system's documentation. |

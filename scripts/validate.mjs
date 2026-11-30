@@ -190,6 +190,25 @@ function checkSkills() {
     checkContent(file, text, { allowUrls: false });
     const linked = checkLinks(file, text, dir);
 
+    // Reference files are only useful if the model is told when to open them. Benchmark runs showed
+    // that passive pointers ("details are in X") were never followed, so every reference needs a
+    // row with a trigger in a "Reference files" section, and passive pointers are rejected.
+    const refFiles = walk(dir).filter((f) => f.path !== file).map((f) => f.path.slice(dir.length + 1).split(/[\\/]/).join('/'));
+    if (refFiles.length) {
+      const at = body.indexOf('\n## Reference files\n');
+      if (at === -1) err(w, 'missing "## Reference files" section with a "Read it when" trigger for each reference');
+      else {
+        const section = body.slice(at);
+        for (const rf of refFiles) {
+          const row = section.split('\n').find((l) => l.startsWith('|') && l.includes(`(${rf})`));
+          if (!row) err(w, `"Reference files" section has no row for ${rf}`);
+          else if ((row.split('|')[2] || '').trim().length < 25) err(w, `trigger for ${rf} is too short to act on`);
+        }
+      }
+      const passive = body.match(/\b(is|are|lives?|can be found) in \[[^\]]*\]\(references\//g);
+      if (passive) err(w, `passive pointer to a reference (${passive.length}); write it as an instruction: "Before <doing X>, read [file](references/file)"`);
+    }
+
     for (const f of walk(dir)) {
       if (f.path === file) continue;
       const fw = rel(f.path);
