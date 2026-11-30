@@ -1,6 +1,6 @@
 ---
 name: creative-direction
-description: Sets the creative direction for an interface so it looks designed for its subject instead of generic. Use when starting a new page, site, app or visual identity, when asked to make something look better, more distinctive, less generic or less AI-generated, when choosing an aesthetic or style, or when proposing alternative design directions. Produces a concept sentence, a small set of committed decisions and one signature element.
+description: Sets the creative direction for an interface so it looks designed for its subject instead of generic. Use when starting a new page, site, app or visual identity, when asked to make something look better, more distinctive, less generic or less AI-generated, when choosing an aesthetic or style, or when proposing alternative design directions. Produces a concept sentence, a small set of committed decisions covering structure as well as style, and one signature element.
 license: MIT
 ---
 
@@ -13,11 +13,12 @@ A direction is a small number of decisions made on purpose and applied everywher
 Design decisions belong to the project, so read them before making new ones.
 
 1. Look for existing decisions in this order: `DESIGN.md` or `.designkit/context.md` at the project root, then token sources (CSS custom properties, theme or framework config), then existing components and pages. What already exists wins over any default in this skill. Depart from it only when the user asks, and say that you did.
-2. Detect the stack from the project files before writing code, and write in that stack. Never add a framework, library or font the project does not already use without asking.
-3. When there is no record and the work is larger than a single fix, offer to save decisions in `.designkit/context.md` under these headings: Product and audience, Direction, Type, Color, Space and layout, Motion, Components, Decisions log. Ask before creating the file. Add to it; leave other sections as they are.
-4. Without file access, keep the same headings in a "Design context" block in the reply so the user can paste it into the next conversation.
-5. Never invent facts about the product, audience, brand or content. Ask one short question when the answer would change the design. Otherwise state the assumption in one line and continue.
-6. This skill works alone. It needs no network access, account, API key or other skill.
+2. Detect the stack from the project files before writing code, and write in that stack. In an existing project, never add a framework, library or font it does not already use without asking. In a new, empty project those choices are part of the job: make them for the subject, state them in the report, and say plainly if anything loads from a third-party host.
+3. Change only what the request needs. When you notice a nearby problem that was not asked about, report it in one line and leave it alone.
+4. When there is no record and the work is larger than a single fix, offer to save decisions in `.designkit/context.md` under these headings: Product and audience, Direction, Type, Color, Space and layout, Motion, Components, Decisions log. Ask before creating the file. Add to it; leave other sections as they are.
+5. Without file access, keep the same headings in a "Design context" block in the reply so the user can paste it into the next conversation.
+6. Never invent facts about the product, audience, brand or content. Ask one short question when the answer would change the design. Otherwise state the assumption in one line and continue.
+7. This skill works alone. It needs no network access, account, API key or other skill.
 
 ## Procedure
 
@@ -52,17 +53,24 @@ Decide each of these once. Record them. When you are choosing a direction from s
 | Shape | Corner treatment, borders against shadows, line weight |
 | Imagery | Photography, illustration, diagrams, data, or none |
 | Motion character | Still, quick and quiet, or expressive |
+| Structure | What the page shows first and how it is organized, chosen from the content |
 | Signature | The one element allowed to be loud |
 
-### 4. One signature, everything else quiet
+### 4. Decide the structure, not only the surface
+
+A new palette and typeface on the usual skeleton is still the usual page. The skeleton arrives as easily as the colors do: headline and two buttons on the left, a product card on the right, three steps underneath, pricing, questions, footer.
+
+Before styling, write down the single most convincing thing this product can show, and build the opening around that. For a testing lab it may be a real report, large and readable, with the headline as its caption. For a tool it may be the working screen itself. For a place it may be the place. Then ask of each following section whether its form matches its content: a sequence, a comparison, one strong example, a table, a single sentence. Use the common skeleton when the content really has that shape, and say that you chose it.
+
+### 5. One signature, everything else quiet
 
 Pick a single memorable element: an unusual headline treatment, a distinctive data display, one strong color used in exactly one role, a structural device such as a persistent ruled margin. Spend the boldness there. If three things compete to be the signature, there is none.
 
-### 5. Run the defaults audit
+### 6. Run the defaults audit
 
-For each visible choice ask: did I choose this, or did it arrive? Then ask the second question: is my replacement only the next most common choice? Swapping a purple gradient for cream paper and a serif headline moves from one template to another. The test is fit to subject, not novelty. Before calling a new page or redesign finished, read [references/defaults-audit.md](references/defaults-audit.md) and run the audit against what you built.
+For each visible choice, including the page structure, ask: did I choose this, or did it arrive? Then ask the second question: is my replacement only the next most common choice? Swapping a purple gradient for cream paper and a serif headline moves from one template to another. The test is fit to subject, not novelty. Before calling a new page or redesign finished, read [references/defaults-audit.md](references/defaults-audit.md) and run the audit against what you built.
 
-### 6. State it, then build
+### 7. State it, then build
 
 For small work, state the concept and decisions in two or three lines and proceed. For work the user will live with, offer two or three directions that differ on real axes, not three colorings of one layout. Describe each in a sentence plus its three most visible decisions, recommend one, and build after the user picks.
 

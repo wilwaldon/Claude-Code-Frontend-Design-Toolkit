@@ -13,11 +13,12 @@ Run design work as a short sequence of decisions, each made once and then held. 
 Design decisions belong to the project, so read them before making new ones.
 
 1. Look for existing decisions in this order: `DESIGN.md` or `.designkit/context.md` at the project root, then token sources (CSS custom properties, theme or framework config), then existing components and pages. What already exists wins over any default in this skill. Depart from it only when the user asks, and say that you did.
-2. Detect the stack from the project files before writing code, and write in that stack. Never add a framework, library or font the project does not already use without asking.
-3. When there is no record and the work is larger than a single fix, offer to save decisions in `.designkit/context.md` under these headings: Product and audience, Direction, Type, Color, Space and layout, Motion, Components, Decisions log. Ask before creating the file. Add to it; leave other sections as they are.
-4. Without file access, keep the same headings in a "Design context" block in the reply so the user can paste it into the next conversation.
-5. Never invent facts about the product, audience, brand or content. Ask one short question when the answer would change the design. Otherwise state the assumption in one line and continue.
-6. This skill works alone. It needs no network access, account, API key or other skill.
+2. Detect the stack from the project files before writing code, and write in that stack. In an existing project, never add a framework, library or font it does not already use without asking. In a new, empty project those choices are part of the job: make them for the subject, state them in the report, and say plainly if anything loads from a third-party host.
+3. Change only what the request needs. When you notice a nearby problem that was not asked about, report it in one line and leave it alone.
+4. When there is no record and the work is larger than a single fix, offer to save decisions in `.designkit/context.md` under these headings: Product and audience, Direction, Type, Color, Space and layout, Motion, Components, Decisions log. Ask before creating the file. Add to it; leave other sections as they are.
+5. Without file access, keep the same headings in a "Design context" block in the reply so the user can paste it into the next conversation.
+6. Never invent facts about the product, audience, brand or content. Ask one short question when the answer would change the design. Otherwise state the assumption in one line and continue.
+7. This skill works alone. It needs no network access, account, API key or other skill.
 
 ## 1. Size the task
 
@@ -36,7 +37,7 @@ A fix never triggers a redesign. If a fix exposes a larger problem, finish the f
 
 1. **Understand.** Who uses this, to do what, in what setting, and what must they see first. Name the kind of surface, because it sets density and tone: one that persuades (landing, pricing), one people operate (app, dashboard, form), one people read (article, docs), or one that is an experience in itself (portfolio, campaign). Read the project context. Ask at most three questions, only where the answer changes the design.
 2. **Direct.** Commit to a direction that comes from the subject: a one-sentence concept plus the few decisions that carry it. Skip this stage when a direction already exists in the project.
-3. **Structure.** Content order, hierarchy and layout before any styling. Decide what each screen is for and what gets removed.
+3. **Structure.** Content order, hierarchy and layout before any styling. Decide what each screen is for and what gets removed. Build for the setting the user is actually in first, and count the steps in their most frequent task.
 4. **Build.** Tokens first, then layout, then components, then states, then motion. Write real content. Cover every state the user can reach.
 5. **Verify.** Look at the rendered result at narrow, medium and wide widths, check keyboard use and contrast, then fix what you find before reporting.
 
@@ -75,7 +76,7 @@ A direction never overrides a floor. A bold concept still has readable text, vis
 
 ## 5. Floors
 
-These hold for every task at every scale.
+These hold for every task at every scale. Meeting them is the minimum, not the goal: a page that passes every floor and serves the main task poorly has failed.
 
 - Text contrast meets WCAG 2.2 AA: 4.5:1 for body text, 3:1 for large text and for the boundaries of controls.
 - Everything interactive is reachable and operable by keyboard, with a visible focus indicator.

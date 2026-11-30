@@ -13,11 +13,12 @@ Usability is decided by structure and behavior before any styling: what is on th
 Design decisions belong to the project, so read them before making new ones.
 
 1. Look for existing decisions in this order: `DESIGN.md` or `.designkit/context.md` at the project root, then token sources (CSS custom properties, theme or framework config), then existing components and pages. What already exists wins over any default in this skill. Depart from it only when the user asks, and say that you did.
-2. Detect the stack from the project files before writing code, and write in that stack. Never add a framework, library or font the project does not already use without asking.
-3. When there is no record and the work is larger than a single fix, offer to save decisions in `.designkit/context.md` under these headings: Product and audience, Direction, Type, Color, Space and layout, Motion, Components, Decisions log. Ask before creating the file. Add to it; leave other sections as they are.
-4. Without file access, keep the same headings in a "Design context" block in the reply so the user can paste it into the next conversation.
-5. Never invent facts about the product, audience, brand or content. Ask one short question when the answer would change the design. Otherwise state the assumption in one line and continue.
-6. This skill works alone. It needs no network access, account, API key or other skill.
+2. Detect the stack from the project files before writing code, and write in that stack. In an existing project, never add a framework, library or font it does not already use without asking. In a new, empty project those choices are part of the job: make them for the subject, state them in the report, and say plainly if anything loads from a third-party host.
+3. Change only what the request needs. When you notice a nearby problem that was not asked about, report it in one line and leave it alone.
+4. When there is no record and the work is larger than a single fix, offer to save decisions in `.designkit/context.md` under these headings: Product and audience, Direction, Type, Color, Space and layout, Motion, Components, Decisions log. Ask before creating the file. Add to it; leave other sections as they are.
+5. Without file access, keep the same headings in a "Design context" block in the reply so the user can paste it into the next conversation.
+6. Never invent facts about the product, audience, brand or content. Ask one short question when the answer would change the design. Otherwise state the assumption in one line and continue.
+7. This skill works alone. It needs no network access, account, API key or other skill.
 
 ## Procedure
 
@@ -29,17 +30,23 @@ Write one line each: who arrives, from where, knowing what, wanting what. A retu
 
 List the questions the user has in the order they have them, and let that order set the screen. For a pricing page: what does it cost, what do I get, which one is for me, what happens when I click. Anything that answers no question is a candidate for removal.
 
-### 3. Give each view one primary action
+### 3. Design for the setting the user is actually in
+
+When the request says where and how the product is used, that setting is the design target. Someone at a desk with a large screen for eight hours needs the wide layout to be excellent: everything they scan visible at once, nothing behind a click. Someone on a phone between tasks needs the narrow layout to be excellent. The other sizes must still work, and they come second. A design that is equally adequate everywhere has not served the stated user.
+
+### 4. Give each view one primary action
 
 One action is visually dominant. Secondary actions are quieter. Destructive actions are separated from the primary and never the default. If two actions compete for primary, the view is doing two jobs. Split it or pick.
 
-### 4. Design every state before polishing any
+### 5. Design every state before polishing any
 
 For each view and component, account for loading, empty, partial, error, success, offline, permission denied, and long and short content. Before building any view that loads or lists data, read [references/states.md](references/states.md). The empty and error states are where users decide whether a product is trustworthy. Design them with the same care as the full state.
 
-### 5. Reduce what the user must do
+### 6. Reduce what the user must do
 
 - Remove a field before improving it. Ask only for what the next step needs.
+- Put the action where the decision is made. If the user decides while looking at a row, the action is on that row, not behind selecting it and moving to another part of the screen. Count the steps for the most frequent task and remove one.
+- Do not hold screen space for a panel that is empty until something is selected. Fill it with what the user needs next (who is available, what is waiting), or give the space to the main view and show detail in place.
 - Prefer a sensible default the user can change over a required choice.
 - Prefer recognition over recall: show options, recent items and examples.
 - Keep the user's input. Never clear a form on error. Never lose work on navigation without warning.
@@ -47,11 +54,11 @@ For each view and component, account for loading, empty, partial, error, success
 
 Before building or reviewing a form, or writing button labels, error messages or empty-state text, read [references/forms-and-copy.md](references/forms-and-copy.md).
 
-### 6. Answer every action
+### 7. Answer every action
 
 Each action gets an immediate visible response at the place the user is looking: pressed state at once, progress if it will take more than about a second, a result when done, and a way forward if it failed. Never leave the user wondering whether a click registered.
 
-### 7. Write the words as part of the design
+### 8. Write the words as part of the design
 
 - Labels name the thing. Buttons name the outcome: "Send invoice", not "Submit".
 - Error messages say what happened, why if known, and what to do next, in the user's vocabulary.
@@ -83,7 +90,7 @@ Order findings by impact on the primary task, not by how easy they are to fix. R
 
 ## Product-type notes
 
-- **Dashboards.** Lead with what changed and what needs action. Charts answer a stated question. Dense is fine when aligned and scannable.
+- **Dashboards and operations screens.** Lead with what changed and what needs action, sorted so the worst is first. The action for a row is on the row. What the user needs in order to act, such as who or what is available, stays visible beside the list. Charts answer a stated question. Dense is fine when aligned and scannable. Show data immediately when it is available: no staged loading effect in front of content that is already there.
 - **Landing pages.** One audience, one promise, one action. Proof must be real.
 - **Checkout and signup.** Fewest steps and fields that work. Show total cost early. Guest paths where possible. Never hide the cost or the exit.
 - **Settings.** Group by what users want to accomplish. State what each setting does. Save behavior is consistent and visible.

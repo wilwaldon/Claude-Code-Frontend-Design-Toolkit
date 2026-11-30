@@ -7,19 +7,21 @@ Condensed rules for each concern, for use when the matching specialist skill is 
 - Write one concept sentence drawn from the subject, specific enough that the result could fail it.
 - Commit to: type voice, color stance, density, shape, imagery, motion character, one signature element.
 - For each visible choice ask whether it was chosen or arrived by default. Replace arrivals with choices the subject justifies, not with the next most common option.
+- Decide the page structure from the content, not from the usual skeleton. Open with the most convincing thing the product can show.
 - One loud element. Everything else quiet. Restraint is a valid direction.
 
 ## UX
 
 - Order content by the questions the user has, in the order they have them.
-- One primary action per view.
+- Design for the setting the user is actually in first. Other sizes must work and come second.
+- One primary action per view. Put each action where the decision is made, and leave no panel empty waiting for a selection.
 - Design loading, empty, error, success and long-content states for every view.
 - Remove fields and steps before improving them. Keep user input through errors.
 - Buttons name outcomes. Errors say what happened and what to do next.
 
 ## Typography
 
-- One or two families, chosen for the reading task. Use what the project has.
+- One or two families, chosen for the reading task. Use what an existing project has. In a new project, choose a face for the subject and say where it loads from.
 - Six to eight sizes from one ratio. Body at 16 px or more, in `rem`.
 - Body lines of 45 to 75 characters. Line height near 1.5 for body, tighter for headings.
 - Hierarchy from size, weight and color, changing one or two at a time.
