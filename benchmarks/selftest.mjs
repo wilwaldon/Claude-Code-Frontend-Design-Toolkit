@@ -14,7 +14,7 @@ const run = (seed) => {
 const expectations = {
   b09: { 'html-lang': false, 'zoom-allowed': false, 'one-h1': false, 'main-landmark': false, 'img-alt': false, 'no-click-divs': false, 'focus-visible': false, 'inputs-labelled': false },
   b12: { 'first-image-not-lazy': false, 'img-dimensions': false, 'font-display': false, 'no-transition-all': false, 'no-blocking-head-scripts': false, 'reduced-motion': false },
-  b10: { 'html-lang': true, 'one-h1': true, 'img-alt': true, 'no-wide-fixed-widths': false },
+  b10: { 'html-lang': true, 'one-h1': true, 'img-alt': true, 'img-dimensions': true },
   b06: { 'html-lang': true, 'uses-custom-properties': true, 'colors-through-tokens': true },
   b04: { 'colors-through-tokens': false, 'uses-custom-properties': false, 'html-lang': true },
 };

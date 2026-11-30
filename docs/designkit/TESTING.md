@@ -106,6 +106,8 @@ Location: `benchmarks/`.
 | `rubric.md` | Protocol, eleven judged criteria with anchors, planted-defect scoring, release threshold |
 | `checks.mjs` | Static checks on generated output: about thirty objective signals |
 | `results/TEMPLATE.md` | Record format for a run |
+| `score.mjs` | Renders run output headlessly and measures it: overflow, contrast, targets, third-party requests, and each planted defect for B05 and B10 |
+| `tools/browser-mcp.mjs` | Local screenshot and measurement tool given to both conditions during runs. Not part of the plugin. |
 
 ### Running it
 
@@ -135,7 +137,7 @@ Self-test: the checker is run against the seeds in CI. The seeds with planted de
 
 ### Status
 
-A four-prompt pilot (one run per condition, no rendering, judge not blind) is recorded in `benchmarks/results/2026-11-30-opus-5-5-pilot.md`. It validated the harness and showed mixed results: a small advantage on the landing page, a mixed result on the dashboard, and ties on two seeded tasks that proved too easy. **No full benchmark has been run.** There is still no reliable evidence that DesignKit improves output. That evidence is a release requirement.
+A four-prompt pilot (one run per condition, no rendering, judge not blind) is recorded in `benchmarks/results/2026-11-30-opus-5-5-pilot.md`. It validated the harness and showed mixed results: a small advantage on the landing page, a mixed result on the dashboard, and ties on two seeded tasks that proved too easy. A second pilot (`benchmarks/results/2026-11-30-opus-5-5-pilot-2.md`) added a browser tool for both conditions, harder seeds and an automatic scorer, but only eight of its 24 runs completed before the account ran out of credit. **No full benchmark has been run.** There is still no reliable evidence that DesignKit improves output. That evidence is a release requirement.
 
 Runs are made with `bash scripts/benchmark-run.sh <id> <with|without> <n>` and summarized with `node scripts/benchmark-summarize.mjs`. Runs go to a directory outside the repository so the model cannot read the plugin source or the answer keys.
 

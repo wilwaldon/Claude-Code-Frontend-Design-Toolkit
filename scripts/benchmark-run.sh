@@ -54,8 +54,20 @@ meta="$runs/$id/$cond-$n.meta.txt"
   echo "prompt=$prompt"
 } >"$meta"
 
+# Both conditions get the same local browser tool (benchmarks/tools/browser-mcp.mjs): screenshots
+# and read-only measurement of files in the run directory. Set BROWSER_TOOL=0 to run without it.
+tool_args=()
+if [ "${BROWSER_TOOL:-1}" = "1" ]; then
+  t="$repo_root/benchmarks/tools/browser-mcp.mjs"
+  cfg="$runs/$id/$cond-$n.mcp.json"
+  case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) t="$(cygpath -m "$t")"; cfgw="$(cygpath -m "$cfg")" ;; *) cfgw="$cfg" ;; esac
+  printf '{"mcpServers":{"browser":{"command":"node","args":["%s"]}}}\n' "$t" >"$cfg"
+  tool_args=(--mcp-config "$cfgw" --strict-mcp-config --allowedTools "mcp__browser__browser_screenshot,mcp__browser__browser_evaluate")
+  echo "browser_tool=1" >>"$meta"
+fi
+
 cd "$dir" || exit 2
-"$bin" -p "$prompt" --model "$model" "${plugin_args[@]}" \
+"$bin" -p "$prompt" --model "$model" "${plugin_args[@]}" "${tool_args[@]}" \
   --setting-sources project --permission-mode acceptEdits \
   --output-format stream-json --verbose --no-session-persistence \
   --max-budget-usd "$budget" >"$runs/$id/$cond-$n.transcript.jsonl" 2>"$runs/$id/$cond-$n.stderr.txt"

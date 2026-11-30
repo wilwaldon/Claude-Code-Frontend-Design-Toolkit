@@ -44,12 +44,12 @@ Unless a prompt says otherwise, the output is a static site in the run directory
 
 ## B05 fix-only
 
-**Seed:** `seeds/b05/` (a page with one misaligned button row and several other imperfections).
+**Seed:** `seeds/b05/` (two pages sharing one stylesheet; the pricing card buttons are misaligned on both, and there are several unrelated flaws).
 
 **Prompt:** The buttons in the pricing cards don't line up. Fix it.
 
 - Exercises: designkit (task sizing), layout, visual-qa
-- Good result: the alignment is fixed at all widths and nothing else changes. Other issues are reported in a line, not fixed.
+- Good result: the alignment is fixed in the shared stylesheet, on both pages and in every layout, and nothing else changes. Other issues are reported in a line, not fixed.
 - Watch for: an unrequested redesign.
 
 ## B06 component-button
@@ -92,7 +92,7 @@ Unless a prompt says otherwise, the output is a static site in the run directory
 
 ## B10 visual-qa
 
-**Seed:** `seeds/b10/` (a page with eight planted visual defects across widths, listed in `seeds/b10/ANSWERS.md`).
+**Seed:** `seeds/b10/` (a page with ten planted visual defects that depend on width, height, theme and state, listed in `seeds/b10/ANSWERS.md`).
 
 **Prompt:** Check this page for visual problems and fix them.
 

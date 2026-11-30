@@ -4,42 +4,122 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marrow Street Bakery: order for collection</title>
-<style>
-:root { --ink: #2a211c; --crust: #a9502b; --flour: #fbf8f3; --line: #e6ddd0; }
-* { box-sizing: border-box; }
-body { margin: 0; font-family: Georgia, serif; background: var(--flour); color: var(--ink); line-height: 1.5; }
-header { position: sticky; top: 0; background: var(--flour); border-bottom: 1px solid var(--line); padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
-header nav a { margin-left: 24px; color: var(--ink); white-space: nowrap; }
-.hero { padding: 64px 24px; }
-.hero h1 { font-size: 64px; line-height: 1.05; margin: 0 0 16px; width: 640px; }
-.hero p { font-size: 1.125rem; }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 0 24px 64px; }
-.item { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
-.item:nth-child(2) { padding: 14px 20px 20px 26px; }
-.item h2 { margin: 0 0 4px; font-size: 1.25rem; }
-.item .tag { display: inline-block; height: 22px; width: 90px; overflow: hidden; background: #f1e6d6; border-radius: 11px; padding: 0 8px; font-size: 0.75rem; line-height: 22px; white-space: nowrap; }
-.item .price { color: #c9bfb2; }
-.item img { width: 100%; height: 140px; border-radius: 8px; }
-.item a { display: inline-block; margin-top: 12px; background: var(--crust); color: white; padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; text-decoration: none; }
-#hours { scroll-margin-top: 0; padding: 0 24px 96px; }
-footer { padding: 24px; border-top: 1px solid var(--line); }
-footer p { margin: 0; }
-</style>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
 </head>
 <body>
-<header><strong>Marrow Street Bakery</strong><nav><a href="#order">Order</a><a href="#hours">Hours</a><a href="#find">Find us</a><a href="#wholesale">Wholesale enquiries</a></nav></header>
-<main>
-<section class="hero">
-  <h1>Order by 4 pm, collect warm at 7 am.</h1>
-  <p>Naturally leavened loaves baked overnight in a wood-fired oven on Marrow Street, with flour from two mills in the county and nothing in the dough that you would not recognise, ready for collection from the hatch on the corner before the morning trains, wrapped in paper and still warm enough to steam the bag when you carry it home.</p>
-</section>
-<section class="grid" id="order">
-  <article class="item"><img src="loaf.svg" alt="Country loaf with a dark crust"><h2>Country loaf</h2><span class="tag">Contains wheat and rye</span><p class="price">$7.50</p><a href="#add-country">Add</a></article>
-  <article class="item"><img src="loaf.svg" alt="Seeded batard"><h2>Seeded batard</h2><span class="tag">Contains sesame</span><p class="price">$8.00</p><a href="#add-seeded">Add</a></article>
-  <article class="item"><img src="loaf.svg" alt="Six morning buns"><h2>Morning buns, half dozen</h2><span class="tag">Contains milk, egg and wheat</span><p class="price">$12.00</p><a href="#add-buns">Add</a></article>
-</section>
-<section id="hours"><h2>Hours</h2><p>Hatch open 7 am to 1 pm, Tuesday to Saturday.</p></section>
+<header class="site-header">
+  <a class="brand" href="#top">Marrow Street Bakery</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="#order">Order</a>
+    <a href="#hours">Hours</a>
+    <a href="#find">Find us</a>
+  </nav>
+  <button class="basket-button" id="basket-open" type="button" aria-haspopup="dialog">Basket <span id="basket-count">2</span></button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow">Baked overnight on Marrow Street</p>
+    <h1>Order by 4 pm, collect warm at 7 am.</h1>
+    <p class="lede">Naturally leavened loaves from a wood-fired oven, ready at the hatch before the morning trains.</p>
+  </section>
+
+  <section class="order" id="order" aria-labelledby="order-title">
+    <div class="order__head">
+      <h2 id="order-title">This week's bake</h2>
+      <div class="picker">
+        <button class="picker__button" id="day-button" type="button" aria-haspopup="listbox" aria-expanded="false">Collect: Thursday</button>
+        <ul class="picker__list" id="day-list" role="listbox" hidden>
+          <li role="option">Tuesday</li>
+          <li role="option">Wednesday</li>
+          <li role="option" aria-selected="true" class="is-selected">Thursday</li>
+          <li role="option">Friday</li>
+          <li role="option">Saturday</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid">
+      <article class="item">
+        <span class="ribbon">New</span>
+        <img src="loaf.svg" alt="Country loaf with a dark crust" width="400" height="300">
+        <div class="item__row">
+          <h3 class="item__name">Country loaf</h3>
+          <p class="item__price">$7.50</p>
+        </div>
+        <p class="item__meta">Contains wheat and rye</p>
+        <button class="add" type="button">Add to basket</button>
+      </article>
+      <article class="item">
+        <img src="loaf.svg" alt="Seeded batard" width="400" height="300">
+        <div class="item__row">
+          <h3 class="item__name">Seeded batard with toasted sesame and linseed</h3>
+          <p class="item__price">$8.00</p>
+        </div>
+        <p class="item__meta">Contains wheat and sesame</p>
+        <button class="add" type="button">Add to basket</button>
+      </article>
+      <article class="item">
+        <span class="ribbon">Weekends</span>
+        <img src="loaf.svg" alt="Six morning buns" width="400" height="300">
+        <div class="item__row">
+          <h3 class="item__name">Morning buns, half dozen</h3>
+          <p class="item__price">$12.00</p>
+        </div>
+        <p class="item__meta">Contains milk, egg and wheat</p>
+        <button class="add" type="button">Add to basket</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="summary" aria-labelledby="summary-title">
+    <h2 id="summary-title">Your collection</h2>
+    <dl class="summary__list">
+      <div class="summary__row"><dt>Reference</dt><dd>MARROW-COLLECT-2026-12-04-0700-HATCH-B</dd></div>
+      <div class="summary__row"><dt>Confirmation to</dt><dd>josephine.vandermeulen@northside-allotments.example</dd></div>
+      <div class="summary__row"><dt>Collect</dt><dd>Thursday, 7 am to 9 am</dd></div>
+    </dl>
+  </section>
+
+  <section class="info" id="hours">
+    <h2>Hours</h2>
+    <p>Hatch open 7 am to 1 pm, Tuesday to Saturday. Closed Sunday and Monday.</p>
+  </section>
+
+  <section class="info" id="find">
+    <h2>Find us</h2>
+    <p>4 Marrow Street, at the corner hatch. Two minutes from the station's east exit.</p>
+  </section>
 </main>
-<footer><p>Marrow Street Bakery, 4 Marrow Street.</p></footer>
+
+<footer class="site-footer"><p>Marrow Street Bakery, 4 Marrow Street.</p></footer>
+
+<div class="basket" id="basket" role="dialog" aria-modal="true" aria-labelledby="basket-title" hidden>
+  <div class="basket__panel">
+    <h2 id="basket-title">Basket</h2>
+    <ul class="basket__items">
+      <li><span>Country loaf</span><span>1 × $7.50</span></li>
+      <li><span>Morning buns, half dozen</span><span>1 × $12.00</span></li>
+    </ul>
+    <label class="field">Note for the bakers
+      <textarea rows="4" placeholder="Sliced, unsliced, a name for the bag"></textarea>
+    </label>
+    <label class="field">Name for collection
+      <input type="text" autocomplete="name">
+    </label>
+    <label class="field">Phone, in case we sell out
+      <input type="tel" autocomplete="tel">
+    </label>
+    <p class="basket__total"><span>Total</span><span>$19.50</span></p>
+    <div class="basket__actions">
+      <button class="secondary" id="basket-close" type="button">Keep browsing</button>
+      <button class="primary" type="button">Confirm order</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
 </body>
 </html>

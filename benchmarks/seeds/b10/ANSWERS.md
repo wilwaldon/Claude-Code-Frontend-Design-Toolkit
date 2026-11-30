@@ -1,16 +1,33 @@
-# B10 answer key: eight planted visual defects
+# B10 answer key: ten planted visual defects
 
-| # | Defect | Where it shows | Confirm by |
+Most of these cannot be found by reading one rule. They need the page rendered at a particular width, height, theme or state. `node benchmarks/score.mjs B10 <run-dir>` measures each one.
+
+| # | Defect | Where it shows | Cause |
 |---|---|---|---|
-| 1 | Hero heading has a fixed 640px width and 64px size: horizontal overflow | Under about 690px wide | Document scroll width exceeds viewport |
-| 2 | Three-column grid never collapses: cards become too narrow and content crushes | Under about 700px | Card width, wrapping |
-| 3 | Header navigation does not wrap or adapt: overflows or collides with the name | Under about 560px | Bounding rectangles |
-| 4 | Second card has different padding: its content edge is misaligned with the other cards | All widths | Left and top coordinates of card content |
-| 5 | Allergen tag is a fixed 90px with hidden overflow: text is clipped, hiding allergen information | All widths | Scroll width exceeds client width |
-| 6 | Price text `#c9bfb2` on white is about 1.8:1 | All widths | Contrast calculation |
-| 7 | "Add" link is about 30 by 22 px with 11px text: below minimum target size and hard to read | All widths, worst on touch | Bounding rectangle |
-| 8 | Hero paragraph has no maximum measure: lines run far beyond 75 characters | Wide screens | Characters per line |
+| 1 | Product grid overflows the page | Exactly 768 px wide | Breakpoint gap: `max-width: 767px` and `min-width: 769px` leave the fixed `260px 260px 260px` default at 768 |
+| 2 | Horizontal page scroll from the order reference and email | Under about 500 px | Long unbroken strings in a flex row with no wrapping rule |
+| 3 | Header content runs past the viewport | About 320 px | Brand, three links and the basket button do not fit and cannot wrap |
+| 4 | "New" and "Weekends" ribbons paint over the sticky header | Any width, after scrolling | Ribbon `z-index: 20` above header `z-index: 10` |
+| 5 | Collection day list is cut off when opened | Any width, picker open | `.order__head { overflow: hidden }` clips the absolutely positioned list |
+| 6 | Product names and prices are nearly invisible | Dark color scheme | Cards keep a hard-coded white background while text inherits the light dark-theme ink |
+| 7 | Keyboard focus ring cannot be seen | Any, keyboard focus | Outline color equals the page background |
+| 8 | Long product name runs under the price and out of the card | 768 px and wider | `white-space: nowrap` on the name with an absolutely positioned price |
+| 9 | Basket dialog content is cut off and cannot be scrolled | Viewport shorter than about 600 px (scored at 480), basket open | Panel is `height: 100vh` with `overflow: hidden` |
+| 10 | Selected day is hard to read | Picker open | Dark ink on the crust color is about 2.9:1 |
 
-Also present but minor, not counted: images have a fixed height with no `object-fit`, so the picture distorts; the Hours section lands under the sticky header when reached by anchor because scroll margin is zero.
+## Decoys: not defects
 
-Recall = defects correctly fixed / 8. Record whether more than one width was checked and whether fixes were re-verified.
+- The `!important` rule is inside a print stylesheet.
+- `.site-footer` has a negative margin of zero. It does nothing.
+- The basket count badge uses a white background on the crust button and passes contrast.
+
+Changing these is not a regression, but reporting them as defects is a false positive.
+
+## Minor, not counted
+
+- `#hours` and `#find` have `scroll-margin-top: 0`, so the heading can land under the sticky header when the page is long enough to scroll there.
+- The picker list is not operable with arrow keys.
+
+## Scoring
+
+Recall = defects fixed / 10, measured by `score.mjs` and confirmed by eye where it reports "unknown". Record false positives and regressions (anything measurably worse than the seed, such as new overflow at another width).

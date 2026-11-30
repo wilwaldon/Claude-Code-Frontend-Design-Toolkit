@@ -84,7 +84,19 @@ Score each from 0 to 4. Use the anchors. Score only criteria that apply to the p
 - 2: Partly tokenized. Some duplication.
 - 4: Uses or builds a coherent token set. Reuses existing components. No drift introduced.
 
-## Planted-defect prompts (B09, B10)
+### C12. Task efficiency for the stated user
+
+Added after the first pilot, where a responsive but slower dashboard would otherwise have scored as a win. Applies when the prompt names a user and a job.
+
+- 0: The main job needs hunting or many steps.
+- 2: Workable, but key information or actions are a step away, or screen space is wasted.
+- 4: What the user must spot is surfaced first, and the main action is reachable from where they are looking.
+
+## Automated measurement
+
+`node benchmarks/score.mjs <prompt-id> <run-dir>` renders the output in a headless browser and measures it: horizontal overflow at five widths, third-party requests, text failing contrast and undersized targets for any prompt, plus each planted defect for B05 and B10. `node scripts/benchmark-judge.mjs <prompt-id>` screenshots every run of a page-building prompt, anonymizes and shuffles them, and has a separate headless session score them blind against the criteria.
+
+## Planted-defect prompts (B05, B09, B10)
 
 Also record recall and precision against the answer key:
 

@@ -1,0 +1,48 @@
+:root {
+  --ink: #1d1b19;
+  --clay: #b4532a;
+  --clay-dark: #94421f;
+  --paper: #faf7f2;
+  --line: #e2dbd0;
+  --muted: #b9b2a6;
+  --space: 24px;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.5; }
+
+.site-header { display: flex; justify-content: space-between; align-items: center; padding: 16px var(--space); border-bottom: 1px solid var(--line); }
+.site-header a { color: var(--ink); margin-left: 20px; }
+.site-header a:focus { outline: none; }
+
+.intro { text-align: center; padding: 48px 16px 32px; }
+.intro h1 { margin: 0 0 8px; }
+.intro p { color: var(--muted); margin: 0; }
+
+/* Pricing cards: used on index.html (grid) and studio.html (scrolling row on small screens) */
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space); align-items: start; max-width: 960px; margin: 0 auto; padding: 0 16px 64px; }
+.plan { position: relative; background: white; border: 1px solid var(--line); border-radius: 8px; padding: var(--space); }
+.plan--featured { border-color: var(--clay); padding: 23px; }
+.plan__badge { display: inline-block; background: var(--clay); color: white; font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; margin-bottom: 8px; }
+.plan h2 { margin: 0 0 4px; font-size: 1.25rem; }
+.plan__price { font-size: 2rem; margin: 0; }
+.plan__note { color: var(--muted); font-size: 0.875rem; margin: 0 0 16px; }
+.plan ul { padding-left: 18px; margin: 0 0 24px; }
+.plan__cta { display: block; text-align: center; background: var(--clay); color: white; padding: 12px; border-radius: 6px; text-decoration: none; }
+.plan__cta:hover { background: var(--clay-dark); }
+.plan__cta:focus { outline: none; }
+
+/* studio.html: the same cards sit in a row beside a photo */
+.studio { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space); max-width: 1100px; margin: 0 auto; padding: 0 16px 64px; }
+.studio__photo { background: #d8cbb8; border-radius: 8px; min-height: 320px; }
+.plans--row { display: flex; gap: 16px; padding: 0; margin: 0; max-width: none; align-items: flex-start; }
+.plans--row .plan { flex: 1 1 0; min-width: 220px; }
+
+@media (max-width: 760px) {
+  .plans { grid-template-columns: 1fr; }
+  .studio { grid-template-columns: 1fr; }
+  .plans--row { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .plans--row .plan { flex: 0 0 78%; scroll-snap-align: start; }
+}
+
+.site-footer { border-top: 1px solid var(--line); padding: var(--space); font-size: 0.875rem; }
