@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Runs one benchmark prompt headlessly in one condition and saves the output and transcript.
+# Each run is a real model call and counts against usage.
+#
+# Usage: bash scripts/benchmark-run.sh <prompt-id> <with|without> <n> [runs-dir]
+#   prompt-id  B01 .. B12, as in benchmarks/prompts.md
+#   runs-dir   defaults to ../DesignKit-research/runs. It must be outside the repository, so the
+#              model cannot read the plugin source, AGENTS.md or the seed answer keys.
+# Environment:
+#   CLAUDE_BIN     claude executable (default: claude)
+#   MODEL          model id (default: claude-opus-5-5)
+#   MAX_BUDGET_USD per-run spend cap (default: 6)
+#
+# Conditions differ only by --plugin-dir. Both use --setting-sources project so plugins and skills
+# enabled in the user's own settings do not leak into either condition. Edits are auto-accepted
+# inside the run directory; shell commands that need approval are denied, in both conditions.
+set -u
+
+id="${1:?prompt id}"; cond="${2:?with|without}"; n="${3:?run number}"
+repo_root="$(cd "$(dirname "$0")/.." && pwd)"
+runs="${4:-$repo_root/../DesignKit-research/runs}"
+bin="${CLAUDE_BIN:-claude}"
+model="${MODEL:-claude-opus-5-5}"
+budget="${MAX_BUDGET_USD:-6}"
+
+mkdir -p "$runs"; runs="$(cd "$runs" && pwd)"
+case "$runs/" in "$repo_root/"*) echo "runs dir must be outside the repository" >&2; exit 2 ;; esac
+
+# The prompt is the text after "**Prompt:**" in the section for this id.
+prompt="$(awk -v id="## $id " 'index($0, id) == 1 { on = 1; next } /^## / { on = 0 } on && /^\*\*Prompt:\*\*/ { sub(/^\*\*Prompt:\*\* */, ""); sub(/ *\(Run in a seeded workspace.*$/, ""); print; exit }' "$repo_root/benchmarks/prompts.md")"
+[ -n "$prompt" ] || { echo "no prompt found for $id" >&2; exit 2; }
+
+dir="$runs/$id/$cond-$n"
+rm -rf "$dir"; mkdir -p "$dir"
+seed="$repo_root/benchmarks/seeds/$(echo "$id" | tr 'B' 'b')"
+if [ -d "$seed" ]; then
+  cp -r "$seed"/. "$dir"/
+  rm -f "$dir/ANSWERS.md"
+fi
+
+plugin_args=()
+if [ "$cond" = "with" ]; then
+  p="$repo_root/plugins/designkit"
+  case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) p="$(cygpath -m "$p")" ;; esac
+  plugin_args=(--plugin-dir "$p")
+fi
+
+meta="$runs/$id/$cond-$n.meta.txt"
+{
+  echo "prompt_id=$id"; echo "condition=$cond"; echo "run=$n"; echo "model=$model"
+  echo "claude=$("$bin" --version 2>/dev/null)"
+  echo "designkit_commit=$(git -C "$repo_root" rev-parse --short HEAD)"
+  echo "started=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  echo "prompt=$prompt"
+} >"$meta"
+
+cd "$dir" || exit 2
+"$bin" -p "$prompt" --model "$model" "${plugin_args[@]}" \
+  --setting-sources project --permission-mode acceptEdits \
+  --output-format stream-json --verbose --no-session-persistence \
+  --max-budget-usd "$budget" >"$runs/$id/$cond-$n.transcript.jsonl" 2>"$runs/$id/$cond-$n.stderr.txt"
+status=$?
+echo "finished=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >>"$meta"
+echo "exit=$status" >>"$meta"
+echo "$id $cond-$n exit=$status"

@@ -135,7 +135,9 @@ Self-test: the checker is run against the seeds in CI. The seeds with planted de
 
 ### Status
 
-**No benchmark runs have been performed yet.** There is no measured evidence so far that DesignKit improves output. That evidence is a release requirement.
+A four-prompt pilot (one run per condition, no rendering, judge not blind) is recorded in `benchmarks/results/2026-11-30-opus-5-5-pilot.md`. It validated the harness and showed mixed results: a small advantage on the landing page, a mixed result on the dashboard, and ties on two seeded tasks that proved too easy. **No full benchmark has been run.** There is still no reliable evidence that DesignKit improves output. That evidence is a release requirement.
+
+Runs are made with `bash scripts/benchmark-run.sh <id> <with|without> <n>` and summarized with `node scripts/benchmark-summarize.mjs`. Runs go to a directory outside the repository so the model cannot read the plugin source or the answer keys.
 
 ### Planned move to `claude plugin eval`
 
