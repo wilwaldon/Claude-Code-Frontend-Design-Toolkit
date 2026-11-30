@@ -1,0 +1,10 @@
+{
+  "name": "designkit",
+  "version": "0.1.0",
+  "description": "Original frontend design workflows for building, auditing and refining interfaces.",
+  "author": {
+    "name": "Wil Waldon"
+  },
+  "repository": "https://github.com/wilwaldon/Claude-Code-Frontend-Design-Toolkit",
+  "license": "MIT"
+}
