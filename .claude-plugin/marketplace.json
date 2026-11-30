@@ -1,0 +1,14 @@
+{
+  "name": "frontend-toolkit",
+  "owner": {
+    "name": "Wil Waldon"
+  },
+  "plugins": [
+    {
+      "name": "designkit",
+      "source": "./plugins/designkit",
+      "description": "Free frontend design workflows",
+      "version": "0.1.0"
+    }
+  ]
+}
