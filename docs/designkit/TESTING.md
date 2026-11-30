@@ -1,0 +1,153 @@
+# Testing
+
+Four layers. The first three are automated and quick. The fourth is the benchmark, which needs model runs and a person.
+
+| Layer | Question it answers | Command | Runs in CI |
+|---|---|---|---|
+| 1. Structural validation | Is the plugin well-formed, portable, self-contained and free of forbidden content? | `node scripts/validate.mjs` | Yes |
+| 2. Official validation and install | Does Claude Code accept and install it? | `claude plugin validate`, `bash scripts/test-install.sh` | No (needs the CLI) |
+| 3. Originality | Does any prose match an upstream source? | `node scripts/research/check-originality.mjs` | No (needs the research clones) |
+| 4. Benchmark | Does the plugin make frontend output better? | See "Benchmark" | No (model calls) |
+
+## 1. Structural validation
+
+`node scripts/validate.mjs` exits 0 on success and 1 on any error. `--json` gives machine-readable output.
+
+What it enforces:
+
+**Manifests**
+- `marketplace.json`: name, `owner.name`, plugin entries with an existing `./` source, no `version` in entries.
+- `plugin.json`: kebab-case name that matches the directory, no reserved prefix, only allow-listed keys, semver version, description, author, repository, MIT licence, listed in the marketplace.
+- Nothing but `plugin.json` inside `.claude-plugin/`.
+
+**Distribution**
+- Only `.md` files, `plugin.json` and `LICENSE` in the plugin. No hooks, agents, commands, `bin`, MCP or LSP configuration.
+- No symlinks. Each file under 256 KiB. At most 512 files.
+- Plugin README of at least 40 words. Plugin `LICENSE` identical to the root `LICENSE`.
+
+**Skills**
+- Exactly the thirteen expected skills.
+- Frontmatter: only `name`, `description`, `license`, single-line values. `name` equals the directory, lowercase kebab-case, at most 64 characters, without "claude" or "anthropic".
+- Description between 80 and 1,024 characters, no angle brackets, states when to use the skill, unique.
+- SKILL.md body at most 150 lines with a top-level heading.
+- References are markdown, one level deep in `references/`, at most 250 lines, no frontmatter, each linked from SKILL.md.
+- Links resolve and stay inside the skill directory. No Claude Code path variables.
+- The "Project context" section matches `shared/project-context.md`.
+
+**Content safety**
+- No URLs in skills. No install or download instructions.
+- No HTML comments, invisible or bidirectional control characters, or long encoded blobs.
+
+**Repository**
+- Required documents exist.
+- No upstream or dependency content is tracked.
+- Root `README.md` is identical to `origin/main`.
+
+CI runs this on every push and pull request (`.github/workflows/validate.yml`), together with the shared-section sync check and a self-test of the benchmark checker against the seeds.
+
+## 2. Official validation and install test
+
+```text
+claude plugin validate .
+claude plugin validate ./plugins/designkit
+bash scripts/test-install.sh
+```
+
+The install test sets `CLAUDE_CONFIG_DIR` to a throwaway directory, adds this repository as a local marketplace, installs `designkit@frontend-toolkit`, confirms the install record and that all thirteen skills are in the installed copy, then removes the sandbox. It makes no model calls and does not touch your real configuration.
+
+Recorded results:
+
+| Date | Claude Code | Platform | `validate` | Install test |
+|---|---|---|---|---|
+| 2026-11-30 | 2.1.7 | Windows 11, Git Bash | Pass (marketplace and plugin) | Pass, 13 skills installed |
+
+Note: 2.1.7 is the version found on PATH on the development machine and is older than current releases. It lacks `claude plugin list` (the script falls back to the install record) and rejects the `displayName` manifest key, which is why that key is not used. Re-run on a current version before release and add a row.
+
+### Manual checks not yet automated
+
+Record each with date, version and result in the table above or in a results file.
+
+| Check | How | State |
+|---|---|---|
+| Skills load in a Claude Code session | `claude --plugin-dir ./plugins/designkit`, confirm 13 skills are listed and `/designkit:designkit` runs | Not yet recorded |
+| Natural-language triggering | For each skill, three prompts that should trigger it and three that should not. Note which skill loads. | Not started |
+| Claude desktop app, plugin install | Customize, Plugins, Add, add the marketplace or upload a zip of `plugins/designkit` | Not started |
+| Single skill upload | Zip one skill directory, upload as a skill in the desktop app or claude.ai, confirm it loads and its reference links work | Not started |
+| Cowork | Install and run one prompt | Not started |
+| Context cost | `claude plugin details designkit` on a current CLI, record the token cost of descriptions | Not started |
+
+## 3. Originality
+
+```text
+bash scripts/research/clone-upstreams.sh
+node scripts/research/check-originality.mjs
+```
+
+The check indexes every nine-word prose sequence in the plugin and scans every text file in the research clones for the same sequence. Fenced code, inline code and sequences that are mostly numbers are excluded. The gate is zero overlapping file pairs. Options: `--n <words>` to change the sequence length, `--max <count>` to allow a number of overlaps (use only with a documented attribution).
+
+Recorded results:
+
+| Date | Upstream commits | Plugin sequences | Upstream files scanned | Overlaps |
+|---|---|---|---|---|
+| 2026-11-30 | `research/upstreams.tsv` at this commit | about 23,300 | 18,506 | 0 |
+
+Three short coincidental matches were found on the first run (generic phrases about keyboard access, a WCAG criterion summary and browser fallbacks) and reworded.
+
+Limits: this catches copying and near-copying. It cannot detect paraphrase or similarity of structure. Authors follow the writing rule in AGENTS.md, and a person reads each skill before release.
+
+## 4. Benchmark
+
+Location: `benchmarks/`.
+
+| File | Purpose |
+|---|---|
+| `prompts.md` | Twelve tasks with the skills each should exercise and the failure to watch for |
+| `seeds/` | Starting projects, several with planted defects and answer keys |
+| `rubric.md` | Protocol, eleven judged criteria with anchors, planted-defect scoring, release threshold |
+| `checks.mjs` | Static checks on generated output: about thirty objective signals |
+| `results/TEMPLATE.md` | Record format for a run |
+
+### Running it
+
+For each prompt, for each condition (with plugin, without plugin), at least three times:
+
+```text
+mkdir -p benchmarks/runs/B01/with-1
+cd benchmarks/runs/B01/with-1
+claude --plugin-dir ../../../../plugins/designkit
+```
+
+For seeded prompts, copy the seed in first and leave out `ANSWERS.md`. For the without-plugin condition, start `claude` with no `--plugin-dir` and with DesignKit not installed. Give the prompt verbatim. Then:
+
+```text
+node benchmarks/checks.mjs benchmarks/runs/B01/with-1 --json > benchmarks/runs/B01/with-1.checks.json
+```
+
+Capture screenshots at 320, 768 and 1440 wide, judge blind against `rubric.md`, and record the results from `results/TEMPLATE.md` into `benchmarks/results/<date>-<model>.md`. `benchmarks/runs/` is ignored by git. Results files are committed.
+
+### What the static checks cover
+
+Document basics (language, title, viewport, zoom), structure (single h1, heading order, main landmark), images (alt, dimensions), controls (labels, no click handlers on non-interactive elements, no positive tabindex), focus and motion (focus styles, reduced-motion handling, `transition: all`, layout-property transitions, long durations), tokens and consistency (custom properties, literal colors outside tokens, distinct font sizes and families, off-scale spacing), responsiveness (queries or fluid sizing, wide fixed widths, measure constraint), performance signals (lazy first image, `font-display`, blocking head scripts), and content honesty (lorem ipsum, placeholder links). Informational counts of gradients, radii, shadows, backdrop blur and emoji give context to the judged review and are never failures.
+
+These are regex heuristics over source text. They are not a browser, not an accessibility audit and not a performance measurement. They give a cheap, repeatable signal for comparing two conditions.
+
+Self-test: the checker is run against the seeds in CI. The seeds with planted defects must fail specific checks, which guards against the checker silently passing everything.
+
+### Status
+
+**No benchmark runs have been performed yet.** There is no measured evidence so far that DesignKit improves output. That evidence is a release requirement.
+
+### Planned move to `claude plugin eval`
+
+Official documentation describes `claude plugin eval` (Claude Code 2.1.269 or later), which runs each case with and without the plugin and applies graders. Once that version is the tested baseline, the twelve prompts become eval cases and the static checks and planted-defect keys become graders. The current harness stays format-neutral until then.
+
+## Release gate
+
+All must hold before merging to `main`:
+
+1. Layer 1 passes in CI.
+2. Layer 2 passes on a current Claude Code release, recorded above.
+3. Layer 3 reports zero overlaps against freshly pinned upstreams, recorded above.
+4. Manual checks in section 2 are recorded, including the desktop app.
+5. Benchmark results meet the threshold in `benchmarks/rubric.md`, recorded in `benchmarks/results/`.
+6. The owner has completed the review items in LICENSE_AUDIT.md and ROADMAP.md.

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freight bookings</title>
+<style>
+body { margin: 0; font-family: system-ui, sans-serif; color: #1b1f24; background: #f3f4f6; }
+.wrap { width: 1200px; margin: 0 auto; }
+nav { background: #1b1f24; }
+nav ul { display: flex; gap: 32px; list-style: none; padding: 0 24px; width: 1200px; margin: 0 auto; box-sizing: border-box; }
+nav a { display: block; color: #fff; text-decoration: none; padding: 14px 0; font-size: 13px; white-space: nowrap; }
+h1 { font-size: 28px; margin: 32px 24px 16px; }
+.filters { display: flex; gap: 12px; margin: 0 24px 16px; }
+.filters input, .filters select { height: 28px; font-size: 13px; width: 220px; }
+table { width: 1152px; margin: 0 24px; border-collapse: collapse; background: #fff; }
+th, td { padding: 10px 12px; border-bottom: 1px solid #e3e5e8; text-align: left; font-size: 13px; white-space: nowrap; }
+th { background: #fafafa; }
+</style>
+</head>
+<body>
+<nav><ul>
+  <li><a href="/bookings" aria-current="page">Bookings</a></li><li><a href="/drivers">Drivers</a></li><li><a href="/vehicles">Vehicles</a></li>
+  <li><a href="/customers">Customers</a></li><li><a href="/invoices">Invoices</a></li><li><a href="/reports">Reports</a></li><li><a href="/settings">Settings</a></li>
+</ul></nav>
+<div class="wrap">
+  <h1>Bookings</h1>
+  <div class="filters">
+    <input type="text" placeholder="Search bookings">
+    <select><option>All statuses</option><option>Booked</option><option>In transit</option><option>Delayed</option></select>
+  </div>
+  <table>
+    <thead><tr><th>Ref</th><th>Customer</th><th>Date</th><th>Origin</th><th>Destination</th><th>Weight</th><th>Status</th><th>Driver</th><th>Price</th></tr></thead>
+    <tbody>
+      <tr><td>BK-2040</td><td>Okafor Hardware</td><td>2 Dec</td><td>Leeds</td><td>Carlisle</td><td>420 kg</td><td>In transit</td><td>M. Reyes</td><td>$310.00</td></tr>
+      <tr><td>BK-2041</td><td>Brightwater Dairy</td><td>2 Dec</td><td>Hull</td><td>Newcastle upon Tyne</td><td>1180 kg</td><td>Delayed</td><td>S. Lindqvist</td><td>$540.00</td></tr>
+      <tr><td>BK-2042</td><td>Pell and Sons</td><td>3 Dec</td><td>Sheffield</td><td>Inverness</td><td>65 kg</td><td>Booked</td><td>Unassigned</td><td>$720.00</td></tr>
+      <tr><td>BK-2043</td><td>Northgate Print</td><td>3 Dec</td><td>York</td><td>Aberdeen</td><td>240 kg</td><td>Booked</td><td>A. Banerjee</td><td>$690.00</td></tr>
+      <tr><td>BK-2044</td><td>Harrow Ceramics</td><td>4 Dec</td><td>Stoke-on-Trent</td><td>Edinburgh</td><td>905 kg</td><td>Loading</td><td>T. Nakamura</td><td>$480.00</td></tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

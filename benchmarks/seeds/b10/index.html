@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marrow Street Bakery: order for collection</title>
+<style>
+:root { --ink: #2a211c; --crust: #a9502b; --flour: #fbf8f3; --line: #e6ddd0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Georgia, serif; background: var(--flour); color: var(--ink); line-height: 1.5; }
+header { position: sticky; top: 0; background: var(--flour); border-bottom: 1px solid var(--line); padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+header nav a { margin-left: 24px; color: var(--ink); white-space: nowrap; }
+.hero { padding: 64px 24px; }
+.hero h1 { font-size: 64px; line-height: 1.05; margin: 0 0 16px; width: 640px; }
+.hero p { font-size: 1.125rem; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 0 24px 64px; }
+.item { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.item:nth-child(2) { padding: 14px 20px 20px 26px; }
+.item h2 { margin: 0 0 4px; font-size: 1.25rem; }
+.item .tag { display: inline-block; height: 22px; width: 90px; overflow: hidden; background: #f1e6d6; border-radius: 11px; padding: 0 8px; font-size: 0.75rem; line-height: 22px; white-space: nowrap; }
+.item .price { color: #c9bfb2; }
+.item img { width: 100%; height: 140px; border-radius: 8px; }
+.item a { display: inline-block; margin-top: 12px; background: var(--crust); color: white; padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; text-decoration: none; }
+#hours { scroll-margin-top: 0; padding: 0 24px 96px; }
+footer { padding: 24px; border-top: 1px solid var(--line); }
+footer p { margin: 0; }
+</style>
+</head>
+<body>
+<header><strong>Marrow Street Bakery</strong><nav><a href="#order">Order</a><a href="#hours">Hours</a><a href="#find">Find us</a><a href="#wholesale">Wholesale enquiries</a></nav></header>
+<main>
+<section class="hero">
+  <h1>Order by 4 pm, collect warm at 7 am.</h1>
+  <p>Naturally leavened loaves baked overnight in a wood-fired oven on Marrow Street, with flour from two mills in the county and nothing in the dough that you would not recognise, ready for collection from the hatch on the corner before the morning trains, wrapped in paper and still warm enough to steam the bag when you carry it home.</p>
+</section>
+<section class="grid" id="order">
+  <article class="item"><img src="loaf.svg" alt="Country loaf with a dark crust"><h2>Country loaf</h2><span class="tag">Contains wheat and rye</span><p class="price">$7.50</p><a href="#add-country">Add</a></article>
+  <article class="item"><img src="loaf.svg" alt="Seeded batard"><h2>Seeded batard</h2><span class="tag">Contains sesame</span><p class="price">$8.00</p><a href="#add-seeded">Add</a></article>
+  <article class="item"><img src="loaf.svg" alt="Six morning buns"><h2>Morning buns, half dozen</h2><span class="tag">Contains milk, egg and wheat</span><p class="price">$12.00</p><a href="#add-buns">Add</a></article>
+</section>
+<section id="hours"><h2>Hours</h2><p>Hatch open 7 am to 1 pm, Tuesday to Saturday.</p></section>
+</main>
+<footer><p>Marrow Street Bakery, 4 Marrow Street.</p></footer>
+</body>
+</html>

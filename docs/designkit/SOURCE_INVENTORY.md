@@ -1,61 +1,95 @@
 # Source inventory
-Extracted from the existing toolkit README. These are research candidates, not approved dependencies. No third-party content is bundled. Each requires pinned commit, license inspection at the relevant path, notices, capability review and explicit approval before reuse.
 
-| Repository | Status |
-|---|---|
-| [vercel-labs/skills](https://github.com/vercel-labs/skills) | Pending audit |
-| [anthropics/claude-code](https://github.com/anthropics/claude-code) | Pending audit |
-| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Pending audit |
-| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Pending audit |
-| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Pending audit |
-| [Dammyjay93/interface-design](https://github.com/Dammyjay93/interface-design) | Pending audit |
-| [jakubkrehel/make-interfaces-feel-better](https://github.com/jakubkrehel/make-interfaces-feel-better) | Pending audit |
-| [claudekit/frontend-design-pro-demo](https://github.com/claudekit/frontend-design-pro-demo) | Pending audit |
-| [bencium/bencium-marketplace](https://github.com/bencium/bencium-marketplace) | Pending audit |
-| [anthropics/skills](https://github.com/anthropics/skills) | Pending audit |
-| [google-labs-code/design.md](https://github.com/google-labs-code/design.md) | Pending audit |
-| [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | Pending audit |
-| [blencorp/claude-code-kit](https://github.com/blencorp/claude-code-kit) | Pending audit |
-| [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | Pending audit |
-| [emilkowalski/skills](https://github.com/emilkowalski/skills) | Pending audit |
-| [freshtechbro/claudedesignskills](https://github.com/freshtechbro/claudedesignskills) | Pending audit |
-| [kylezantos/design-motion-principles](https://github.com/kylezantos/design-motion-principles) | Pending audit |
-| [remotion-dev/skills](https://github.com/remotion-dev/skills) | Pending audit |
-| [aboul3ata/lazyweb-skill](https://github.com/aboul3ata/lazyweb-skill) | Pending audit |
-| [wondelai/skills](https://github.com/wondelai/skills) | Pending audit |
-| [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Pending audit |
-| [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills) | Pending audit |
-| [figma/mcp-server-guide](https://github.com/figma/mcp-server-guide) | Pending audit |
-| [GLips/Figma-Context-MCP](https://github.com/GLips/Figma-Context-MCP) | Pending audit |
-| [figma/code-connect](https://github.com/figma/code-connect) | Pending audit |
-| [nexu-io/open-design](https://github.com/nexu-io/open-design) | Pending audit |
-| [21st-dev/magic-mcp](https://github.com/21st-dev/magic-mcp) | Pending audit |
-| [magicuidesign/mcp](https://github.com/magicuidesign/mcp) | Pending audit |
-| [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) | Pending audit |
-| [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) | Pending audit |
-| [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Pending audit |
-| [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | Pending audit |
-| [lackeyjb/playwright-skill](https://github.com/lackeyjb/playwright-skill) | Pending audit |
-| [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) | Pending audit |
-| [AccessLint/skills](https://github.com/AccessLint/skills) | Pending audit |
-| [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | Pending audit |
-| [millionco/react-doctor](https://github.com/millionco/react-doctor) | Pending audit |
-| [benjitaylor/agentation](https://github.com/benjitaylor/agentation) | Pending audit |
-| [aidenybai/react-grab](https://github.com/aidenybai/react-grab) | Pending audit |
-| [upstash/context7](https://github.com/upstash/context7) | Pending audit |
-| [vercel/next-devtools-mcp](https://github.com/vercel/next-devtools-mcp) | Pending audit |
-| [yusufkaraaslan/Skill_Seekers](https://github.com/yusufkaraaslan/Skill_Seekers) | Pending audit |
-| [vercel/next.js](https://github.com/vercel/next.js) | Pending audit |
-| [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills) | Pending audit |
-| [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | Pending audit |
-| [ibelick/ui-skills](https://github.com/ibelick/ui-skills) | Pending audit |
-| [glitternetwork/pinme](https://github.com/glitternetwork/pinme) | Pending audit |
-| [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | Pending audit |
-| [jqueryscript/awesome-claude-code](https://github.com/jqueryscript/awesome-claude-code) | Pending audit |
-| [travisvn/awesome-claude-skills](https://github.com/travisvn/awesome-claude-skills) | Pending audit |
-| [BehiSecc/awesome-claude-skills](https://github.com/BehiSecc/awesome-claude-skills) | Pending audit |
-| [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills) | Pending audit |
-| [ComposioHQ/awesome-claude-plugins](https://github.com/ComposioHQ/awesome-claude-plugins) | Pending audit |
-| [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Pending audit |
+Generated by `scripts/research/build-docs.mjs` on 2026-11-30 from `research/upstreams.tsv` and `research/findings/`. Do not edit the table by hand.
 
-Also inspect non-GitHub resources and installation references in the README; this inventory is not an exhaustive license audit.
+Every repository referenced by the toolkit README, pinned to the commit that was audited. These are research sources. **None of their content is bundled in the DesignKit plugin.** Clones live outside this repository (see DEVELOPMENT.md) and are never committed.
+
+Verdict key: `REUSE-OK` permissive and clean; `REUSE-WITH-CONDITIONS` permissive with obligations or mixed content; `IDEAS-ONLY` no usable licence, conflicting terms, restrictive terms or third-party material; `LINK-ONLY` a tool, server or list that is only linked from the README. Details are in LICENSE_AUDIT.md.
+
+| Repository | Audited commit | Commit date | Type | Skills | Design relevance | Verdict | Security flags |
+|---|---|---|---|---|---|---|---|
+| [vercel-labs/skills](https://github.com/vercel-labs/skills) | `281623211e5a315d8c60dc08bf5cd911c1d8fd46` | 2026-11-30 | CLI/tool | 5 | medium | LINK-ONLY | 3 |
+| [anthropics/claude-code](https://github.com/anthropics/claude-code) | `8dc5794cacc417dfb6d92fca65c503872275f3ee` | 2026-11-30 | marketplace | 0 | low | IDEAS-ONLY | 3 |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `e133001fee028d577d3640aecc107f4d6805cf34` | 2026-11-30 | Claude plugin | 27 | high | REUSE-WITH-CONDITIONS | 4 |
+| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | `8dcc92c1970fa40d204dcdcce42bda9862371501` | 2026-11-30 | skill pack | 13 | high | REUSE-WITH-CONDITIONS | 5 |
+| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | `952435f63acece7d2fcb4b4d3c1786c1c43603e0` | 2026-11-27 | skill pack | 1 | high | REUSE-WITH-CONDITIONS | 2 |
+| [Dammyjay93/interface-design](https://github.com/Dammyjay93/interface-design) | `2f9be3206855bcb2d1d0af262c8bae25cba6658d` | 2026-06-20 | Claude plugin | 1 | high | REUSE-OK | 1 |
+| [jakubkrehel/make-interfaces-feel-better](https://github.com/jakubkrehel/make-interfaces-feel-better) | `6d9f2f1df10e8ce2ae1708598a73b0506fb98794` | 2026-11-17 | skill pack | 1 | high | REUSE-OK |  |
+| [claudekit/frontend-design-pro-demo](https://github.com/claudekit/frontend-design-pro-demo) | `756b8d99618b2c4e8a90c89a99f678009468aae3` | 2025-11-29 | Claude plugin | 2 | high | IDEAS-ONLY |  |
+| [bencium/bencium-marketplace](https://github.com/bencium/bencium-marketplace) | `00261c116a1daa02c7ade19d9ad2a6820a75913a` | 2026-11-27 | marketplace | 17 | high | REUSE-WITH-CONDITIONS | 3 |
+| [anthropics/skills](https://github.com/anthropics/skills) | `e4bb5d960d87126ff3b3a8af1a104b7db67560ba` | 2026-11-16 | skill pack | 20 | high | REUSE-WITH-CONDITIONS |  |
+| [google-labs-code/design.md](https://github.com/google-labs-code/design.md) | `db977b3c1d1f309269f43d5d17ae828d54bd6ae3` | 2026-11-17 | CLI/tool | 4 | high | REUSE-WITH-CONDITIONS |  |
+| [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | `fcc70284932276d085f01ef9f83edde90b1258cb` | 2026-10-28 | awesome-list | 0 | high | IDEAS-ONLY |  |
+| [blencorp/claude-code-kit](https://github.com/blencorp/claude-code-kit) | `d1b17ed60a7fa870ca4346dcbbac9a54602ca7af` | 2025-11-28 | CLI/tool | 12 | medium | REUSE-OK | 1 |
+| [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | `aed9cfd3277740755f6bfc1155c7aa645403b760` | 2026-04-21 | skill pack | 8 | high | REUSE-OK | 2 |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | `cdc447ac47ade70daa931b5134a56f9ba0b26e95` | 2026-11-29 | skill pack | 20 | high | REUSE-OK |  |
+| [freshtechbro/claudedesignskills](https://github.com/freshtechbro/claudedesignskills) | `1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd` | 2025-11-19 | marketplace | 90 | high | IDEAS-ONLY | 2 |
+| [kylezantos/design-motion-principles](https://github.com/kylezantos/design-motion-principles) | `4a9ca879f24a361f4dca4174fe2da0f67b5ddee3` | 2026-05-30 | skill pack | 1 | high | IDEAS-ONLY |  |
+| [remotion-dev/skills](https://github.com/remotion-dev/skills) | `10b5cd071dbddba63e0cf14f651a0dea529eae53` | 2026-11-30 | skill pack | 14 | medium | IDEAS-ONLY |  |
+| [aboul3ata/lazyweb-skill](https://github.com/aboul3ata/lazyweb-skill) | `6e653280d7bd1c8091c8e38e202297edf5581ce2` | 2026-11-09 | skill pack | 16 | high | LINK-ONLY | 5 |
+| [wondelai/skills](https://github.com/wondelai/skills) | `436074a61568d7805e94607bdedec4a73784a6da` | 2026-11-30 | marketplace | 199 | medium | IDEAS-ONLY | 1 |
+| [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | `39e9ba2941c68c8ec50c00543680137ff5bf2bea` | 2026-11-29 | skill pack | 16 | high | REUSE-WITH-CONDITIONS | 2 |
+| [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills) | `8ad1b687ecf80e431bb950a47d432bdc157a5d64` | 2026-11-30 | Claude plugin | 72 | medium | REUSE-OK | 3 |
+| [figma/mcp-server-guide](https://github.com/figma/mcp-server-guide) | `b87e166152958ad0cac17c709db63c7cf0e40e56` | 2026-11-30 | Claude plugin | 38 | high | IDEAS-ONLY | 1 |
+| [GLips/Figma-Context-MCP](https://github.com/GLips/Figma-Context-MCP) | `c083d65c7e002923e7cb98f4e3bdafb105e90f6d` | 2026-06-24 | MCP server | 0 | high | LINK-ONLY | 1 |
+| [figma/code-connect](https://github.com/figma/code-connect) | `53f3c81df96d909aa12573b59f7b9eb3d3c378f0` | 2026-11-20 | CLI/tool | 0 | medium | LINK-ONLY |  |
+| [nexu-io/open-design](https://github.com/nexu-io/open-design) | `556ccc524a803e5d914883d888ee7e15c46b42ce` | 2026-11-29 | CLI/tool | 562 | high | IDEAS-ONLY | 6 |
+| [21st-dev/magic-mcp](https://github.com/21st-dev/magic-mcp) | `6b5299e8a83ceffa73d4fc4e148905bb3eeeeb55` | 2026-09-09 | MCP server | 1 | high | LINK-ONLY | 2 |
+| [magicuidesign/mcp](https://github.com/magicuidesign/mcp) | `97a48faefbd92ab8d17579d0d26ff18dba0be7f6` | 2026-11-28 | MCP server | 0 | high | LINK-ONLY |  |
+| [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) | `5acc195d2e4ebb9283d3465e765082bbb7a6544c` | 2026-11-30 | MCP server | 0 | medium | LINK-ONLY | 1 |
+| [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) | `0083b63cac8b784c3fe163785b481c4734edbe26` | 2026-11-30 | CLI/tool | 2 | medium | LINK-ONLY | 1 |
+| [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | `b4a7e6b4986e5820532a423dbc5dd14f363a1612` | 2026-11-30 | MCP server | 8 | medium | LINK-ONLY | 4 |
+| [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | `f70fe8d918b364ad735d5535c853893d15d32cdb` | 2026-11-30 | CLI/tool | 12 | medium | LINK-ONLY | 3 |
+| [lackeyjb/playwright-skill](https://github.com/lackeyjb/playwright-skill) | `dd47a6a023e249eb1b36e9e943eab89d0900865d` | 2026-08-14 | Claude plugin | 1 | medium | REUSE-OK |  |
+| [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) | `afa8da942115f2961fdbfa80807ea0b232ff6c00` | 2026-08-24 | skill pack | 6 | high | REUSE-OK | 1 |
+| [AccessLint/skills](https://github.com/AccessLint/skills) | `87d9349f4220dd0051721ea69a793176af871fce` | 2026-11-29 | Claude plugin | 5 | high | IDEAS-ONLY | 2 |
+| [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | `5a37a6329fbad3666c3207392a6a7c0110e92efb` | 2026-11-20 | skill pack | 9 | high | IDEAS-ONLY | 2 |
+| [millionco/react-doctor](https://github.com/millionco/react-doctor) | `b6ba66ef427bf81995555e380eeba679f8b5d305` | 2026-11-17 | CLI/tool | 17 | medium | IDEAS-ONLY | 3 |
+| [benjitaylor/agentation](https://github.com/benjitaylor/agentation) | `0e3236eb1a0f5577852ab7bb5121f5dd46d42f1d` | 2026-09-21 | CLI/tool | 2 | high | IDEAS-ONLY | 3 |
+| [aidenybai/react-grab](https://github.com/aidenybai/react-grab) | `c695bdbaea103d3dae1a28c1bd03ea5c64561cbc` | 2026-11-17 | CLI/tool | 1 | high | LINK-ONLY | 1 |
+| [upstash/context7](https://github.com/upstash/context7) | `4bd22b292aa48f37fb5789a36b4575bbc5cedf48` | 2026-11-30 | MCP server | 10 | low | LINK-ONLY | 1 |
+| [vercel/next-devtools-mcp](https://github.com/vercel/next-devtools-mcp) | `1b212fcfcdcbe258fde6a1111ae75a3d522692bf` | 2026-11-28 | MCP server | 0 | low | LINK-ONLY | 2 |
+| [yusufkaraaslan/Skill_Seekers](https://github.com/yusufkaraaslan/Skill_Seekers) | `4aed91194d309e0323d5a5904f09a3ef0a3bf07e` | 2026-11-27 | CLI/tool | 26 | low | LINK-ONLY | 3 |
+| [vercel/next.js](https://github.com/vercel/next.js) | `3266b88b4e3a9e30daaa5020beb1aa25e4e61554` | 2026-11-30 | skill pack | 30 | low | REUSE-OK | 2 |
+| [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills) | `be2a406907dbc61b73e6827ded415c96139d13a2` | 2026-07-24 | awesome-list | 864 | medium | IDEAS-ONLY | 1 |
+| [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | `0e181866f095b5f06d005133876e926515390d95` | 2026-10-19 | skill pack | 13 | medium | REUSE-OK |  |
+| [ibelick/ui-skills](https://github.com/ibelick/ui-skills) | `995847c9bde008ff461859f81c9308b3e7524a9c` | 2026-11-30 | docs/guide | 0 | medium | REUSE-WITH-CONDITIONS | 3 |
+| [glitternetwork/pinme](https://github.com/glitternetwork/pinme) | `7822b0501607786958ecb458f3bd02a061933efa` | 2026-07-12 | CLI/tool | 7 | low | LINK-ONLY | 3 |
+| [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | `ef0e930f5847ea9df031f3ff6098e2ad0580b3f4` | 2026-11-30 | awesome-list | 0 | low | LINK-ONLY |  |
+| [jqueryscript/awesome-claude-code](https://github.com/jqueryscript/awesome-claude-code) | `5f425db139fcaab2e715d9ff5f7acaa8ec84470f` | 2026-11-30 | awesome-list | 0 | low | LINK-ONLY |  |
+| [travisvn/awesome-claude-skills](https://github.com/travisvn/awesome-claude-skills) | `1da55aa810f206d3fe2005e7e3989b15a275d942` | 2026-04-28 | awesome-list | 0 | low | LINK-ONLY |  |
+| [BehiSecc/awesome-claude-skills](https://github.com/BehiSecc/awesome-claude-skills) | `adf99015a0ad4dac11711c261f0f9b433e4215e7` | 2026-11-02 | awesome-list | 0 | low | LINK-ONLY |  |
+| [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills) | `e299ea59dfc94372b4d779c1de4fe98424a27782` | 2026-11-29 | awesome-list | 0 | low | LINK-ONLY |  |
+| [ComposioHQ/awesome-claude-plugins](https://github.com/ComposioHQ/awesome-claude-plugins) | `c511c77b6e4860bc076e5c5b3ac55c51030d602d` | 2026-11-05 | marketplace | 23 | medium | IDEAS-ONLY | 3 |
+| [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | `0fbfda5a91f4adc311daca25acc99132f40f0b6e` | 2026-11-25 | marketplace | 62 | high | REUSE-WITH-CONDITIONS | 5 |
+| [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | `c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7` | 2026-11-30 | component library | 2 | high | REUSE-OK | 1 |
+| [storybookjs/mcp](https://github.com/storybookjs/mcp) | `4589b69a081272508be2b00220f38b9d6ee488de` | 2026-09-07 | MCP server | 8 | medium | LINK-ONLY | 3 |
+| [phrazzld/claude-config](https://github.com/phrazzld/claude-config) | not cloned | | | | | NOT-REVIEWED | repository not found at audit time |
+| [majesticlabs-dev/majestic-marketplace](https://github.com/majesticlabs-dev/majestic-marketplace) | `04e97708c250057244545febfc38039d2a525a8e` | 2026-09-10 | marketplace | 169 | medium | IDEAS-ONLY | 6 |
+| [alekspetrov/navigator](https://github.com/alekspetrov/navigator) | `540fcc7a87372c3f9a9760069975501d623eb724` | 2026-11-16 | Claude plugin | 34 | low | REUSE-OK | 5 |
+| [jezweb/claude-skills](https://github.com/jezweb/claude-skills) | `1260fa7439b36b18dbf16648ccc7fb44783f6c23` | 2026-10-09 | marketplace | 63 | medium | REUSE-OK | 3 |
+| [firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server) | `7782a1ef0c248a4c43a01202efc045fc4e553910` | 2026-11-30 | MCP server | 0 | low | LINK-ONLY | 2 |
+| [Useforclaude/skills-claude](https://github.com/Useforclaude/skills-claude) | not cloned | | | | | NOT-REVIEWED | repository not found at audit time |
+| [anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks) | `8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3` | 2026-11-20 | docs/guide | 4 | medium | REUSE-OK | 1 |
+
+## Resources without a public repository
+
+These README entries link to registries or product pages, not to a repository that could be cloned. They were not audited and nothing from them is used.
+
+| Resource | README link | Status |
+|---|---|---|
+| Design System Architect | mcp-market.vercel.app | Registry page only. Not audited. |
+| Design Tokens (phrazzld) | claude-plugins.dev | Source repository not found at audit time. |
+| UI Styling (ClaudeKit) | claudecodeskills.wayjet.io | Registry page only. Not audited. |
+| Create Design System Rules (Figma) | mcpservers.org | Registry page only. Requires Figma MCP. |
+| Motion Skill (jezweb) | skillsdirectory.com | The jezweb/claude-skills repository was audited; no Motion skill exists at the pinned commit. |
+| UI/UX Design Skill (Useforclaude) | claude-plugins.dev | Source repository not found at audit time. |
+| Visual Regression (navigator) | claude-plugins.dev | Audited through alekspetrov/navigator. |
+| Superdesign, Storybook docs, Firecrawl docs, Vercel MCP, TypeScript LSP | product sites or official marketplace | Linked only. |
+| Lazyweb, Mobbin | hosted services | Linked only. Paid tiers. |
+
+## Notes from the inventory
+
+- `anthropics/claude-code` no longer contains `plugins/frontend-design` at the audited commit. The README link is stale. The plugin lives in `anthropics/claude-plugins-official`.
+- `ibelick/ui-skills` is the registry website source. The skill texts the README describes are not in it.
+- Security flags are listed in `research/findings/inventory.md`. Several upstream projects ship hooks, installers piped to a shell, telemetry or binaries. That is a reason DesignKit ships none of those.
