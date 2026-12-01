@@ -4,13 +4,13 @@ Pages that persuade, sell or report are carried by photography. A page of type, 
 
 ## Where images come from
 
-Look first for the project's own images, in an assets or images folder, and use what is there. If there are none and the brief does not say, ask the user once, before planning, and offer these three answers:
+Look first for the project's own images, in an assets or images folder, and use what is there. If there are none and the brief does not say, ask the user once, before planning, and offer these two answers:
 
 1. **"I have images."** Ask for the folder or the files. Open and look at every one before designing. Note what each shows, its shape and its size, and plan the page around the strongest. Never enlarge an image past its own pixel size. If a slot has no image that fits, say which and what it needs.
 2. **"Find placeholders for me."** Search Unsplash for photographs that fit the build, as described under "Searching for placeholders" below. They are stand-ins the user will replace, so mark them as described further down.
-3. **"No photographs."** Carry the page with drawn work in SVG, CSS or canvas: plans, sections, diagrams, maps, patterns, product interfaces. Right for dashboards and software, and a real choice for any subject that has a drawing tradition of its own.
+Photographs are the only pictures. Do not offer drawn illustration as a third answer, and never draw a scene, object, plan, map or pattern in SVG, CSS or canvas to stand in for a photograph. Drawn stand-ins read as cheap however carefully they are made. A product's own interface built in HTML and CSS, and charts of data, are content and are covered at the end of this file.
 
-When the question cannot be asked or is not answered, as in an unattended run, do not stop and do not search. Use placeholder photographs you can already identify, check each one, and say in the report that the user was not asked. If none can be checked, draw.
+When the question cannot be asked or is not answered, as in an unattended run, do not stop and do not search. Use placeholder photographs you can already identify, check each one, and say in the report that the user was not asked. If none can be checked, hold each slot as described under "If a fitting photograph cannot be found".
 
 ### Searching for placeholders
 
@@ -20,8 +20,8 @@ Only after the user picks the second answer.
 2. Search with a web search or web page tool the session already has. Take each photograph's identifier from the results and build its address on the image host as shown below. Link to it. Do not save image files into the project unless the user asks.
 3. Use only photographs under the free Unsplash licence. Skip any marked Unsplash+ or served from a "plus" address: those are paid.
 4. Check every photograph as described under "Check every image": it loads, and it shows what its brief asked for.
-5. **A refusal is final.** If a search or a page request is refused or fails, do not try another route to the same thing: no scripts, shell commands, other tools or helper agents. Tell the user the search was not possible here, then use photographs you can already identify, or draw.
-6. If the session has no web tool, say so and offer the other two answers, or photographs you can already identify.
+5. **A refusal is final.** If a search or a page request is refused or fails, do not try another route to the same thing: no scripts, shell commands, other tools or helper agents. Tell the user the search was not possible here, then use photographs you can already identify. Do not draw in their place.
+6. If the session has no web tool, say so, then ask for the user's own images or use photographs you can already identify.
 
 ## Art-direct before choosing
 
@@ -65,7 +65,7 @@ When no browser tool is available, say in the report that the images were not ch
 
 ### If a fitting photograph cannot be found
 
-Use a neutral placeholder that always loads, sized and cropped as the final image will be, and say so:
+First look for another photograph that suits the slot, or change the slot's brief to one a photograph can meet. Never draw the picture instead. If nothing fits, use a neutral placeholder that always loads, sized and cropped as the final image will be, and say so:
 
 ```html
 <img src="https://picsum.photos/seed/SEED/1600/1067" width="1600" height="1067"

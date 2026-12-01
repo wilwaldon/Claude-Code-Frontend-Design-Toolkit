@@ -82,12 +82,14 @@ These are floors for looking designed, taken from the references. Meeting them d
 
 ## The imagery problem
 
-A model writing HTML and CSS cannot produce photographs. The owner's decision on 2026-12-01: when setting up a new page or site, the plugin asks the user where the photographs come from. The user supplies them (option 1), or has the plugin search Unsplash for placeholders that fit the build, or chooses drawn work and no photographs (option 4). When nobody can be asked, the plugin uses placeholder photographs it can already identify and does not search. The options as first listed:
+A model writing HTML and CSS cannot produce photographs. The owner's decision on 2026-12-01: when setting up a new page or site, the plugin asks the user where the photographs come from. The user supplies them (option 1), or has the plugin search Unsplash for placeholders that fit the build. When nobody can be asked, the plugin uses placeholder photographs it can already identify and does not search.
+
+Drawn work (option 4) was offered as a third answer for a few hours and then removed, also on 2026-12-01: the owner judged the drawn garden plans and scenes on the landscaping pages "horrible". Every picture is now a photograph from the user or from Unsplash. A product's own interface built in HTML and CSS, and charts of data, are content and stay. The options as first listed:
 
 1. **The user supplies images.** The skill asks for them, or for a folder of them, and designs around what it is given.
 2. **Art-directed placeholders.** Where a photograph belongs, the page reserves its space at the right size and crop, with a tonal fill and a written brief for the photograph that should go there, so the layout is designed for imagery and the user drops pictures in.
 3. **Generated imagery** from an image model, if the user has one available in the session. Never required.
-4. **Richer drawn work** in SVG, CSS or canvas: gradient fields, generative patterns, detailed illustration. This suits dashboards and some products. It does not replace photography for a studio, a store or a news site.
+4. **Richer drawn work** in SVG, CSS or canvas: gradient fields, generative patterns, detailed illustration. This suits dashboards and some products. It does not replace photography for a studio, a store or a news site. Rejected by the owner on 2026-12-01.
 
 The plugin's rules still hold: free, no required service, no network dependency of its own.
 

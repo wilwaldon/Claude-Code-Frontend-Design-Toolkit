@@ -26,7 +26,7 @@ DesignKit gives Claude a working method for interface design: decide a direction
 
 ## What it does not do
 
-- No network access needed by the plugin. Skills never ask Claude to download or install anything. When you start a new page or site, DesignKit asks where the photographs come from: your own images, placeholder photographs it finds on Unsplash to fit the build, or none. It searches the web only if you choose that, using a web tool your session already has. Placeholder photographs load from Unsplash, are marked, are listed in the report and are meant to be replaced.
+- No network access needed by the plugin. Skills never ask Claude to download or install anything. When you start a new page or site, DesignKit asks where the photographs come from: your own images, or placeholder photographs it finds on Unsplash to fit the build. It does not draw illustrations in place of photographs. It searches the web only if you choose that, using a web tool your session already has. Placeholder photographs load from Unsplash, are marked, are listed in the report and are meant to be replaced.
 - No telemetry, analytics or usage reporting of any kind.
 - No hooks, agents, MCP servers, scripts or binaries. The plugin is markdown and two JSON manifests.
 - No API keys, accounts or paid services.

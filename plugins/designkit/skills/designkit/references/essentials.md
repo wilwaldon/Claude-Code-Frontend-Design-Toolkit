@@ -8,7 +8,7 @@ Condensed rules for each concern, for use when the matching specialist skill is 
 - Commit to: type voice, color stance, density, shape, imagery, motion character, one signature element.
 - For each visible choice ask whether it was chosen or arrived by default. Replace arrivals with choices the subject justifies, not with the next most common option.
 - Decide the page structure from the content, not from the usual skeleton. Open with the most convincing thing the product can show.
-- On a page that must persuade, make one visual from the subject's own material, in SVG or CSS.
+- On a page that must persuade, photographs carry a third or more of the page: the user's own, or placeholders from Unsplash that were checked to load and fit. Never draw an illustration in a photograph's place.
 - One loud element. Everything else quiet. Restraint is a valid direction.
 
 ## UX

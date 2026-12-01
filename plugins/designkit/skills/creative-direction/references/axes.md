@@ -46,11 +46,10 @@ One product can use two densities: roomy for marketing and onboarding, compact f
 ## Imagery
 
 - Photography of the real thing, with a consistent treatment for crop, color and light.
-- Illustration in one hand. One illustrator's style, one line weight, one palette.
-- Diagrams and data as the visual interest. Often the most honest choice for technical products.
-- Type and space only. Viable when the copy is strong.
+- The product's own interface and its data, built in HTML and CSS. For software and dashboards.
+- Type and space only, for screens people read or operate. Not for a page that persuades, sells or reports.
 
-Avoid decorative imagery that could be swapped onto any other product without anyone noticing. Prefer a visual built from the subject's own material, drawn in SVG or CSS: it costs no asset, scales cleanly and cannot be mistaken for stock.
+Avoid decorative imagery that could be swapped onto any other product without anyone noticing. Do not draw illustrations, scenes, plans or patterns in SVG or CSS to stand in for photographs. Pictures come from the user or from Unsplash.
 
 ## Motion character
 
