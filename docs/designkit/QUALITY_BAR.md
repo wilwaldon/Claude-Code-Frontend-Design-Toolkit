@@ -73,6 +73,7 @@ Measured on every benchmark run. Marketing means agency, studio, SaaS and store 
 | Space from a section's last content to its edge, top and bottom | 100 px or more | n/a | 64 px or more |
 | Images taller than 80% of the window at 1440 by 900. The opening image on the first screen (owner's decision, 2026-12-01) and a full-bleed photograph spanning the page width may be as tall as the window | 0 | 0 | 0 |
 | Main headline | 8 words or fewer, 3 lines or fewer from 1024 to 1920 px | n/a | 3 lines or fewer |
+| Sections sharing a background with a fixed navigation bar or side rail they touch | 0 | 0 | 0 |
 | First screen | one headline, one line, one action, one image | n/a | lead story and its image |
 
 How borders are counted, since 2026-12-01: a side counts only if it is visible (it has a style, a width and a colour that is not transparent). Round markers of 16 px or less are not borders. A one-sided underline on a link, button or tab is an indicator: it is reported separately and may be 2 px or thicker, as may a focus ring. Border counts in the measured-profile table above were taken before this change and include transparent borders.
