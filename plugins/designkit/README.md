@@ -2,7 +2,7 @@
 
 Free, open-source frontend design skills for Claude. One orchestrator and twelve specialists that load only when the task needs them.
 
-**Status: development preview (0.2.3).** Not yet released. Licensing review and benchmark runs are still in progress.
+**Status: development preview (0.3.0).** Not yet released. Licensing review and benchmark runs are still in progress.
 
 ## What it does
 
@@ -30,7 +30,7 @@ DesignKit gives Claude a working method for interface design: decide a direction
 - No telemetry, analytics or usage reporting of any kind.
 - No hooks, agents, MCP servers, scripts or binaries. The plugin is markdown and two JSON manifests.
 - No API keys, accounts or paid services.
-- No third-party content. Every file was written for this project. See `docs/designkit/ATTRIBUTIONS.md` in the repository.
+- No unlicensed third-party content. One skill, `creative-direction`, adapts material from three permissively licensed projects, with notices in `THIRD_PARTY_NOTICES.md`. Everything else was written for this project.
 
 Some skills work better when a browser or preview tool is already available in the session, for example to take screenshots. DesignKit uses whatever is there and has a stated fallback when nothing is. It never installs one.
 

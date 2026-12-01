@@ -24,3 +24,8 @@ veterinary
 vet
 clinic
 kennel
+sailing
+reservoir
+hotel
+housekeeping
+cleaner

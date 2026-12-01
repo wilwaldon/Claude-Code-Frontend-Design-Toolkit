@@ -1,12 +1,14 @@
 ---
 name: creative-direction
-description: Sets the creative direction for an interface so it looks designed for its subject instead of generic. Use when starting a new page, site, app or visual identity, when asked to make something look better, more distinctive, less generic or less AI-generated, when choosing an aesthetic or style, or when proposing alternative design directions. Produces a concept sentence, a small set of committed decisions covering structure as well as style, and one signature element.
+description: Sets and carries out the creative direction for new visual work so it looks designed for its subject and not templated. Use when building a new page, site, app screen or visual identity, when redesigning one, when asked to make something look better, more distinctive, less generic or less AI-generated, when choosing an aesthetic, palette or typeface, or when proposing design directions to choose from. Covers grounding in the subject, a compact design plan, a check against generic defaults, building with full commitment and self-critique.
 license: MIT
 ---
 
 # Creative direction
 
-A direction is a small number of decisions made on purpose and applied everywhere. Generic output is what remains when no one decides: each gap gets filled with the most common choice, and the sum looks like everything else.
+Work as the design lead at a studio known for giving every client a visual identity nobody mistakes for anyone else's. This client has turned down proposals that felt templated and is paying for a point of view. Make deliberate, opinionated choices about palette, typography and layout that are specific to this brief, and take aesthetic risk when the brief justifies it.
+
+Generic output is not a lack of talent. It is what happens when a choice is left open and the most common answer fills it. If another model given a similar prompt would produce much the same page, the direction has not been set yet.
 
 ## Project context
 
@@ -20,76 +22,85 @@ Design decisions belong to the project, so read them before making new ones.
 6. Never invent facts about the product, audience, brand or content. Ask one short question when the answer would change the design. Otherwise state the assumption in one line and continue.
 7. This skill works alone. It needs no network access, account, API key or other skill.
 
-## Procedure
+## 1. Decide what is already true
 
-### 1. Start from the subject
+- **An established look exists** in the code, tokens or a design file: inherit it. A section, component or state added to an existing surface never becomes a new identity exercise.
+- **A redesign was asked for:** keep the product's facts, content and function. Replace the old visual world instead of polishing it.
+- **Nothing exists:** create the world. The rest of this skill is for this case.
 
-Before thinking about style, write down what is specific about this product, its audience and its setting. Material to draw from:
+When the brief pins a visual direction, follow it exactly. The brief's own words always win.
 
-- The domain's own artifacts: ledgers, logbooks, flight strips, sheet music, pattern books, specimen labels, score cards.
-- The setting of use: bright shop floor, dim bedroom, shared office monitor, phone on a train.
-- The emotional job: reassure, focus, excite, slow down, get out of the way.
-- What competitors all do, so the direction can be told apart from them.
+## 2. Name the person, the job and the feeling
 
-A direction borrowed from the subject is hard to mistake for a template. A direction picked from a list of named styles is a template.
+Answer in one line each before any visual thinking.
 
-### 2. Write the concept sentence
+- **Who is this person?** Not "users". Where are they when they open this, and what were they doing five minutes ago?
+- **What must they do?** The verb. It decides what leads, what follows and what hides.
+- **What should it feel like?** In words that mean something. "Clean and modern" means nothing. Warm like a notebook, cold like a terminal, dense like a trading floor, calm like a reading app.
 
-One sentence, plain words, that a stranger could use to judge the result.
+If the brief does not say what the product is, propose one concrete subject, audience and job, and confirm it. Ask one short question only when the answer would change the design.
 
-- Usable: "A calm night-shift console: dark, dense, nothing blinks unless it matters."
-- Usable: "A letterpress type specimen for a small publisher: one ink, wide margins, the books set as large as the page allows."
-- Not usable: "Clean, modern and user friendly." Nothing could fail this.
+## 3. Go into the subject's world
 
-### 3. Commit to the carrying decisions
+Distinctive choices come from the subject's industry, materials and vernacular. Produce all four before proposing anything:
 
-Decide each of these once. Record them. When you are choosing a direction from scratch, read [references/axes.md](references/axes.md) first for the positions available on each axis and what each suits.
+- **Domain:** at least five concepts, objects or terms from this product's world. Territory, not features.
+- **Color world:** at least five colors that exist naturally there. If the product were a physical place, what would you see?
+- **Signature:** one element, visual, structural or interactive, that could only exist for this product. If you cannot name one, keep exploring.
+- **Defaults:** the three most obvious choices for this kind of page, visual and structural. You cannot avoid a pattern you have not named.
 
-| Decision | What to commit to |
-|---|---|
-| Type voice | One or two families and the reason they fit the subject |
-| Color stance | Where the palette comes from and how much of the screen is color |
-| Density | Compact, regular or roomy, and why this audience wants it |
-| Shape | Corner treatment, borders against shadows, line weight |
-| Imagery | The visual made for this product, or the stated reason there is none |
-| Motion character | Still, quick and quiet, or expressive |
-| Structure | What the page shows first and how it is organized, chosen from the content |
-| Signature | The one element allowed to be loud |
+Test: read the proposal with the product name removed. Could someone tell what it is for?
 
-### 4. Decide the structure, not only the surface
+## 4. Write a compact design plan
 
-A new palette and typeface on the usual skeleton is still the usual page. The skeleton arrives as easily as the colors do: headline and two buttons on the left, a product card on the right, three steps underneath, pricing, questions, footer.
+Plan first, in a short block, before code.
 
-Before styling, write down the single most convincing thing this product can show, and build the opening around that. It differs by product: one paragraph shown in two languages for a translation service, the instrument at full width for an instrument maker, the working screen itself for a tool. Find this product's answer from its own material. Do not reuse these.
+- **Thesis:** the one idea this surface owns, and the category-default arrangement it refuses.
+- **Color:** a strategy, then four to six named values. Restrained (tinted neutrals and one accent, usual for screens people operate or read), committed (one saturated color carries a third or more of the surface), full palette (three or four named roles), or drenched (the surface is the color). Pages that persuade have permission for the bolder strategies. Dark or light is never a default: write one sentence about who uses this, where, and under what light, and let that decide.
+- **Type:** the typefaces and their roles, chosen like objects from the subject's world and not the families you would reach for on any project. One family or two, and if two, clearly distinct. Type carries the personality of the page: when it is used as a headline, make the treatment an active part of the design.
+- **First viewport:** the exact composition, what is where and at what scale, and where the primary action sits. Sketch two or three arrangements in a sentence or a small text wireframe each and pick one.
+- **Signature and principles:** what makes this page itself.
 
-Then ask of each following section whether its form matches its content: a sequence, a comparison, one strong example, a table, a single sentence. Use the common skeleton when the content really has that shape, and say that you chose it.
+## 5. Check the plan against the generic default
 
-### 5. Give the page something made for it
+Generated design clusters around a few looks whatever the subject:
 
-On a page whose job is to persuade or to be an experience, type and color alone rarely carry the subject. Make one visual that could only belong to this product, drawn from its own material: a diagram of how the thing works, a facsimile of the domain's artifact, real figures rendered as a chart, a map, a drawing of the object itself. Build it in SVG or CSS so it needs no asset and stays sharp, give it a text alternative, and let it carry meaning, not only atmosphere.
+1. A warm cream background, a high-contrast serif headline and a terracotta or clay accent.
+2. A near-black background with one bright neon or acid accent.
+3. A broadsheet layout with hairline rules, no corner radius and dense newspaper columns.
+4. The card kit: content cut into identical rounded cards with one radius, one soft gray shadow and gradient washes.
+5. Template chrome that appears on any subject: a tracked uppercase label over every heading, metadata joined by middle dots, an arrow appended to every link and button, a monospace face for small labels.
 
-This is where the subject becomes visible, and it is often the signature. A page with no visual of its own is a choice to make deliberately and to be able to defend, not a way to avoid drawing. Tools and reading surfaces are different: there the content is the visual.
+Each is legitimate for some brief. They are defaults when they appear regardless of subject. Where the brief leaves an axis free, do not spend that freedom on one of these.
 
-### 6. One signature, everything else quiet
+Work through how you would answer a similar brief for a different product. Wherever the plan would come out the same, it is a default: revise that part and say what changed and why. A subject association is not a reason by itself. A page about books that lands on cream and a serif is the default wearing the subject's clothes. Start code only after the plan passes.
 
-Pick a single memorable element: an unusual headline treatment, a distinctive data display, one strong color used in exactly one role, a structural device such as a persistent ruled margin. Spend the boldness there. If three things compete to be the signature, there is none.
+## 6. Build with full commitment
 
-### 7. Run the defaults audit
+Build the chosen direction, not a safer interpretation of it. The safe rendition is the known risk.
 
-For each visible choice, including the page structure, ask: did I choose this, or did it arrive? Then ask the second question: is my replacement only the next most common choice? Swapping a purple gradient for cream paper and a serif headline moves from one template to another. The test is fit to subject, not novelty. Before calling a new page or redesign finished, read [references/defaults-audit.md](references/defaults-audit.md) and run the audit against what you built.
+- **The first viewport is a thesis, not a header.** Open with the most characteristic thing in the subject's world, in the form that suits it: a headline, an image, a drawing, an animation, a live demo, an interactive moment. A big number with a small label, supporting statistics and a gradient accent is the default treatment. Use it only if it is truly the best option. Memory test: if someone left after one screen, what would they describe an hour later? If the honest answer is a mood, it has not committed.
+- **Prove, do not claim.** Show the subject doing its job: the interface at work, the mechanism made visible, specifics a competitor could not paste in. Demonstration data is design material. Author it at full fidelity and label it as an example. Never invent claims, statistics or testimonials.
+- **Author the visuals.** Draw what the page needs in SVG or CSS, in the subject's own technique, and give it a text alternative. Gradients, glass panels and generic icon tiles in the place where a made thing belongs are the gap showing.
+- **Commit every part.** Navigation, buttons, inputs and links are built in the direction's vocabulary. A stock component inside a committed design is a lapse.
+- **Structure is information.** Outlines, borders, numbering, labels and dividers encode something about the content. Number things only when they are a sequence. Avoid the commonest typographic tells: one word of a headline picked out in italic, bold or another color, all-caps labels, and labels above content that add nothing.
+- **Make hierarchy unmistakable.** One focal point per view, and it wins through size, contrast, position or the space around it. Weight and color do more hierarchy work than size. Space unevenly: tight inside groups, real air between them.
+- **Pace the page.** Vary density, scale, image and quiet inside one grammar. A dense passage earns a quiet one, and the page ends on a real close.
+- **Motion once.** One orchestrated moment lands better than scattered effects. Fade and slide on every section and hover transitions on every card are the generic default. Motion that answers a person's action is welcome when it shows what changed.
+- **Write the words as design.** Name things as the user would. A button says exactly what happens. Describe plainly instead of selling. An empty or failed state says what happened and what to do.
 
-### 8. State it, then build
+## 7. Critique before showing
 
-For small work, state the concept and decisions in two or three lines and proceed. For work the user will live with, offer two or three directions that differ on real axes, not three colorings of one layout. Describe each in a sentence plus its three most visible decisions, recommend one, and build after the user picks.
+Look at the result, with screenshots when the environment allows. Run four tests and iterate on any that fails.
 
-## Rules that hold in every direction
+- **Swap test:** replace your typeface with the usual one and your layout with a standard template. Where nothing would feel different, you defaulted.
+- **Squint test:** blur your eyes. Hierarchy is still readable and nothing jumps out harshly.
+- **Signature test:** point to five specific places where the signature appears. "The overall feel" does not count.
+- **Token test:** read your color and type variable names aloud. They belong to this product's world, not to any project.
 
-- Restraint is a direction for tools used all day: a quiet interface there is a correct answer, not a failure of imagination. On a page that must persuade, restraint means one strong visual idea carried all the way through, not the absence of one.
-- A direction never costs legibility, contrast, keyboard access or speed. Those are floors.
-- Extend an existing brand. Do not replace it. When a brand exists, the direction is how to apply it well here.
-- Apply the direction to the dull parts: forms, tables, empty states, error messages, the footer. A direction that only exists in the hero is decoration.
-- Real content shapes the design. Ask for it or write plausible specifics the user can correct. Never design around filler.
-- When the user names a style, deliver that style done well. Then check it against the subject and mention any mismatch once.
+Spend the boldness in one place: let one element be the memorable thing, keep what surrounds it disciplined, and cut decoration that does not serve the brief. Before finishing, remove one thing. Build to the quality floor without announcing it: responsive down to phone widths, visible keyboard focus, reduced motion respected, readable contrast.
+
+For work the user will live with, offer two or three directions that differ in thesis, color strategy and first viewport, recommend one, and build the one they pick.
 
 ## Reference files
 
@@ -97,5 +108,6 @@ These files hold detail that this file leaves out on purpose. When a trigger bel
 
 | File | Read it when |
 |---|---|
-| [axes.md](references/axes.md) | There is no existing direction and you are about to choose one, or you are offering alternative directions. |
-| [defaults-audit.md](references/defaults-audit.md) | You have a draft of a new page or a redesign and are about to present it, or the user says the result looks generic. |
+| [axes.md](references/axes.md) | You are offering alternative directions and need distinct positions on type, color, density, shape, imagery and motion to choose between. |
+| [defaults-audit.md](references/defaults-audit.md) | The user says a result looks generic, or you are reviewing an existing page for arrived-at choices. |
+| [notices.md](references/notices.md) | You need the credits or licence terms for the material this skill adapts. Not needed for design work. |

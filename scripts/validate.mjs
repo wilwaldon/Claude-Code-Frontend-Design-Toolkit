@@ -217,10 +217,17 @@ function checkSkills() {
       if (extname(f.path) !== '.md') { err(fw, 'reference files must be markdown'); continue; }
       const t = read(f.path);
       const n = t.split('\n').length;
-      if (n > LIMITS.referenceLines) err(fw, `${n} lines; budget is ${LIMITS.referenceLines}. Split it`);
+      // references/notices.md carries licence texts and source links for attributed adaptations, so
+      // it is exempt from the line budget and the no-URL rule. It must be listed in ATTRIBUTIONS.md.
+      const isNotices = basename(f.path) === 'notices.md';
+      if (isNotices) {
+        const attr = join(repoRoot, 'docs', 'designkit', 'ATTRIBUTIONS.md');
+        if (!existsSync(attr) || !read(attr).includes(`skills/${skill}/`)) err(fw, 'has a notices file but docs/designkit/ATTRIBUTIONS.md has no entry for this skill');
+      }
+      if (!isNotices && n > LIMITS.referenceLines) err(fw, `${n} lines; budget is ${LIMITS.referenceLines}. Split it`);
       if (t.startsWith('---\n')) err(fw, 'reference files have no frontmatter');
       if (!linked.has(f.path)) err(fw, 'not linked from SKILL.md (references must be reachable in one hop)');
-      checkContent(f.path, t, { allowUrls: false });
+      checkContent(f.path, t, { allowUrls: isNotices });
       const nested = checkLinks(f.path, t, dir);
       for (const n2 of nested) if (n2 !== file && n2 !== f.path) warn(fw, 'links to another reference; keep references one hop from SKILL.md');
     }

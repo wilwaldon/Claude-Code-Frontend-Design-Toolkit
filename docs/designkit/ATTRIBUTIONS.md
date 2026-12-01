@@ -2,13 +2,22 @@
 
 ## Third-party content in DesignKit
 
-**None.** The DesignKit plugin (`plugins/designkit/`) contains no text, code, data, fonts, images or other material copied or adapted from any third party. Every file was written for this project and is released under the MIT licence in `LICENSE`.
+One skill adapts third-party material. Everything else in `plugins/designkit/` was written for this project. The whole plugin is released under the MIT licence in `LICENSE`, and the adapted material is used under the licences below, with the required notices carried in the skill itself.
 
-Because nothing is incorporated, no third-party licence notices are required in the plugin. If that ever changes, the entry goes in the table below in the same pull request, following the procedure in LICENSE_AUDIT.md.
+The repository owner approved rebuilding the creative-direction skill from reusable sources on 2026-11-30, after two benchmark rounds showed the from-scratch version did not beat Claude Code's built-in guidance.
 
 | File in DesignKit | Source repository and commit | Source licence | What was taken | Changes made | Notice carried |
 |---|---|---|---|---|---|
-| (none) | | | | | |
+| `skills/creative-direction/SKILL.md` | anthropics/claude-plugins-official at `0fbfda5a91`, `plugins/frontend-design/skills/frontend-design/SKILL.md` | Apache-2.0 | Design-lead framing, subject grounding, plan then check against generic defaults, list of common generated looks, guidance on page opening, type, structure, motion, critique and writing | Condensed, reordered, reworded, merged with the two sources below | `skills/creative-direction/references/notices.md`: attribution, statement of changes, full licence text |
+| `skills/creative-direction/SKILL.md` | Dammyjay93/interface-design at `2f9be32068`, `.claude/skills/interface-design/SKILL.md` | MIT, Copyright (c) 2026 Damola Akinleye | Person, task and feeling questions; four-part subject exploration; hierarchy through weight and color; swap, squint, signature and token tests | Condensed, reworded, extended beyond product interfaces | Same file: copyright notice and full licence text |
+| `skills/creative-direction/SKILL.md` | pbakaus/impeccable at `e133001fee`, `.claude/skills/impeccable/reference/new-work.md` | Apache-2.0, Copyright 2025 Paul Bakaus | Deciding what is already true, four color strategies, light or dark from a described scene, full-commitment build guidance | Condensed, reworded, all tool-specific instructions removed | Same file: attribution, statement of changes, full licence text. Its NOTICE file covers material not used here. |
+
+Rules that applied, and apply to any future adaptation:
+
+- Only sources with a `REUSE-OK` or `REUSE-WITH-CONDITIONS` verdict in LICENSE_AUDIT.md, re-read at the pinned commit.
+- Notices travel inside the skill directory in `references/notices.md`, so they stay attached when a skill is installed alone.
+- The pair is listed in `research/originality-allow.txt`, so the originality check still fails on any unattributed overlap.
+- No bundled assets, fonts, datasets or brand material from any source. Text only.
 
 ## Standards and public references
 

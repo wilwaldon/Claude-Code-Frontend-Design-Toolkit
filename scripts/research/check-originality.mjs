@@ -51,6 +51,15 @@ for (const f of walk(pluginRoot)) {
   }
 }
 
+// Attributed adaptations are listed in research/originality-allow.txt as "<plugin file> | <upstream
+// directory prefix>". Overlaps for those pairs are expected and counted separately.
+const allowFile = join(repoRoot, 'research', 'originality-allow.txt');
+const allow = existsSync(allowFile)
+  ? readFileSync(allowFile, 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.split('|').map((x) => x.trim()))
+  : [];
+const allowed = (ours, theirs) => allow.some(([file, prefix]) => file === ours && (prefix === '*' || theirs.startsWith(prefix)));
+let allowedHits = 0;
+
 const hits = new Map(); // "ours|theirs" -> Set of shingles
 let scanned = 0;
 for (const f of walk(researchDir)) {
@@ -65,7 +74,9 @@ for (const f of walk(researchDir)) {
     const key = w.slice(i, i + N).join(' ');
     const ours = index.get(key);
     if (!ours) continue;
-    const id = `${ours}|${f.path.slice(researchDir.length + 1).split(/[\\/]/).join('/')}`;
+    const theirs = f.path.slice(researchDir.length + 1).split(/[\\/]/).join('/');
+    if (allowed(ours, theirs)) { allowedHits++; continue; }
+    const id = `${ours}|${theirs}`;
     if (!hits.has(id)) hits.set(id, new Set());
     hits.get(id).add(key);
   }

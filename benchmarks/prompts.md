@@ -142,6 +142,18 @@ B01, B02, B05 and B10 have been used to tune the skills, so results on them over
 
 - Exercises and criteria: as B02.
 
+## H03 landing-held-out-2
+
+**Prompt:** Build a landing page for Tack, a weekend sailing school on a reservoir. The two-day beginner course costs $240 with boats and buoyancy aids included.
+
+- Exercises and criteria: as B01. Written for DesignKit 0.3.0. H01 and H02 were examined after round 2 and are development prompts from then on.
+
+## H04 operations-held-out-2
+
+**Prompt:** Build the main screen for a hotel housekeeping supervisor. There are about 60 rooms. They need to see which rooms are dirty, being cleaned or ready, spot rooms that guests are waiting for, and reassign a room to another cleaner.
+
+- Exercises and criteria: as B02.
+
 ---
 
 ## Adding a prompt

@@ -36,7 +36,7 @@ A fix never triggers a redesign. If a fix exposes a larger problem, finish the f
 ## 2. Run the stages
 
 1. **Understand.** Who uses this, to do what, in what setting, and what must they see first. Name the kind of surface, because it sets density and tone: one that persuades (landing, pricing), one people operate (app, dashboard, form), one people read (article, docs), or one that is an experience in itself (portfolio, campaign). Read the project context. Ask at most three questions, only where the answer changes the design.
-2. **Direct.** Commit to a direction that comes from the subject: a one-sentence concept plus the few decisions that carry it. Skip this stage when a direction already exists in the project.
+2. **Direct.** For new visual work, use the creative-direction skill and follow it through the build: its plan, its check against generic defaults and its full-commitment build. Do not soften what it decides. Skip this stage when a direction already exists in the project.
 3. **Structure.** Content order, hierarchy and layout before any styling. Decide what each screen is for and what gets removed. Build for the setting the user is actually in first, and count the steps in their most frequent task.
 4. **Build.** Tokens first, then layout, then components, then states, then motion. Write real content. Cover every state the user can reach.
 5. **Verify.** Look at the rendered result at narrow, medium and wide widths, check keyboard use and contrast, then fix what you find before reporting.

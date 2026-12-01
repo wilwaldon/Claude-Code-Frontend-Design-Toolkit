@@ -8,7 +8,7 @@ Version 0.2.0. Validated against official plugin and skill documentation on 2026
 |---|---|
 | Free, no required subscriptions or cloud | No service dependencies of any kind |
 | No telemetry | Nothing executable ships, so nothing can report |
-| No unauthorized third-party content | All content original. Automated overlap check against every upstream. |
+| No unauthorized third-party content | Original content, plus attributed adaptations from permissively licensed sources. Automated overlap check against every upstream, with an allow-list of attributed pairs. |
 | Framework-agnostic | Skills teach judgment and web platform features, detect the stack, defer to it |
 | Progressive loading | Thirteen small skills with one-hop references instead of one large file |
 | Claude Code and Claude desktop | Skill-only plugin using the portable frontmatter subset |

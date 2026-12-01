@@ -12,7 +12,7 @@ DesignKit is a set of markdown instruction files and two JSON manifests. It cont
 | Telemetry or analytics | None | Design, and validator checks |
 | Credentials, API keys, accounts | None required or requested | Design |
 | Hidden or encoded instructions | None. No HTML comments, invisible characters or encoded blobs. | `scripts/validate.mjs` |
-| Third-party content | None bundled | `scripts/research/check-originality.mjs`, LICENSE_AUDIT.md |
+| Third-party content | Text adapted from three permissively licensed projects in one skill, with notices. No third-party code, assets or data. | `scripts/research/check-originality.mjs` with an allow-list, ATTRIBUTIONS.md |
 | Data collected | None. The plugin has no way to collect or send anything. | Design |
 
 The repository's `scripts/` and `benchmarks/` directories contain development tooling. They are not part of the installed plugin. They use only Node built-ins and make no network requests, except `scripts/research/clone-upstreams.sh`, which runs `git clone` against the public repositories listed in `research/sources.txt`.
