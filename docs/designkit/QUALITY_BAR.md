@@ -68,6 +68,7 @@ Measured on every benchmark run. Marketing means agency, studio, SaaS and store 
 | "Example", "sample" or "illustrative" labels, explanatory captions, placeholder disclaimers on the page | 0 | 0 | 0 |
 | Text blocks offset to an edge nothing else shares | 0 | 0 | 0 |
 | Side-by-side columns ending more than about a line apart | 0 | 0 | 0 |
+| Display text filling under two thirds of a row it has to itself | 0 | 0 | 0 |
 | First screen | one headline, one line, one action, one image | n/a | lead story and its image |
 
 These are floors for looking designed, taken from the references. Meeting them does not make a page good. The owner's eye is the final test.
