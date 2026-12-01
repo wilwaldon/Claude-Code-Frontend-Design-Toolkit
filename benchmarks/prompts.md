@@ -182,6 +182,10 @@ One brief for each kind of site in the owner's reference set (see `docs/designki
 
 **Prompt:** Build the front page for The Meridian, an independent online newspaper covering a mid-sized city.
 
+## T07 local-business
+
+**Prompt:** Build the business page for Stonecrop, a landscaping company that designs, builds and looks after gardens for homeowners. Use a different layout from our last site. That one had a top navigation bar, opened with a headline on the left and a photograph on the right, and then ran as stacked two-column sections on a light grey background with a dark closing band.
+
 # Site briefs
 
 Complete builds of more than one page, to test the plugin from an empty folder to a finished small site. Judged like the type briefs, on every page, plus: the pages share one navigation, one footer and one design system, every internal link works, and no page is a thinner copy of another.
