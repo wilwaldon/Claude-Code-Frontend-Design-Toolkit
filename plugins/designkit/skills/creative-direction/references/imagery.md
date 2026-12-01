@@ -16,7 +16,7 @@ When the question cannot be asked or is not answered, as in an unattended run, d
 
 Only after the user picks the second answer.
 
-1. Write the image briefs first, one per slot: subject, crop and tone. Search for the brief, not for the page's topic in general.
+1. Write the image briefs first, one per slot: subject, crop and tone, under one line for the look they all share (see "Choose photographs as a set"). Search for the brief, not for the page's topic in general.
 2. Search with a web search or web page tool the session already has. Take each photograph's identifier from the results and build its address on the image host as shown below. Link to it. Do not save image files into the project unless the user asks.
 3. Use only photographs under the free Unsplash licence. Skip any marked Unsplash+ or served from a "plus" address: those are paid.
 4. Check every photograph as described under "Check every image": it loads, and it shows what its brief asked for.
@@ -32,6 +32,26 @@ Decide the treatment once and hold it across the page:
 - **Tone:** one grade. Achieve it with a consistent overlay or `filter` so mixed sources look like one shoot.
 - **Scale:** at least one image at full width or full height. Small images in a grid of equal boxes read as a template.
 - **Text over images:** only on a calm area of the picture, with a scrim so the text passes contrast at its worst point.
+
+## Choose photographs as a set
+
+Photographs picked one slot at a time look like stock: one warm, one blue, one at noon, one at dusk. A page looks designed when its pictures could have come from one shoot.
+
+- Before searching, write one line for the look they all share: the light (overcast, low sun, daylight indoors), the warmth (cool, neutral, warm), the distance, and what is never in frame. Every brief inherits it.
+- Prefer several photographs by one photographer or from one series. A photographer's own page is the quickest way to a matching set.
+- Judge candidates against each other, not against the brief alone. A photograph that suits its slot and fights the set is replaced.
+- Then give all of them one grade with the same `filter`, such as a small cut in saturation, so the differences that remain close up. A grade cannot rescue a set that was chosen apart: it will not turn noon into dusk.
+- Check: put every photograph on the page side by side at thumbnail size, in a temporary page or one screenshot, and look at them together. Replace the one your eye goes to first for the wrong reason. Delete the temporary page afterwards.
+
+## Text over a photograph
+
+For an opening on a subject people look at: one photograph fills the window, and the headline, one line and the action sit over it.
+
+- Choose the photograph for this job. A third or more of it is calm, such as sky, wall, water, mist or floor, and the subject sits in the rest. Place the text over the calm part and keep it off the subject.
+- The text holds a contrast of 4.5:1 at its worst point. Use a gradient scrim only as strong as that needs, and only on the text's side. A dark veil over the whole picture throws the photograph away.
+- The headline is quiet: 48 to 64 px on desktop at regular or medium weight. The picture is the loud thing.
+- On the first screen the menu may sit over the photograph with no bar of its own. Once the page scrolls it takes a solid background that differs from every section it passes.
+- The picture is no taller than the window, and its subject stays in frame on a phone: set `object-position` and look at it 390 px wide.
 
 ## Using Unsplash placeholders
 

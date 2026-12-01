@@ -39,7 +39,7 @@ Same measurement on every page (`benchmarks/profile.mjs`; the expression in that
 
 Note on the architect reference: its hairlines are drawn on pseudo-elements, which `profile.mjs` does not inspect, so the script reports 0 borders for it. The 25 was counted separately in the browser on 2026-12-01. The same gap would hide such borders on our own pages.
 
-Our architect page already matches this reference on every number in the table. The differences are ones the table does not measure: the reference opens with text over a full-window picture, where ours puts the headline above a pair of photographs; its pictures share one look, where ours were picked one by one and differ in light and colour; its type is smaller and its palette has no colour; and it has ten differently built sections, three of them operated by the visitor, where ours has six. Whether these are what the owner means by "great" is not yet confirmed.
+Our architect page already matches this reference on every number in the table. The differences are ones the table does not measure: the reference opens with text over a full-window picture, where ours puts the headline above a pair of photographs; its pictures share one look, where ours were picked one by one and differ in light and colour; its type is smaller and its palette has no colour; and it has ten differently built sections, three of them operated by the visitor, where ours has six. The owner approved carrying the first three into the skills on 2026-12-01 (0.4.9): text over a full-window photograph for subjects people look at, photographs chosen as one set, and a quieter headline with neutrals and one small accent where photographs carry the page. The range of sections was not carried over.
 
 ## What separates them from our output
 
@@ -82,6 +82,7 @@ Measured on every benchmark run. Marketing means agency, studio, SaaS and store 
 | Space from a section's last content to its edge, top and bottom | 100 px or more | n/a | 64 px or more |
 | Images taller than 80% of the window at 1440 by 900. The opening image on the first screen (owner's decision, 2026-12-01) and a full-bleed photograph spanning the page width may be as tall as the window | 0 | 0 | 0 |
 | Main headline | 8 words or fewer, 3 lines or fewer from 1024 to 1920 px | n/a | 3 lines or fewer |
+| Photographs that stand out from the page's set in light, warmth or distance, judged by eye with all of them side by side | 0 | n/a | 0 |
 | Sections sharing a background with a fixed navigation bar or side rail they touch | 0 | 0 | 0 |
 | Main sections with no link in the page's menu; menu links that land in the same place as another; window widths with no menu | 0 | 0 | 0 |
 | Sideways rows of images that cannot be swiped on touch, dragged with a mouse, and moved with arrow keys | 0 | 0 | 0 |
