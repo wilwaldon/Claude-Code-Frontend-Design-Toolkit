@@ -100,6 +100,8 @@ These are this project's house standard, taken from designs its owner judged goo
 - **No borders by default.** Separate things with space, tonal fills and corner radius. Hairlines only to divide rows in a list or to outline an input. Never a border of 2 px or more. No outlined cards.
 - **Light, tight headlines.** Set headlines large at regular to semibold weight (400 to 600) with tight tracking, about -0.02 to -0.05 em. Heavy black weights shout in place of a typographic idea.
 - **One typeface.** A second family needs a stated reason. A mono for figures is fine.
+- **No disclaimers on the page.** Demonstration content is written as if it were real. Never label it "example", "sample", "illustrative" or "demo", never add a caption explaining how to read a drawing, and never add a note saying the content or photographs are placeholders. A drawing that needs explaining is redrawn. What is invented or placeholder is said in the report to the user, not on the page.
+- **Shared edges.** Every block of text starts on an edge that something else on the page also uses: the headline's left edge or a column line of the layout. Never push a paragraph sideways with an offset of its own to look designed. An offset that lines up with nothing reads as a mistake.
 - **No eyebrows.** Never put a small uppercase label above a section heading. If a label is truly needed, use sentence case.
 - **Soft surfaces.** Cards are tonal fills with generous padding and one large radius used consistently. Shadows are soft or absent.
 - **One accent.** Used sparingly, for what can be acted on or what matters now.
