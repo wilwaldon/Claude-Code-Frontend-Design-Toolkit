@@ -26,6 +26,9 @@ createInterface({ input: proc.stdout }).on('line', (l) => {
 });
 const rpc = (method, params) => new Promise((ok) => { const i = nextId++; pending.set(i, ok); proc.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: i, method, params }) + '\n'); });
 async function ev(args) {
+  // Give pages that stage their content (simulated loading, entry animation) time to settle, so
+  // measurements are not taken on a skeleton.
+  if (!args.before) args = { ...args, before: 'new Promise((r) => setTimeout(r, 1500))' };
   const r = await rpc('tools/call', { name: 'browser_evaluate', arguments: args });
   const text = r.content[0].text;
   if (text.startsWith('Error')) return null;

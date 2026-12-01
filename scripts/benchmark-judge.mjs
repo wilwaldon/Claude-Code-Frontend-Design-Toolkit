@@ -43,7 +43,15 @@ const promptText = (() => {
 })();
 
 const pdir = join(runsDir, id);
-const runs = readdirSync(pdir).filter((n) => /^(with|without)-\d+$/.test(n) && statSync(join(pdir, n)).isDirectory() && existsSync(join(pdir, n, 'index.html')));
+// Runs do not always name their page index.html. Use it when present, otherwise the largest HTML
+// file that is not a scratch file (leading underscore).
+const pageOf = (run) => {
+  const d = join(pdir, run);
+  if (existsSync(join(d, 'index.html'))) return 'index.html';
+  const html = readdirSync(d).filter((f) => f.endsWith('.html') && !f.startsWith('_')).sort((x, y) => statSync(join(d, y)).size - statSync(join(d, x)).size);
+  return html[0] || null;
+};
+const runs = readdirSync(pdir).filter((n) => /^(with|without)-\d+$/.test(n) && statSync(join(pdir, n)).isDirectory() && pageOf(n));
 if (runs.length < 2) { console.error('need at least two runs with an index.html'); process.exit(2); }
 
 // Shuffle and label.
@@ -55,7 +63,7 @@ const judgeDir = join(runsDir, '_judge', id);
 rmSync(judgeDir, { recursive: true, force: true });
 mkdirSync(judgeDir, { recursive: true });
 
-function shoot(runDir, shots) {
+function shoot(runDir, page, shots) {
   return new Promise((done) => {
     const proc = spawn('node', [join(repoRoot, 'benchmarks', 'tools', 'browser-mcp.mjs')], { cwd: runDir, stdio: ['pipe', 'pipe', 'inherit'] });
     const pending = new Map();
@@ -64,7 +72,7 @@ function shoot(runDir, shots) {
     (async () => {
       let i = 1;
       for (const [file, args] of shots) {
-        const r = await call(i++, args);
+        const r = await call(i++, { before: 'new Promise((r) => setTimeout(r, 1500))', path: page, ...args });
         const img = r.content.find((c) => c.type === 'image');
         if (img) writeFileSync(file, Buffer.from(img.data, 'base64'));
       }
@@ -75,7 +83,7 @@ function shoot(runDir, shots) {
 }
 
 for (const [label, run] of Object.entries(key)) {
-  await shoot(join(pdir, run), [
+  await shoot(join(pdir, run), pageOf(run), [
     [join(judgeDir, `${label}-desktop-top.jpg`), { width: 1440, height: 900 }],
     [join(judgeDir, `${label}-desktop-full.jpg`), { width: 1440, height: 900, full_page: true }],
     [join(judgeDir, `${label}-phone-top.jpg`), { width: 375, height: 800 }],
