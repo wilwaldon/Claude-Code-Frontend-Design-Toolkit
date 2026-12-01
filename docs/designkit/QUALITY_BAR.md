@@ -75,8 +75,8 @@ Measured on every benchmark run. Marketing means agency, studio, SaaS and store 
 | Main headline | 8 words or fewer, 3 lines or fewer from 1024 to 1920 px | n/a | 3 lines or fewer |
 | Sections sharing a background with a fixed navigation bar or side rail they touch | 0 | 0 | 0 |
 | Main sections with no link in the page's menu; menu links that land in the same place as another; window widths with no menu | 0 | 0 | 0 |
-| Sideways rows of images that cannot be swiped on touch, dragged with a mouse, and moved with buttons and arrow keys | 0 | 0 | 0 |
-| Marquees with no pause button, that keep moving under a pointer or under reduced motion, or that show a jump at the loop | 0 | 0 | 0 |
+| Sideways rows of images that cannot be swiped on touch, dragged with a mouse, and moved with arrow keys | 0 | 0 | 0 |
+| Marquees that show buttons (owner's decision, 2026-12-01: none are needed when the row moves and can be swiped), that keep moving under a pointer or under reduced motion, or that show a jump at the loop. One pause button, hidden until keyboard focus, is kept for keyboard and screen-reader users | 0 | 0 | 0 |
 | First screen | one headline, one line, one action, one image | n/a | lead story and its image |
 
 How borders are counted, since 2026-12-01: a side counts only if it is visible (it has a style, a width and a colour that is not transparent). Round markers of 16 px or less are not borders. A one-sided underline on a link, button or tab is an indicator: it is reported separately and may be 2 px or thicker, as may a focus ring. Border counts in the measured-profile table above were taken before this change and include transparent borders.
