@@ -186,6 +186,14 @@ One brief for each kind of site in the owner's reference set (see `docs/designki
 
 **Prompt:** Build the business page for Stonecrop, a landscaping company that designs, builds and looks after gardens for homeowners. Use a different layout from our last site. That one had a top navigation bar, opened with a headline on the left and a photograph on the right, and then ran as stacked two-column sections on a light grey background with a dark closing band.
 
+## T08 one-page-trade
+
+**Prompt:** Build a one-page website for Pipewright, a plumber who does repairs, boiler servicing and bathroom fitting for homeowners, and takes emergency call-outs.
+
+## T09 one-page-practice
+
+**Prompt:** Build a one-page website for Quoin, an architect who designs extensions and renovations of old houses for the people who live in them.
+
 # Site briefs
 
 Complete builds of more than one page, to test the plugin from an empty folder to a finished small site. Judged like the type briefs, on every page, plus: the pages share one navigation, one footer and one design system, every internal link works, and no page is a thinner copy of another.

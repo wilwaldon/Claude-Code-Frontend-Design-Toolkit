@@ -67,7 +67,7 @@ Put tokens where the stack expects them: CSS custom properties on `:root`, the s
 4. Verify visually after each category. A token migration should produce no visible change except where a change was decided.
 5. Add a guard so new literals do not come back: a lint rule the project already supports, or a documented search.
 
-Do not combine migration with a redesign. Change the plumbing first, then the values.
+Do not combine migration with a redesign. Move the code onto tokens first, then change the values.
 
 ### 7. Document what the code cannot say
 
