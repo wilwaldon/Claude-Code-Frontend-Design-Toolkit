@@ -51,7 +51,9 @@ For an opening on a subject people look at: one photograph fills the window, and
 - The text holds a contrast of 4.5:1 at its worst point. Use a gradient scrim only as strong as that needs, and only on the text's side. A dark veil over the whole picture throws the photograph away.
 - The headline is quiet: 48 to 64 px on desktop at regular or medium weight. The picture is the loud thing.
 - On the first screen the menu may sit over the photograph with no bar of its own. Once the page scrolls it takes a solid background that differs from every section it passes.
+- The text block starts on the page's own left edge, the one the logo and the section headings below use. It is not moved to an edge of its own to dodge the subject: move the picture instead, with `object-position`, or choose another photograph.
 - The picture is no taller than the window, and its subject stays in frame on a phone: set `object-position` and look at it 390 px wide.
+- Check: take a screenshot of the first screen at 1440 and at 390 px wide and look at where the words fall. If any line of the headline crosses the subject, such as a face, a building or a product, the opening is not finished. Fix it and look again.
 
 ## Using Unsplash placeholders
 
