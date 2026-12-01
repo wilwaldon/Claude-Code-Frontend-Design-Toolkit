@@ -6,7 +6,7 @@ The earlier target, beating Claude Code's default, was the wrong target. The def
 
 ## Reference sites
 
-Six sites the owner named as good design, studied in a browser at 1440 by 900 on 2026-11-30. They are a bar to measure against, not designs to reproduce. Never copy their layouts, text, images or identities.
+Seven sites the owner named as good design, studied in a browser at 1440 by 900: six on 2026-11-30 and the architect site on 2026-12-01. They are a bar to measure against, not designs to reproduce. Never copy their layouts, text, images or identities.
 
 | Site | Type | What carries it |
 |---|---|---|
@@ -16,6 +16,7 @@ Six sites the owner named as good design, studied in a browser at 1440 by 900 on
 | burton.com | Ecommerce | Photography and cut-out collage fill the page. One typeface. Product cards with real product shots. |
 | mirabio.framer.website | Dashboard | White cards with large radii on a soft gradient field. No borders. One lime accent used sparingly. A few items per card. |
 | publica-news.framer.website | News | Dense but ordered. Serif headlines, grotesque body, a blackletter masthead. Photography on nearly every story. Hairline dividers. |
+| thearchitect.framer.website | Architect | Added by the owner on 2026-12-01 as "a great architect website". A full-window, slowly moving picture of one concrete house in fog, with a quiet headline, one line and two actions set over it. White, near-black and one pale grey, with a short tan rule under headings as the only accent. Square corners throughout. One sans at small sizes: a 56 px headline and 30 px section headings. Every picture shares one grey, overcast look. Ten sections, each built differently: numbers, service rows with a thumbnail, a sideways row of projects, process cards, a client's words beside a picture, questions that open, journal cards, a closing panel. |
 
 ## Measured profile
 
@@ -29,10 +30,16 @@ Same measurement on every page (`benchmarks/profile.mjs`; the expression in that
 | Burton (store) | 11.4 | 83 | 23 | 83% | many | n/a | 70 to 104 px |
 | Mira (dashboard) | 2.5 | 70 | 0 | 39% (gradient field) | 0 | 400 | 24 px between cards |
 | Publica (news) | 6.8 | 214 | 0 | 44% | many | n/a | 90 px |
+| The Architect (architect) | 8.1 | 64 | 25 hairlines, see note | 44% | 17 | 400 | 80 px |
+| **Ours: architect one-pager, plugin 0.4.8, Fable 5.1** | 8.5 | 60 | 0 | 47% | 11 | 450 | 120 px |
 | **Ours: landing, baseline** | 3.8 to 4.2 | 143 to 178 | 17 to 57 (7 to 20%) | 3 to 4% | 0 | 500 to 850 | 72 to 80 px |
 | **Ours: landing, plugin** | 3.6 | 69 | 12, all 2 px or more | 19% | 0 | 900 | 112 px |
 | **Ours: operations screen, plugin** | 2.1 | 233 | 172 (33%), 95 thick | 0 | 0 | 700 | none |
 | **Ours: operations screen, baseline** | 1 to 1.8 | 316 to 1,181 | 141 to 496 (20 to 39%) | 0 | 0 | 700 | none |
+
+Note on the architect reference: its hairlines are drawn on pseudo-elements, which `profile.mjs` does not inspect, so the script reports 0 borders for it. The 25 was counted separately in the browser on 2026-12-01. The same gap would hide such borders on our own pages.
+
+Our architect page already matches this reference on every number in the table. The differences are ones the table does not measure: the reference opens with text over a full-window picture, where ours puts the headline above a pair of photographs; its pictures share one look, where ours were picked one by one and differ in light and colour; its type is smaller and its palette has no colour; and it has ten differently built sections, three of them operated by the visitor, where ours has six. Whether these are what the owner means by "great" is not yet confirmed.
 
 ## What separates them from our output
 
@@ -47,6 +54,8 @@ Same measurement on every page (`benchmarks/profile.mjs`; the expression in that
 ## Note on eyebrows
 
 The owner called eyebrows a certain sign of a generated site. Two of the references do use small uppercase text: the studio site sets all its small labels in capitals as a consistent voice, and the news site uses uppercase category names over stories, as newspapers do. Neither puts a tracked uppercase label above each section heading on a marketing page, which is the pattern meant here.
+
+The architect reference added on 2026-12-01 does use the banned pattern: a small uppercase label sits above each of seven section headings. It also outlines three numbers in boxes and staggers its process cards, both of which the owner has questioned on our pages. The targets below stand until the owner says the reference changes them.
 
 Working definition, to be confirmed with the owner: an eyebrow is a small uppercase label placed directly above a section heading. `profile.mjs` counts these separately from other small uppercase text. Target: zero.
 
