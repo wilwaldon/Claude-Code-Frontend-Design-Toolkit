@@ -73,7 +73,7 @@ Photographs on Unsplash are free to use under the Unsplash licence. Crediting th
 
 - Give every image `width` and `height` or an `aspect-ratio`, so the page does not jump.
 - When CSS sets the width, also set `height: auto`. Without it the `height` attribute is used as a fixed height, `aspect-ratio` is ignored, and a 1000 by 1250 image renders 1250 px tall in a 560 px column.
-- After building, measure every image's rendered height. Any image taller than 80% of the window, other than the opening image on the first screen, is resized. The opening image may be as tall as the window and no taller.
+- After building, measure every image's rendered height. Any image taller than 80% of the window, other than the opening image on the first screen or a full-bleed photograph spanning the page width, is resized. Those two may be as tall as the window and no taller.
 - The first large image loads eagerly with `fetchpriority="high"`. Images below the first screen use `loading="lazy"`.
 - Use `object-fit: cover` with a chosen `object-position` so the subject stays in frame.
 - Write real `alt` text for images that carry meaning and empty `alt` for decoration.

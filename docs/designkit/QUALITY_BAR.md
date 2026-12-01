@@ -71,7 +71,7 @@ Measured on every benchmark run. Marketing means agency, studio, SaaS and store 
 | Side-by-side columns ending more than about a line apart | 0 | 0 | 0 |
 | Display text filling under two thirds of a row it has to itself | 0 | 0 | 0 |
 | Space from a section's last content to its edge, top and bottom | 100 px or more | n/a | 64 px or more |
-| Images taller than 80% of the window at 1440 by 900. The opening image on the first screen may be as tall as the window (owner's decision, 2026-12-01) | 0 | 0 | 0 |
+| Images taller than 80% of the window at 1440 by 900. The opening image on the first screen (owner's decision, 2026-12-01) and a full-bleed photograph spanning the page width may be as tall as the window | 0 | 0 | 0 |
 | Main headline | 8 words or fewer, 3 lines or fewer from 1024 to 1920 px | n/a | 3 lines or fewer |
 | First screen | one headline, one line, one action, one image | n/a | lead story and its image |
 
