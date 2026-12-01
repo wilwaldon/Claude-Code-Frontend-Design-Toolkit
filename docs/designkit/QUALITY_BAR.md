@@ -1,0 +1,83 @@
+# Quality bar
+
+Set by the repository owner on 2026-11-30 after three benchmark rounds. The owner's verdict on every page produced so far, with or without the plugin: boring, cheap, templated, basic graphics, eyebrow labels, thick borders, cluttered, no room for content to breathe.
+
+The earlier target, beating Claude Code's default, was the wrong target. The default does not meet this bar either. This document replaces it.
+
+## Reference sites
+
+Six sites the owner named as good design, studied in a browser at 1440 by 900 on 2026-11-30. They are a bar to measure against, not designs to reproduce. Never copy their layouts, text, images or identities.
+
+| Site | Type | What carries it |
+|---|---|---|
+| kora.framer.media | Agency, consulting | An opening sequence: a small photograph grows to fill the screen, then one sentence is revealed word by word. Tonal cards with very large radii and no borders. One accent color. |
+| korda.framer.media | Studio portfolio | A full-screen photograph with the studio name set very large over it. One line of description. Almost nothing else on the first screen. |
+| sasonix.framer.website | SaaS | A full-screen landscape photograph behind the headline. Product shown as soft cards floating over imagery. |
+| burton.com | Ecommerce | Photography and cut-out collage fill the page. One typeface. Product cards with real product shots. |
+| mirabio.framer.website | Dashboard | White cards with large radii on a soft gradient field. No borders. One lime accent used sparingly. A few items per card. |
+| publica-news.framer.website | News | Dense but ordered. Serif headlines, grotesque body, a blackletter masthead. Photography on nearly every story. Hairline dividers. |
+
+## Measured profile
+
+Same measurement on every page (`benchmarks/profile.mjs`; the expression in that file can be pasted into a browser console for a live site).
+
+| | Screens tall | Words per screen | Elements with a border | Media share of page | Photos | h1 weight | Section padding |
+|---|---|---|---|---|---|---|---|
+| Kora (agency) | 26 | 68 | 0 | 32% | many | 400 | 120 to 160 px |
+| Korda (studio) | 8.7 | 29 | 0 | 46% | many | 500 | 100 px |
+| Sasonix (SaaS) | 12.7 | 64 | 2 | 45% | many | 500 | 100 to 147 px |
+| Burton (store) | 11.4 | 83 | 23 | 83% | many | n/a | 70 to 104 px |
+| Mira (dashboard) | 2.5 | 70 | 0 | 39% (gradient field) | 0 | 400 | 24 px between cards |
+| Publica (news) | 6.8 | 214 | 0 | 44% | many | n/a | 90 px |
+| **Ours: landing, baseline** | 3.8 to 4.2 | 143 to 178 | 17 to 57 (7 to 20%) | 3 to 4% | 0 | 500 to 850 | 72 to 80 px |
+| **Ours: landing, plugin** | 3.6 | 69 | 12, all 2 px or more | 19% | 0 | 900 | 112 px |
+| **Ours: operations screen, plugin** | 2.1 | 233 | 172 (33%), 95 thick | 0 | 0 | 700 | none |
+| **Ours: operations screen, baseline** | 1 to 1.8 | 316 to 1,181 | 141 to 496 (20 to 39%) | 0 | 0 | 700 | none |
+
+## What separates them from our output
+
+1. **Imagery.** Five of the six are built on photography that fills a third to four fifths of the page. Our pages contain no photographs at all and small line diagrams. This is the largest gap and the one behind "basic graphics" and "cheap".
+2. **Room.** Marketing references run 30 to 85 words per screen over 9 to 26 screens. Ours pack 70 to 180 words per screen into 4 screens. The references say less per screen and take far more space to say it.
+3. **Borders.** The references separate things with space, tone and radius. Four of six have no bordered elements at all. A fifth to a third of the elements on our pages carry a border, and on the plugin's operations screen most are 2 px or thicker.
+4. **Type weight.** Reference headlines are set at regular or medium weight (400 to 500) with tight tracking, about -0.03 to -0.05 em. Ours are 850 to 900 and barely tracked. Loud weight is standing in for a typographic idea.
+5. **One typeface.** Four of six use a single family. Ours often use three.
+6. **Motion.** Kora, Korda and Sasonix each have an authored opening and reveal content as it scrolls into view. Ours are static.
+7. **Dashboards.** The dashboard reference shows a few numbers per card with generous padding. Ours show everything at once in bordered tiles.
+
+## Note on eyebrows
+
+The owner called eyebrows a certain sign of a generated site. Two of the references do use small uppercase text: the studio site sets all its small labels in capitals as a consistent voice, and the news site uses uppercase category names over stories, as newspapers do. Neither puts a tracked uppercase label above each section heading on a marketing page, which is the pattern meant here.
+
+Working definition, to be confirmed with the owner: an eyebrow is a small uppercase label placed directly above a section heading. `profile.mjs` counts these separately from other small uppercase text. Target: zero.
+
+## Targets
+
+Measured on every benchmark run. Marketing means agency, studio, SaaS and store pages.
+
+| Measure | Marketing | Dashboard | News |
+|---|---|---|---|
+| Eyebrows | 0 | 0 | category labels allowed |
+| Elements with a border | under 3% | under 3% | hairline dividers only |
+| Borders 2 px or thicker | 0 | 0 | 0 |
+| Words per screen | under 90 | under 120 | under 250 |
+| Media share of page | 30% or more | n/a | 30% or more |
+| Typeface families | 1, or 2 with a clear reason | 1, plus mono for figures | 2 |
+| h1 weight | 400 to 600 | 400 to 600 | serif, 400 to 600 |
+| Section padding | 100 px or more | 24 px or more between cards, 24 px or more inside | 64 px or more |
+
+These are floors for looking designed, taken from the references. Meeting them does not make a page good. The owner's eye is the final test.
+
+## The imagery problem
+
+A model writing HTML and CSS cannot produce photographs. Options, none yet chosen:
+
+1. **The user supplies images.** The skill asks for them, or for a folder of them, and designs around what it is given.
+2. **Art-directed placeholders.** Where a photograph belongs, the page reserves its space at the right size and crop, with a tonal fill and a written brief for the photograph that should go there, so the layout is designed for imagery and the user drops pictures in.
+3. **Generated imagery** from an image model, if the user has one available in the session. Never required.
+4. **Richer drawn work** in SVG, CSS or canvas: gradient fields, generative patterns, detailed illustration. This suits dashboards and some products. It does not replace photography for a studio, a store or a news site.
+
+The plugin's rules still hold: free, no required service, no network dependency of its own.
+
+## Benchmark briefs
+
+One per reference type, each with its own subject, written when the owner approves the approach. Judged by the owner's eye first, then by the targets above. The model judge is retired as the measure of quality: it scored every page between 2.5 and 3.5 and could not see that none of them was good.
