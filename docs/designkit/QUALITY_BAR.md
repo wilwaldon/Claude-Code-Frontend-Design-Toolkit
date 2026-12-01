@@ -82,7 +82,7 @@ These are floors for looking designed, taken from the references. Meeting them d
 
 ## The imagery problem
 
-A model writing HTML and CSS cannot produce photographs. Options, none yet chosen:
+A model writing HTML and CSS cannot produce photographs. The owner's decision on 2026-12-01: when setting up a new page or site, the plugin asks the user where the photographs come from. The user supplies them (option 1), or has the plugin search Unsplash for placeholders that fit the build, or chooses drawn work and no photographs (option 4). When nobody can be asked, the plugin uses placeholder photographs it can already identify and does not search. The options as first listed:
 
 1. **The user supplies images.** The skill asks for them, or for a folder of them, and designs around what it is given.
 2. **Art-directed placeholders.** Where a photograph belongs, the page reserves its space at the right size and crop, with a tonal fill and a written brief for the photograph that should go there, so the layout is designed for imagery and the user drops pictures in.

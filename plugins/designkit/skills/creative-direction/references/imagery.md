@@ -2,12 +2,25 @@
 
 Pages that persuade, sell or report are carried by photography. A page of type, flat color and a small diagram reads as unfinished however good the type is. Plan for imagery to fill roughly a third or more of a marketing, store or news page.
 
-## Where images come from, in order
+## Where images come from
 
-1. **The project's own images.** Look for an assets or images folder and use what is there.
-2. **Images the user supplies.** If the brief mentions them, ask where they are.
-3. **Placeholder photographs from Unsplash**, when there is nothing else. They are stand-ins the user will replace, so mark them as described below.
-4. **Drawn work in SVG, CSS or canvas** for product interfaces, diagrams, maps, patterns and gradient fields. Right for dashboards and software. Not a substitute for photographs of places, people, objects or food.
+Look first for the project's own images, in an assets or images folder, and use what is there. If there are none and the brief does not say, ask the user once, before planning, and offer these three answers:
+
+1. **"I have images."** Ask for the folder or the files. Open and look at every one before designing. Note what each shows, its shape and its size, and plan the page around the strongest. Never enlarge an image past its own pixel size. If a slot has no image that fits, say which and what it needs.
+2. **"Find placeholders for me."** Search Unsplash for photographs that fit the build, as described under "Searching for placeholders" below. They are stand-ins the user will replace, so mark them as described further down.
+3. **"No photographs."** Carry the page with drawn work in SVG, CSS or canvas: plans, sections, diagrams, maps, patterns, product interfaces. Right for dashboards and software, and a real choice for any subject that has a drawing tradition of its own.
+
+When the question cannot be asked or is not answered, as in an unattended run, do not stop and do not search. Use placeholder photographs you can already identify, check each one, and say in the report that the user was not asked. If none can be checked, draw.
+
+### Searching for placeholders
+
+Only after the user picks the second answer.
+
+1. Write the image briefs first, one per slot: subject, crop and tone. Search for the brief, not for the page's topic in general.
+2. Search with a web search or web page tool the session already has. Take each photograph's identifier from the results and build its address on the image host as shown below. Link to it. Do not save image files into the project unless the user asks.
+3. Check every photograph as described under "Check every image": it loads, and it shows what its brief asked for.
+4. **A refusal is final.** If a search or a page request is refused or fails, do not try another route to the same thing: no scripts, shell commands, other tools or helper agents. Tell the user the search was not possible here, then use photographs you can already identify, or draw.
+5. If the session has no web tool, say so and offer the other two answers, or photographs you can already identify.
 
 ## Art-direct before choosing
 
@@ -37,7 +50,7 @@ Use photographs you can identify, addressed directly on the image host:
 
 - `w` sets the width, `fit=crop` with `h` or `ar` (for example `ar=3:2`) sets the crop, `auto=format` serves a modern format.
 - A photo identifier that does not exist returns an error, and the page shows a broken image. **Never ship an address you have not checked.**
-- There is no keyword address that returns a photo for a search term. Do not invent one.
+- There is no keyword address on the image host that returns a photo for a search term. Do not invent one. Finding photographs by keyword means searching, and searching happens only when the user chose it.
 
 ### Check every image
 

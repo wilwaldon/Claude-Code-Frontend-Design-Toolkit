@@ -16,6 +16,7 @@ Questions worth asking, in order of how often the answer changes the design:
 1. Who is it for and what should they do next?
 2. Is there an existing brand, design system or reference that must be followed?
 3. What content is real today?
+4. For a new page or site that will carry photographs: where do they come from? The user supplies them, placeholders are found on Unsplash to fit the build, or the page uses drawn work and no photographs. The creative-direction skill says how to act on each answer.
 
 Skip any question the request or the project already answers. If the user says to proceed without questions, state assumptions and proceed.
 

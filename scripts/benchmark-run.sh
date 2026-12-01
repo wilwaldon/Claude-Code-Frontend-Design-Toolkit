@@ -10,6 +10,9 @@
 #   CLAUDE_BIN     claude executable (default: claude)
 #   MODEL          model id (default: claude-opus-5-5)
 #   MAX_BUDGET_USD per-run spend cap (default: 6)
+#   PROMPT_APPEND  text added after the prompt, for example a user's answer to a question the skill asks
+#   EXTRA_TOOLS    extra allowed tools, comma separated, for example "WebSearch,WebFetch(domain:unsplash.com)"
+#                  Both are recorded in the run's meta file. Leave them unset for comparable benchmark runs.
 #
 # Conditions differ only by --plugin-dir. Both use --setting-sources project so plugins and skills
 # enabled in the user's own settings do not leak into either condition. Edits are auto-accepted
@@ -29,6 +32,7 @@ case "$runs/" in "$repo_root/"*) echo "runs dir must be outside the repository" 
 # The prompt is the text after "**Prompt:**" in the section for this id.
 prompt="$(awk -v id="## $id " 'index($0, id) == 1 { on = 1; next } /^## / { on = 0 } on && /^\*\*Prompt:\*\*/ { sub(/^\*\*Prompt:\*\* */, ""); sub(/ *\(Run in a seeded workspace.*$/, ""); print; exit }' "$repo_root/benchmarks/prompts.md")"
 [ -n "$prompt" ] || { echo "no prompt found for $id" >&2; exit 2; }
+[ -n "${PROMPT_APPEND:-}" ] && prompt="$prompt $PROMPT_APPEND"
 
 dir="$runs/$id/$cond-$n"
 rm -rf "$dir"; mkdir -p "$dir"
@@ -65,8 +69,9 @@ if [ "${BROWSER_TOOL:-1}" = "1" ]; then
   cfg="$runs/$id/$cond-$n.mcp.json"
   case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) t="$(cygpath -m "$t")"; cfgw="$(cygpath -m "$cfg")" ;; *) cfgw="$cfg" ;; esac
   printf '{"mcpServers":{"browser":{"command":"node","args":["%s"]}}}\n' "$t" >"$cfg"
-  tool_args=(--mcp-config "$cfgw" --strict-mcp-config --allowedTools "mcp__browser__browser_screenshot,mcp__browser__browser_evaluate")
+  tool_args=(--mcp-config "$cfgw" --strict-mcp-config --allowedTools "mcp__browser__browser_screenshot,mcp__browser__browser_evaluate${EXTRA_TOOLS:+,$EXTRA_TOOLS}")
   echo "browser_tool=1" >>"$meta"
+  [ -n "${EXTRA_TOOLS:-}" ] && echo "extra_tools=$EXTRA_TOOLS" >>"$meta"
 fi
 
 cd "$dir" || exit 2
