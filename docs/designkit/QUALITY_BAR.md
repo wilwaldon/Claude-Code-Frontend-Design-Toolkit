@@ -71,6 +71,7 @@ Measured on every benchmark run. Marketing means agency, studio, SaaS and store 
 | Side-by-side columns ending more than about a line apart | 0 | 0 | 0 |
 | Display text filling under two thirds of a row it has to itself | 0 | 0 | 0 |
 | Space from a section's last content to its edge, top and bottom | 100 px or more | n/a | 64 px or more |
+| Images taller than 80% of the window at 1440 by 900 | 0 | 0 | 0 |
 | First screen | one headline, one line, one action, one image | n/a | lead story and its image |
 
 How borders are counted, since 2026-12-01: a side counts only if it is visible (it has a style, a width and a colour that is not transparent). Round markers of 16 px or less are not borders. A one-sided underline on a link, button or tab is an indicator: it is reported separately and may be 2 px or thicker, as may a focus ring. Border counts in the measured-profile table above were taken before this change and include transparent borders.
