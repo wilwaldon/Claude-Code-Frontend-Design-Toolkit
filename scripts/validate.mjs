@@ -28,6 +28,7 @@ const LIMITS = {
   readmeWords: 40,        // directory minimum
 };
 const FRONTMATTER_KEYS = new Set(['name', 'description', 'license']); // portable subset only
+const ALLOWED_IMAGE_HOSTS = new Set(['images.unsplash.com', 'picsum.photos']);
 const PLUGIN_KEYS = new Set([
   'name', 'version', 'description', 'author', 'homepage', 'repository', 'license', 'keywords',
 ]);
@@ -112,7 +113,13 @@ function checkContent(file, text, { allowUrls }) {
   if (INVISIBLE.test(text)) err(w, 'contains invisible or bidirectional control characters');
   if (/<!--/.test(text)) err(w, 'HTML comments are not allowed (no hidden content)');
   if (/[A-Za-z0-9+/=]{120,}/.test(text)) err(w, 'contains a long encoded-looking blob');
-  if (!allowUrls && /https?:\/\//i.test(text)) err(w, 'skills must not contain URLs (no network dependencies; cite standards by name)');
+  // Skills may name the image hosts used for placeholder photographs in pages they build.
+  // Nothing else: the plugin has no network dependency of its own.
+  if (!allowUrls) {
+    for (const m of text.matchAll(/https?:\/\/([^\/\s"'`)<>]+)/gi)) {
+      if (!ALLOWED_IMAGE_HOSTS.has(m[1].toLowerCase())) err(w, `URL host "${m[1]}" is not allowed in a skill (only placeholder image hosts are)`);
+    }
+  }
   const lines = text.split('\n');
   lines.forEach((line, i) => {
     if (!allowUrls && INSTALL_OR_FETCH.test(line)) err(`${w}:${i + 1}`, 'skills must not instruct installing or downloading anything');

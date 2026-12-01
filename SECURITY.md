@@ -8,7 +8,8 @@ DesignKit is a set of markdown instruction files and two JSON manifests. It cont
 |---|---|---|
 | Executable code in the plugin | None. Only `.md`, `plugin.json` and `LICENSE` ship. | `scripts/validate.mjs` |
 | Hooks, agents, commands, MCP servers, binaries | None | `scripts/validate.mjs` |
-| Network access | None. Skills contain no URLs and no instructions to fetch, download or install. | `scripts/validate.mjs` |
+| Network access by the plugin | None. Skills contain no instructions to fetch, download or install. | `scripts/validate.mjs` |
+| Network access by pages it builds | Pages may load placeholder photographs from `images.unsplash.com` or `picsum.photos` when the project has no images. Skills tell Claude to mark them, list them in the report and say that the page loads from a third-party host. No other host may appear in a skill. | `scripts/validate.mjs` |
 | Telemetry or analytics | None | Design, and validator checks |
 | Credentials, API keys, accounts | None required or requested | Design |
 | Hidden or encoded instructions | None. No HTML comments, invisible characters or encoded blobs. | `scripts/validate.mjs` |

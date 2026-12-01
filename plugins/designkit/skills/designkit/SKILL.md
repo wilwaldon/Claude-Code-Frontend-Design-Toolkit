@@ -85,6 +85,7 @@ These hold for every task at every scale. Meeting them is the minimum, not the g
 - Every interactive element has default, hover, focus, active and disabled states where they apply. Every data view has loading, empty and error states.
 - Motion respects `prefers-reduced-motion`.
 - Colors, type sizes and spacing come from tokens or variables, never scattered literals.
+- Every image loads. Check with a browser tool when one is available, and replace any that is broken or does not fit the subject.
 - No placeholder text, fake statistics, invented testimonials or stock filler presented as real.
 
 ## 6. Done means

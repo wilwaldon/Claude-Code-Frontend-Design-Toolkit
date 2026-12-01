@@ -81,7 +81,8 @@ Build the chosen direction, not a safer interpretation of it. The safe rendition
 
 - **The first viewport is a thesis, not a header.** Open with the most characteristic thing in the subject's world, in the form that suits it: a headline, an image, a drawing, an animation, a live demo, an interactive moment. A big number with a small label, supporting statistics and a gradient accent is the default treatment. Use it only if it is truly the best option. Memory test: if someone left after one screen, what would they describe an hour later? If the honest answer is a mood, it has not committed.
 - **Prove, do not claim.** Show the subject doing its job: the interface at work, the mechanism made visible, specifics a competitor could not paste in. Demonstration data is design material. Author it at full fidelity and label it as an example. Never invent claims, statistics or testimonials.
-- **Author the visuals.** Draw what the page needs in SVG or CSS, in the subject's own technique, and give it a text alternative. Gradients, glass panels and generic icon tiles in the place where a made thing belongs are the gap showing.
+- **Give it real imagery.** Pages that persuade, sell or report are carried by photography, at a third or more of the page. Before building one, read [references/imagery.md](references/imagery.md) and follow it: use the project's or the user's images, otherwise placeholder photographs that you have checked load and fit the subject. A small diagram on flat color reads as unfinished.
+- **Draw what cannot be photographed.** Interfaces, diagrams, maps and data are drawn in SVG or CSS, in the subject's own technique, with a text alternative. Gradients, glass panels and generic icon tiles in the place where a made thing belongs are the gap showing.
 - **Commit every part.** Navigation, buttons, inputs and links are built in the direction's vocabulary. A stock component inside a committed design is a lapse.
 - **Structure is information.** Outlines, borders, numbering, labels and dividers encode something about the content. Number things only when they are a sequence. Avoid the commonest typographic tells: one word of a headline picked out in italic, bold or another color, all-caps labels, and labels above content that add nothing.
 - **Make hierarchy unmistakable.** One focal point per view, and it wins through size, contrast, position or the space around it. Weight and color do more hierarchy work than size. Space unevenly: tight inside groups, real air between them.
@@ -89,7 +90,21 @@ Build the chosen direction, not a safer interpretation of it. The safe rendition
 - **Motion once.** One orchestrated moment lands better than scattered effects. Fade and slide on every section and hover transitions on every card are the generic default. Motion that answers a person's action is welcome when it shows what changed.
 - **Write the words as design.** Name things as the user would. A button says exactly what happens. Describe plainly instead of selling. An empty or failed state says what happened and what to do.
 
-## 7. Critique before showing
+## 7. Hold the craft standard
+
+These are this project's house standard, taken from designs its owner judged good. The brief overrides any of them. Otherwise meet all of them.
+
+- **Room.** Say one thing per screen. A marketing page stays under about 90 words per screen and puts 100 px or more between sections. Let the page run long instead of packing it. Empty space is doing work.
+- **No borders by default.** Separate things with space, tonal fills and corner radius. Hairlines only to divide rows in a list or to outline an input. Never a border of 2 px or more. No outlined cards.
+- **Light, tight headlines.** Set headlines large at regular to semibold weight (400 to 600) with tight tracking, about -0.02 to -0.05 em. Heavy black weights shout in place of a typographic idea.
+- **One typeface.** A second family needs a stated reason. A mono for figures is fine.
+- **No eyebrows.** Never put a small uppercase label above a section heading. If a label is truly needed, use sentence case.
+- **Soft surfaces.** Cards are tonal fills with generous padding and one large radius used consistently. Shadows are soft or absent.
+- **One accent.** Used sparingly, for what can be acted on or what matters now.
+- **An authored opening.** Give the first screen one composed entrance and let later sections arrive as they scroll into view. Content is present without script, and reduced motion is respected.
+- **Calm product screens.** A few figures per card, 24 px or more of padding inside cards and between them, no bordered tiles, and a soft field behind. Show what matters now and put the rest one step away. Even a dense operations screen is ordered by space and tone, not by lines.
+
+## 8. Critique before showing
 
 Look at the result, with screenshots when the environment allows. Run four tests and iterate on any that fails.
 
@@ -110,4 +125,5 @@ These files hold detail that this file leaves out on purpose. When a trigger bel
 |---|---|
 | [axes.md](references/axes.md) | You are offering alternative directions and need distinct positions on type, color, density, shape, imagery and motion to choose between. |
 | [defaults-audit.md](references/defaults-audit.md) | The user says a result looks generic, or you are reviewing an existing page for arrived-at choices. |
+| [imagery.md](references/imagery.md) | You are building a page that persuades, sells or reports, or any page that needs photographs. It covers where images come from, art direction, placeholder photographs and how to check them. |
 | [notices.md](references/notices.md) | You need the credits or licence terms for the material this skill adapts. Not needed for design work. |

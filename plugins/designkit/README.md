@@ -2,7 +2,7 @@
 
 Free, open-source frontend design skills for Claude. One orchestrator and twelve specialists that load only when the task needs them.
 
-**Status: development preview (0.3.0).** Not yet released. Licensing review and benchmark runs are still in progress.
+**Status: development preview (0.4.0).** Not yet released. Licensing review and benchmark runs are still in progress.
 
 ## What it does
 
@@ -26,7 +26,7 @@ DesignKit gives Claude a working method for interface design: decide a direction
 
 ## What it does not do
 
-- No network access. Skills contain no URLs and never ask Claude to download or install anything.
+- No network access by the plugin. Skills never ask Claude to download or install anything. When a project has no images, pages it builds may load placeholder photographs from Unsplash; these are marked, listed in the report and meant to be replaced.
 - No telemetry, analytics or usage reporting of any kind.
 - No hooks, agents, MCP servers, scripts or binaries. The plugin is markdown and two JSON manifests.
 - No API keys, accounts or paid services.

@@ -90,7 +90,7 @@ Order findings by impact on the primary task, not by how easy they are to fix. R
 
 ## Product-type notes
 
-- **Dashboards and operations screens.** Lead with what changed and what needs action, sorted so the worst is first. The action for a row is on the row. What the user needs in order to act stays visible beside the list. Charts answer a stated question. Dense is fine when aligned and scannable. Show data immediately when it is available: no staged loading effect in front of content that is already there.
+- **Dashboards and operations screens.** Lead with what changed and what needs action, sorted so the worst is first. The action for a row is on the row. What the user needs in order to act stays visible beside the list. Charts answer a stated question. Density is ordered by space and tone, not by borders: a few figures per card, generous padding, no outlined tiles. Show data immediately when it is available: no staged loading effect in front of content that is already there.
 - **Landing pages.** One audience, one promise, one action. Proof must be real.
 - **Checkout and signup.** Fewest steps and fields that work. Show total cost early. Guest paths where possible. Never hide the cost or the exit.
 - **Settings.** Group by what users want to accomplish. State what each setting does. Save behavior is consistent and visible.

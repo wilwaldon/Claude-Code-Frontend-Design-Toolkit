@@ -1,0 +1,86 @@
+# Imagery
+
+Pages that persuade, sell or report are carried by photography. A page of type, flat color and a small diagram reads as unfinished however good the type is. Plan for imagery to fill roughly a third or more of a marketing, store or news page.
+
+## Where images come from, in order
+
+1. **The project's own images.** Look for an assets or images folder and use what is there.
+2. **Images the user supplies.** If the brief mentions them, ask where they are.
+3. **Placeholder photographs from Unsplash**, when there is nothing else. They are stand-ins the user will replace, so mark them as described below.
+4. **Drawn work in SVG, CSS or canvas** for product interfaces, diagrams, maps, patterns and gradient fields. Right for dashboards and software. Not a substitute for photographs of places, people, objects or food.
+
+## Art-direct before choosing
+
+Decide the treatment once and hold it across the page:
+
+- **Subject:** what each photograph must show, written as a short brief. "A loupe over an open watch movement, close, warm light" and not "craft".
+- **Crop:** one or two aspect ratios for the whole page, such as 3:2 for features and 4:5 for portraits.
+- **Tone:** one grade. Achieve it with a consistent overlay or `filter` so mixed sources look like one shoot.
+- **Scale:** at least one image at full width or full height. Small images in a grid of equal boxes read as a template.
+- **Text over images:** only on a calm area of the picture, with a scrim so the text passes contrast at its worst point.
+
+## Using Unsplash placeholders
+
+Use photographs you can identify, addressed directly on the image host:
+
+```html
+<img
+  src="https://images.unsplash.com/photo-PHOTO_ID?w=1600&q=80&auto=format&fit=crop"
+  srcset="https://images.unsplash.com/photo-PHOTO_ID?w=800&q=80&auto=format&fit=crop 800w,
+          https://images.unsplash.com/photo-PHOTO_ID?w=1600&q=80&auto=format&fit=crop 1600w,
+          https://images.unsplash.com/photo-PHOTO_ID?w=2400&q=80&auto=format&fit=crop 2400w"
+  sizes="100vw"
+  width="1600" height="1067"
+  alt="Describe what the picture shows"
+  data-placeholder="What the real photograph should be">
+```
+
+- `w` sets the width, `fit=crop` with `h` or `ar` (for example `ar=3:2`) sets the crop, `auto=format` serves a modern format.
+- A photo identifier that does not exist returns an error, and the page shows a broken image. **Never ship an address you have not checked.**
+- There is no keyword address that returns a photo for a search term. Do not invent one.
+
+### Check every image
+
+When a browser tool is available, after building:
+
+1. Run a script that lists every image with `naturalWidth` of zero. Each one is broken. Replace it.
+2. Take a screenshot and look at each photograph. Confirm it shows the subject its brief asked for. A mountain on a page about watches is worse than no image. Replace any that do not fit.
+3. Repeat until every image loads and fits.
+
+When no browser tool is available, say in the report that the images were not checked and may be broken.
+
+### If a fitting photograph cannot be found
+
+Use a neutral placeholder that always loads, sized and cropped as the final image will be, and say so:
+
+```html
+<img src="https://picsum.photos/seed/SEED/1600/1067" width="1600" height="1067"
+     alt="" data-placeholder="What the real photograph should be">
+```
+
+The picture will be unrelated to the subject. Use it only to hold the space, with the brief in `data-placeholder`.
+
+## Mark placeholders and report them
+
+- Every placeholder carries `data-placeholder` with the brief for the real photograph.
+- The report lists each placeholder, where it is, and what should replace it.
+- State that the page loads images from a third-party host until they are replaced.
+- Never present a stock photograph of a person as a real customer, employee or author. No invented testimonials with stock faces.
+
+Photographs on Unsplash are free to use under the Unsplash licence. Crediting the photographer is appreciated and not required. Placeholders are meant to be replaced with the project's own photography.
+
+## Build images properly
+
+- Give every image `width` and `height` or an `aspect-ratio`, so the page does not jump.
+- The first large image loads eagerly with `fetchpriority="high"`. Images below the first screen use `loading="lazy"`.
+- Use `object-fit: cover` with a chosen `object-position` so the subject stays in frame.
+- Write real `alt` text for images that carry meaning and empty `alt` for decoration.
+- Do not put content in background images. They crop unpredictably and have no text alternative.
+
+## Imagery in product interfaces
+
+Dashboards and tools rarely need photographs. Their imagery is the data and the surface:
+
+- A soft gradient or tonal field behind the cards gives depth without decoration.
+- Charts drawn large enough to read, with one accent color, are the visual.
+- Avatars, thumbnails and maps are content. Show them at a size that reads.

@@ -154,6 +154,34 @@ B01, B02, B05 and B10 have been used to tune the skills, so results on them over
 
 - Exercises and criteria: as B02.
 
+# Type briefs
+
+One brief for each kind of site in the owner's reference set (see `docs/designkit/QUALITY_BAR.md`). Each has its own subject. The reference sites are a bar, not a model to reproduce. Results are judged by the owner's eye first and by `benchmarks/profile.mjs` against the quality-bar targets second.
+
+## T01 agency
+
+**Prompt:** Build the homepage for Fieldnote, a research consultancy that runs customer interviews for product teams. Their main offer is a four-week study.
+
+## T02 studio
+
+**Prompt:** Build the homepage for Alder and Pine, a small architecture studio that designs timber houses.
+
+## T03 saas
+
+**Prompt:** Build the marketing homepage for Relay, software that schedules and tracks maintenance for apartment buildings.
+
+## T04 store
+
+**Prompt:** Build the storefront homepage for Cairn, a brand that sells trail running shoes and packs.
+
+## T05 dashboard
+
+**Prompt:** Build the home screen of a personal finance app. It shows this month's spending, upcoming bills, a savings goal and recent transactions.
+
+## T06 news
+
+**Prompt:** Build the front page for The Meridian, an independent online newspaper covering a mid-sized city.
+
 ---
 
 ## Adding a prompt
