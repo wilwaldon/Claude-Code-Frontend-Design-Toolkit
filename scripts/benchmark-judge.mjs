@@ -53,7 +53,7 @@ const pageOf = (run) => {
   const html = readdirSync(d).filter((f) => f.endsWith('.html') && !f.startsWith('_')).sort((x, y) => statSync(join(d, y)).size - statSync(join(d, x)).size);
   return html[0] || null;
 };
-const runs = readdirSync(pdir).filter((n) => /^(with|without)-\d+$/.test(n) && statSync(join(pdir, n)).isDirectory() && pageOf(n));
+const runs = readdirSync(pdir).filter((n) => /^(with|without|prev)-\d+$/.test(n) && statSync(join(pdir, n)).isDirectory() && pageOf(n));
 if (runs.length < 2) { console.error('need at least two runs with an index.html'); process.exit(2); }
 
 // Shuffle and label.
