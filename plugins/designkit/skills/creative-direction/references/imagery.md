@@ -72,6 +72,8 @@ Photographs on Unsplash are free to use under the Unsplash licence. Crediting th
 ## Build images properly
 
 - Give every image `width` and `height` or an `aspect-ratio`, so the page does not jump.
+- When CSS sets the width, also set `height: auto`. Without it the `height` attribute is used as a fixed height, `aspect-ratio` is ignored, and a 1000 by 1250 image renders 1250 px tall in a 560 px column.
+- After building, measure every image's rendered height. Any image taller than 80% of the window, other than a full-bleed opening image, is resized.
 - The first large image loads eagerly with `fetchpriority="high"`. Images below the first screen use `loading="lazy"`.
 - Use `object-fit: cover` with a chosen `object-position` so the subject stays in frame.
 - Write real `alt` text for images that carry meaning and empty `alt` for decoration.
