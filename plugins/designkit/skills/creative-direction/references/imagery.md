@@ -18,9 +18,10 @@ Only after the user picks the second answer.
 
 1. Write the image briefs first, one per slot: subject, crop and tone. Search for the brief, not for the page's topic in general.
 2. Search with a web search or web page tool the session already has. Take each photograph's identifier from the results and build its address on the image host as shown below. Link to it. Do not save image files into the project unless the user asks.
-3. Check every photograph as described under "Check every image": it loads, and it shows what its brief asked for.
-4. **A refusal is final.** If a search or a page request is refused or fails, do not try another route to the same thing: no scripts, shell commands, other tools or helper agents. Tell the user the search was not possible here, then use photographs you can already identify, or draw.
-5. If the session has no web tool, say so and offer the other two answers, or photographs you can already identify.
+3. Use only photographs under the free Unsplash licence. Skip any marked Unsplash+ or served from a "plus" address: those are paid.
+4. Check every photograph as described under "Check every image": it loads, and it shows what its brief asked for.
+5. **A refusal is final.** If a search or a page request is refused or fails, do not try another route to the same thing: no scripts, shell commands, other tools or helper agents. Tell the user the search was not possible here, then use photographs you can already identify, or draw.
+6. If the session has no web tool, say so and offer the other two answers, or photographs you can already identify.
 
 ## Art-direct before choosing
 
