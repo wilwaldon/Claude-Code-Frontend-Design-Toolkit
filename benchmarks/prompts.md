@@ -182,6 +182,14 @@ One brief for each kind of site in the owner's reference set (see `docs/designki
 
 **Prompt:** Build the front page for The Meridian, an independent online newspaper covering a mid-sized city.
 
+# Site briefs
+
+Complete builds of more than one page, to test the plugin from an empty folder to a finished small site. Judged like the type briefs, on every page, plus: the pages share one navigation, one footer and one design system, every internal link works, and no page is a thinner copy of another.
+
+## S01 site-five-pages
+
+**Prompt:** Build a five-page marketing website for Understudy, a software company whose product talent agencies use to manage social media influencers: their rosters, brand deals, content deadlines and payouts. The pages are Home, Product, Pricing, Customers and About, linked by a shared navigation.
+
 ---
 
 ## Adding a prompt
