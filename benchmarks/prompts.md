@@ -122,6 +122,28 @@ Unless a prompt says otherwise, the output is a static site in the run directory
 
 ---
 
+# Held-out prompts
+
+B01, B02, B05 and B10 have been used to tune the skills, so results on them overstate what the plugin does. The prompts below are held out. Rules:
+
+- Never edit a skill in response to a specific held-out output. Use them only to measure.
+- Never put their subject words in a skill. `benchmarks/subject-terms.txt` lists them and the validator enforces it.
+- When a held-out prompt has been looked at closely enough to influence the skills, move it to the development set above and write a new one.
+
+## H01 landing-held-out
+
+**Prompt:** Build a landing page for Fathom, a service that tunes pianos at home in a single visit. A tuning costs $165 and takes about 90 minutes. People book by entering their postcode.
+
+- Exercises and criteria: as B01.
+
+## H02 operations-held-out
+
+**Prompt:** Build the main screen for the front desk of a veterinary clinic. Staff see today's 35 or so appointments, need to spot patients who have been waiting too long, and move an appointment to another vet.
+
+- Exercises and criteria: as B02.
+
+---
+
 ## Adding a prompt
 
 Add it here with the same fields, add seed files under `seeds/<id>/` if needed, and add an answer key for any planted-defect task. Keep the prompt wording as short as a real user would write it.

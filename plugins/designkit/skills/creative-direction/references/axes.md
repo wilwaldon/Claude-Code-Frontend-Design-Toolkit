@@ -50,7 +50,7 @@ One product can use two densities: roomy for marketing and onboarding, compact f
 - Diagrams and data as the visual interest. Often the most honest choice for technical products.
 - Type and space only. Viable when the copy is strong.
 
-Avoid decorative imagery that could be swapped onto any other product without anyone noticing.
+Avoid decorative imagery that could be swapped onto any other product without anyone noticing. Prefer a visual built from the subject's own material, drawn in SVG or CSS: it costs no asset, scales cleanly and cannot be mistaken for stock.
 
 ## Motion character
 

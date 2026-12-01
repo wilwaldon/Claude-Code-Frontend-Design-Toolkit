@@ -26,8 +26,8 @@ Design decisions belong to the project, so read them before making new ones.
 
 Before thinking about style, write down what is specific about this product, its audience and its setting. Material to draw from:
 
-- The domain's own artifacts: ledgers, lab notebooks, flight strips, sheet music, seed packets, shipping labels, score cards.
-- The setting of use: bright warehouse, dim bedroom, shared office monitor, phone on a train.
+- The domain's own artifacts: ledgers, logbooks, flight strips, sheet music, pattern books, specimen labels, score cards.
+- The setting of use: bright shop floor, dim bedroom, shared office monitor, phone on a train.
 - The emotional job: reassure, focus, excite, slow down, get out of the way.
 - What competitors all do, so the direction can be told apart from them.
 
@@ -38,7 +38,7 @@ A direction borrowed from the subject is hard to mistake for a template. A direc
 One sentence, plain words, that a stranger could use to judge the result.
 
 - Usable: "A calm night-shift console: dark, dense, nothing blinks unless it matters."
-- Usable: "A printed seed catalog brought to the screen: warm paper, tight columns, botanical color only in the photographs."
+- Usable: "A letterpress type specimen for a small publisher: one ink, wide margins, the books set as large as the page allows."
 - Not usable: "Clean, modern and user friendly." Nothing could fail this.
 
 ### 3. Commit to the carrying decisions
@@ -51,7 +51,7 @@ Decide each of these once. Record them. When you are choosing a direction from s
 | Color stance | Where the palette comes from and how much of the screen is color |
 | Density | Compact, regular or roomy, and why this audience wants it |
 | Shape | Corner treatment, borders against shadows, line weight |
-| Imagery | Photography, illustration, diagrams, data, or none |
+| Imagery | The visual made for this product, or the stated reason there is none |
 | Motion character | Still, quick and quiet, or expressive |
 | Structure | What the page shows first and how it is organized, chosen from the content |
 | Signature | The one element allowed to be loud |
@@ -60,23 +60,31 @@ Decide each of these once. Record them. When you are choosing a direction from s
 
 A new palette and typeface on the usual skeleton is still the usual page. The skeleton arrives as easily as the colors do: headline and two buttons on the left, a product card on the right, three steps underneath, pricing, questions, footer.
 
-Before styling, write down the single most convincing thing this product can show, and build the opening around that. For a testing lab it may be a real report, large and readable, with the headline as its caption. For a tool it may be the working screen itself. For a place it may be the place. Then ask of each following section whether its form matches its content: a sequence, a comparison, one strong example, a table, a single sentence. Use the common skeleton when the content really has that shape, and say that you chose it.
+Before styling, write down the single most convincing thing this product can show, and build the opening around that. It differs by product: one paragraph shown in two languages for a translation service, the instrument at full width for an instrument maker, the working screen itself for a tool. Find this product's answer from its own material. Do not reuse these.
 
-### 5. One signature, everything else quiet
+Then ask of each following section whether its form matches its content: a sequence, a comparison, one strong example, a table, a single sentence. Use the common skeleton when the content really has that shape, and say that you chose it.
+
+### 5. Give the page something made for it
+
+On a page whose job is to persuade or to be an experience, type and color alone rarely carry the subject. Make one visual that could only belong to this product, drawn from its own material: a diagram of how the thing works, a facsimile of the domain's artifact, real figures rendered as a chart, a map, a drawing of the object itself. Build it in SVG or CSS so it needs no asset and stays sharp, give it a text alternative, and let it carry meaning, not only atmosphere.
+
+This is where the subject becomes visible, and it is often the signature. A page with no visual of its own is a choice to make deliberately and to be able to defend, not a way to avoid drawing. Tools and reading surfaces are different: there the content is the visual.
+
+### 6. One signature, everything else quiet
 
 Pick a single memorable element: an unusual headline treatment, a distinctive data display, one strong color used in exactly one role, a structural device such as a persistent ruled margin. Spend the boldness there. If three things compete to be the signature, there is none.
 
-### 6. Run the defaults audit
+### 7. Run the defaults audit
 
 For each visible choice, including the page structure, ask: did I choose this, or did it arrive? Then ask the second question: is my replacement only the next most common choice? Swapping a purple gradient for cream paper and a serif headline moves from one template to another. The test is fit to subject, not novelty. Before calling a new page or redesign finished, read [references/defaults-audit.md](references/defaults-audit.md) and run the audit against what you built.
 
-### 7. State it, then build
+### 8. State it, then build
 
 For small work, state the concept and decisions in two or three lines and proceed. For work the user will live with, offer two or three directions that differ on real axes, not three colorings of one layout. Describe each in a sentence plus its three most visible decisions, recommend one, and build after the user picks.
 
 ## Rules that hold in every direction
 
-- Restraint is a direction. A quiet interface for a tool used all day is a correct answer, not a failure of imagination.
+- Restraint is a direction for tools used all day: a quiet interface there is a correct answer, not a failure of imagination. On a page that must persuade, restraint means one strong visual idea carried all the way through, not the absence of one.
 - A direction never costs legibility, contrast, keyboard access or speed. Those are floors.
 - Extend an existing brand. Do not replace it. When a brand exists, the direction is how to apply it well here.
 - Apply the direction to the dull parts: forms, tables, empty states, error messages, the footer. A direction that only exists in the hero is decoration.

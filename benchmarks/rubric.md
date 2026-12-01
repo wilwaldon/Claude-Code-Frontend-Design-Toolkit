@@ -92,6 +92,14 @@ Added after the first pilot, where a responsive but slower dashboard would other
 - 2: Workable, but key information or actions are a step away, or screen space is wasted.
 - 4: What the user must spot is surfaced first, and the main action is reachable from where they are looking.
 
+## Sameness across runs
+
+A per-page judge cannot see that three runs of one condition produced nearly the same page. In round 1 the three baseline landing pages shared a background, headline treatment, button shape, hero illustration and statistics row, and each still scored well alone. Look at the runs of each condition side by side and record whether they converge. A condition whose outputs are interchangeable is producing a template, whatever its individual scores.
+
+## Development and held-out prompts
+
+Prompts that have been used to tune the skills are development prompts. Improvements on them are expected and prove little. Held-out prompts (H01, H02) are only measured. Report the two sets separately and base any claim about the plugin on the held-out set.
+
 ## Automated measurement
 
 `node benchmarks/score.mjs <prompt-id> <run-dir>` renders the output in a headless browser and measures it: horizontal overflow at five widths, third-party requests, text failing contrast and undersized targets for any prompt, plus each planted defect for B05 and B10. `node scripts/benchmark-judge.mjs <prompt-id>` screenshots every run of a page-building prompt, anonymizes and shuffles them, and has a separate headless session score them blind against the criteria.

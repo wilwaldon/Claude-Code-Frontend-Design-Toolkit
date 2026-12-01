@@ -6,7 +6,7 @@ What each stage produces. Keep the artifacts short. They exist to stop decisions
 
 Output: four lines.
 
-- **User and setting.** Who, on what device, in what state of attention. "A dispatcher at a desk with two monitors for eight hours" leads to a different interface than "someone checking a delivery on a phone while walking".
+- **User and setting.** Who, on what device, in what state of attention. "An editor at a desk with two monitors for eight hours" leads to a different interface than "someone checking a booking on a phone while walking".
 - **Job.** The one thing the screen must let them do or learn.
 - **First read.** What must be understood in the first three seconds.
 - **Constraints.** Stack, existing system, brand rules, content that exists, content that does not.
@@ -23,7 +23,7 @@ Skip any question the request or the project already answers. If the user says t
 
 Output: a concept sentence and five to seven decisions.
 
-The concept sentence names the subject and the feeling in plain words, and it should be falsifiable: someone could look at the result and say whether it was achieved. "Feels like a well-kept field notebook for a soil lab" is usable. "Modern and clean" is not, because nothing fails it.
+The concept sentence names the subject and the feeling in plain words, and it should be falsifiable: someone could look at the result and say whether it was achieved. "Feels like a well-kept logbook for an observatory" is usable. "Modern and clean" is not, because nothing fails it.
 
 Decisions to record: type voice, color stance, density, shape language, imagery or illustration approach, motion character, and one signature element. Everything else stays quiet so the signature can carry.
 

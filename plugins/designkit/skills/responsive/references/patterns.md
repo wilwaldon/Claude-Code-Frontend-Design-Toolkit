@@ -44,7 +44,7 @@ A scrolling table region must be keyboard focusable, have an accessible name, an
   srcset="photo-400.jpg 400w, photo-800.jpg 800w, photo-1600.jpg 1600w"
   sizes="(min-width: 60rem) 50vw, 100vw"
   width="1600" height="900"
-  alt="Technician calibrating a soil sensor in a field"
+  alt="Surveyor setting up a tripod beside a road"
   loading="lazy" decoding="async">
 ```
 

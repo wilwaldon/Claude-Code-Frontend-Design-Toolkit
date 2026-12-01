@@ -46,7 +46,7 @@ For each view and component, account for loading, empty, partial, error, success
 
 - Remove a field before improving it. Ask only for what the next step needs.
 - Put the action where the decision is made. If the user decides while looking at a row, the action is on that row, not behind selecting it and moving to another part of the screen. Count the steps for the most frequent task and remove one.
-- Do not hold screen space for a panel that is empty until something is selected. Fill it with what the user needs next (who is available, what is waiting), or give the space to the main view and show detail in place.
+- Do not hold screen space for a panel that is empty until something is selected. Fill it with what the user needs in order to act, or give the space to the main view and show detail in place.
 - Prefer a sensible default the user can change over a required choice.
 - Prefer recognition over recall: show options, recent items and examples.
 - Keep the user's input. Never clear a form on error. Never lose work on navigation without warning.
@@ -90,7 +90,7 @@ Order findings by impact on the primary task, not by how easy they are to fix. R
 
 ## Product-type notes
 
-- **Dashboards and operations screens.** Lead with what changed and what needs action, sorted so the worst is first. The action for a row is on the row. What the user needs in order to act, such as who or what is available, stays visible beside the list. Charts answer a stated question. Dense is fine when aligned and scannable. Show data immediately when it is available: no staged loading effect in front of content that is already there.
+- **Dashboards and operations screens.** Lead with what changed and what needs action, sorted so the worst is first. The action for a row is on the row. What the user needs in order to act stays visible beside the list. Charts answer a stated question. Dense is fine when aligned and scannable. Show data immediately when it is available: no staged loading effect in front of content that is already there.
 - **Landing pages.** One audience, one promise, one action. Proof must be real.
 - **Checkout and signup.** Fewest steps and fields that work. Show total cost early. Guest paths where possible. Never hide the cost or the exit.
 - **Settings.** Group by what users want to accomplish. State what each setting does. Save behavior is consistent and visible.

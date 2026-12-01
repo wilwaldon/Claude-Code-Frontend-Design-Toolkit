@@ -81,6 +81,7 @@ These hold for every task at every scale. Meeting them is the minimum, not the g
 - Text contrast meets WCAG 2.2 AA: 4.5:1 for body text, 3:1 for large text and for the boundaries of controls.
 - Everything interactive is reachable and operable by keyboard, with a visible focus indicator.
 - Nothing overflows or overlaps at 320 CSS pixels wide. No horizontal page scroll.
+- Every interactive target is at least 24 by 24 CSS pixels, including text links in navigation and controls inside table rows. Pad small ones.
 - Every interactive element has default, hover, focus, active and disabled states where they apply. Every data view has loading, empty and error states.
 - Motion respects `prefers-reduced-motion`.
 - Colors, type sizes and spacing come from tokens or variables, never scattered literals.

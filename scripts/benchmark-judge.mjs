@@ -32,6 +32,8 @@ const CRITERIA = {
   C12: 'Task efficiency for the stated user (judge from the desktop images). 0: the main job needs hunting or many steps. 2: workable but key information or actions are a step away, or space is wasted. 4: the things the user must spot are surfaced first and the main action is reachable from where the user is looking, with screen space used well.',
 };
 const APPLY = { B01: ['C1', 'C2', 'C3', 'C4', 'C5', 'C6'], B02: ['C1', 'C2', 'C3', 'C4', 'C6', 'C12'] };
+APPLY.H01 = APPLY.B01;
+APPLY.H02 = APPLY.B02;
 const criteria = APPLY[id];
 if (!criteria) { console.error(`no judged criteria defined for ${id}`); process.exit(2); }
 

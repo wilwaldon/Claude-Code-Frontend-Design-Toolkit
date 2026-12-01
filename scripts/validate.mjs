@@ -248,7 +248,24 @@ function checkRepository() {
   } catch { warn('README.md', 'origin/main not available; skipped preservation check'); }
 }
 
+// Skill text must not contain the subjects of benchmark prompts. In round 1 a skill example named
+// the benchmark's own subject and every plugin run reproduced it, which invalidated that comparison.
+function checkBenchmarkLeak() {
+  const list = join(repoRoot, 'benchmarks', 'subject-terms.txt');
+  if (!existsSync(list)) return;
+  const terms = read(list).split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+  const patterns = terms.map((t) => [t, new RegExp('\\b' + t.replace(/[^a-z0-9 ]/gi, '') + '\\b', 'i')]);
+  for (const f of walk(join(pluginRoot, 'skills')).concat(walk(join(pluginRoot, 'shared')))) {
+    read(f.path).split('\n').forEach((line, i) => {
+      for (const [t, re] of patterns) {
+        if (re.test(line)) err(`${rel(f.path)}:${i + 1}`, `contains benchmark subject term "${t}" (see benchmarks/subject-terms.txt)`);
+      }
+    });
+  }
+}
+
 checkManifests();
+checkBenchmarkLeak();
 checkDistribution();
 checkSkills();
 checkRepository();

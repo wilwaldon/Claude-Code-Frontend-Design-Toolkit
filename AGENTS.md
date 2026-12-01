@@ -46,6 +46,8 @@ benchmarks/                         prompts, rubric, static checks
 - **State positions on disputed points.** Where sources disagree (see CAPABILITY_MATRIX.md), pick one, say why in a sentence, and note that it is a choice.
 - **Honest verification language.** Skills distinguish measured, observed, read from code and inferred. Never instruct a model to claim a check it could not perform.
 - **Plain markdown.** No HTML comments, no hidden text, no encoded content.
+- **No benchmark subjects in skills.** An example that names a benchmark's subject hands the model the answer and makes the comparison worthless. This happened in round 1. Keep skill examples away from every word in `benchmarks/subject-terms.txt`; the validator checks. When adding a prompt, add its subject words to that file first.
+- **Do not tune against held-out prompts.** Change skills only in response to development prompts or general reasoning. See `benchmarks/prompts.md`.
 - **Writing from understanding.** Close the upstream file before writing. Then run the originality check.
 
 ## Before every commit
