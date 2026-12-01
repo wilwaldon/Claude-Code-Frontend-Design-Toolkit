@@ -89,7 +89,7 @@ Build the chosen direction, not a safer interpretation of it. The safe rendition
 - **Structure is information.** Outlines, borders, numbering, labels and dividers encode something about the content. Number things only when they are a sequence. Avoid the commonest typographic tells: one word of a headline picked out in italic, bold or another color, all-caps labels, and labels above content that add nothing.
 - **Make hierarchy unmistakable.** One focal point per view, and it wins through size, contrast, position or the space around it. Weight and color do more hierarchy work than size. Space unevenly: tight inside groups, real air between them.
 - **Pace the page.** Vary density, scale, image and quiet inside one grammar. A dense passage earns a quiet one, and the page ends on a real close.
-- **Motion once.** One orchestrated moment lands better than scattered effects. Fade and slide on every section and hover transitions on every card are the generic default. Motion that answers a person's action is welcome when it shows what changed.
+- **Motion once.** One orchestrated moment lands better than scattered effects. Fade and slide on every section and hover transitions on every card are the generic default. Motion that answers a person's action is welcome when it shows what changed. Before giving a section an effect, or building any sideways row of images, read [references/section-effects.md](references/section-effects.md) and build it as described there. A sideways row of images can always be swiped on touch, dragged with a mouse and moved with buttons and arrow keys, whether or not it also moves by itself.
 - **Write the words as design.** Name things as the user would. A button says exactly what happens. Describe plainly instead of selling. An empty or failed state says what happened and what to do.
 
 ## 7. Hold the craft standard
@@ -141,4 +141,5 @@ These files hold detail that this file leaves out on purpose. When a trigger bel
 | [axes.md](references/axes.md) | You are offering alternative directions and need distinct positions on type, color, density, shape, imagery and motion to choose between. |
 | [defaults-audit.md](references/defaults-audit.md) | The user says a result looks generic, or you are reviewing an existing page for arrived-at choices. |
 | [imagery.md](references/imagery.md) | You are building a page that persuades, sells or reports, or any page that needs photographs. It covers where images come from, art direction, placeholder photographs and how to check them. |
+| [section-effects.md](references/section-effects.md) | A section is getting an effect, or the page has a sideways row of images. It lists the approved effects, including the image strip people can swipe and the scrolling marquee, and how to build and check each. |
 | [notices.md](references/notices.md) | You need the credits or licence terms for the material this skill adapts. Not needed for design work. |
