@@ -55,7 +55,7 @@ export const PROFILE = `(() => {
     indicators: borders.filter((b) => b.indicator).length,
     thickBorders: borders.filter((b) => b.max >= 2 && !b.indicator).length,
     mediaAreaShare: +(mediaArea / (H * W)).toFixed(2), photos,
-    tallImages: [...document.querySelectorAll('img,video,picture')].filter(vis).filter((e) => e.getBoundingClientRect().height > innerHeight * (e.getBoundingClientRect().width >= innerWidth * 0.95 ? 1.02 : 0.8)).length,
+    tallImages: [...document.querySelectorAll('img,video,picture')].filter(vis).filter((e) => e.getBoundingClientRect().height > innerHeight * (e.getBoundingClientRect().top + scrollY < innerHeight * 0.5 ? 1.02 : 0.8)).length,
     shadowed: all.filter((e) => getComputedStyle(e).boxShadow !== 'none').length,
     sectionPadMedian: pads.length ? pads[Math.floor(pads.length / 2)] : null,
     sectionPadMax: pads.length ? pads[pads.length - 1] : null,
