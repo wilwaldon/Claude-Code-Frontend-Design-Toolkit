@@ -26,8 +26,13 @@ export const PROFILE = `(() => {
   // An eyebrow is a small uppercase label that sits directly above a heading.
   const heads = [...document.querySelectorAll('h1,h2,h3')].filter(vis);
   const eyebrows = capsLabels.filter((e) => { const r = e.getBoundingClientRect(); return heads.some((h) => { const hr = h.getBoundingClientRect(); return !h.contains(e) && hr.top >= r.bottom - 2 && hr.top - r.bottom < 48 && Math.abs(hr.left - r.left) < 80; }); });
-  const bw = (e) => { const s = getComputedStyle(e); const w = ['Top', 'Right', 'Bottom', 'Left'].map((k) => (s['border' + k + 'Style'] !== 'none' ? parseFloat(s['border' + k + 'Width']) || 0 : 0)); return Math.max(...w); };
-  const borders = all.map(bw);
+  // Borders a person can see. A side counts only if it has a style, a width and a colour that is
+  // not transparent. Boxes (all four sides) are counted apart from divider lines (one to three
+  // sides). Small round markers and one-sided underlines on links, buttons and tabs are indicators,
+  // not borders, and are left out of the thick count.
+  const alpha = (c) => { if (c === 'transparent') return 0; const m = /^rgba\\(.*,\\s*([\\d.]+)\\)$/.exec(c) || /\\/\\s*([\\d.]+%?)\\s*\\)$/.exec(c); if (!m) return 1; return m[1].endsWith('%') ? parseFloat(m[1]) / 100 : parseFloat(m[1]); };
+  const bw = (e) => { const s = getComputedStyle(e); const w = ['Top', 'Right', 'Bottom', 'Left'].map((k) => (!['none', 'hidden'].includes(s['border' + k + 'Style']) && alpha(s['border' + k + 'Color']) > 0.02 ? parseFloat(s['border' + k + 'Width']) || 0 : 0)); const r = e.getBoundingClientRect(); const sides = w.filter((x) => x > 0).length; const marker = r.width <= 16 && r.height <= 16; const indicator = sides === 1 && e.matches('a,button,[role=tab],summary'); return { max: Math.max(...w), sides, marker, indicator }; };
+  const borders = all.map(bw).filter((b) => b.sides > 0 && !b.marker);
   const media = [...document.querySelectorAll('img,video,canvas,svg,picture')].filter(vis).map((e) => e.getBoundingClientRect()).filter((r) => r.width * r.height > 10000);
   const bg = all.filter((e) => getComputedStyle(e).backgroundImage.includes('url(')).map((e) => e.getBoundingClientRect()).filter((r) => r.width * r.height > 10000);
   const mediaArea = media.concat(bg).reduce((a, r) => a + Math.min(r.width, W) * r.height, 0);
@@ -43,9 +48,12 @@ export const PROFILE = `(() => {
     h1: h1 ? { px: Math.round(parseFloat(getComputedStyle(h1).fontSize)), weight: getComputedStyle(h1).fontWeight, words: h1.textContent.trim().split(' ').filter(Boolean).length, trackingEm: +(parseFloat(getComputedStyle(h1).letterSpacing) / parseFloat(getComputedStyle(h1).fontSize) || 0).toFixed(3) } : null,
     eyebrows: eyebrows.length, smallCapsLabels: capsLabels.length,
     elements: all.length,
-    bordered: borders.filter((b) => b > 0).length,
-    borderedShare: +(borders.filter((b) => b > 0).length / all.length).toFixed(3),
-    thickBorders: borders.filter((b) => b >= 2).length,
+    bordered: borders.length,
+    borderedShare: +(borders.length / all.length).toFixed(3),
+    boxed: borders.filter((b) => b.sides === 4).length,
+    dividers: borders.filter((b) => b.sides < 4 && !b.indicator).length,
+    indicators: borders.filter((b) => b.indicator).length,
+    thickBorders: borders.filter((b) => b.max >= 2 && !b.indicator).length,
     mediaAreaShare: +(mediaArea / (H * W)).toFixed(2), photos,
     shadowed: all.filter((e) => getComputedStyle(e).boxShadow !== 'none').length,
     sectionPadMedian: pads.length ? pads[Math.floor(pads.length / 2)] : null,

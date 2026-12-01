@@ -57,8 +57,9 @@ Measured on every benchmark run. Marketing means agency, studio, SaaS and store 
 | Measure | Marketing | Dashboard | News |
 |---|---|---|---|
 | Eyebrows | 0 | 0 | category labels allowed |
-| Elements with a border | under 3% | under 3% | hairline dividers only |
-| Borders 2 px or thicker | 0 | 0 | 0 |
+| Elements with a visible border | under 3% | under 3% | hairline dividers only |
+| Boxes (a border on all four sides), other than form inputs | 0 | 0 | 0 |
+| Boxes or dividers 2 px or thicker | 0 | 0 | 0 |
 | Words per screen | under 90 | under 120 | under 250 |
 | Media share of page | 30% or more | n/a | 30% or more |
 | Typeface families | 1, or 2 with a clear reason | 1, plus mono for figures | 2 |
@@ -71,6 +72,8 @@ Measured on every benchmark run. Marketing means agency, studio, SaaS and store 
 | Display text filling under two thirds of a row it has to itself | 0 | 0 | 0 |
 | Space from a section's last content to its edge, top and bottom | 100 px or more | n/a | 64 px or more |
 | First screen | one headline, one line, one action, one image | n/a | lead story and its image |
+
+How borders are counted, since 2026-12-01: a side counts only if it is visible (it has a style, a width and a colour that is not transparent). Round markers of 16 px or less are not borders. A one-sided underline on a link, button or tab is an indicator: it is reported separately and may be 2 px or thicker, as may a focus ring. Border counts in the measured-profile table above were taken before this change and include transparent borders.
 
 These are floors for looking designed, taken from the references. Meeting them does not make a page good. The owner's eye is the final test.
 
