@@ -63,6 +63,7 @@ Each action gets an immediate visible response at the place the user is looking:
 - Labels name the thing. Buttons name the outcome: "Send invoice", not "Submit".
 - Error messages say what happened, why if known, and what to do next, in the user's vocabulary.
 - One term per concept across the product. If it is a "workspace" in the menu, it is a "workspace" everywhere.
+- Say what a thing is. Never name one thing only to deny it: "a conversation, not a pitch", "not just a tool", "more than a shop". Readers know that shape at once as generated.
 - Cut any sentence the user can do without. Interface text is read at a glance or not at all.
 
 ## Navigation and structure

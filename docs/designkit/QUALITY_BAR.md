@@ -76,6 +76,7 @@ Measured on every benchmark run. Marketing means agency, studio, SaaS and store 
 | Section padding | 100 px or more | 24 px or more between cards, 24 px or more inside | 64 px or more |
 | Text covered by another element, at 1024, 1280, 1366 and 1440 px | 0 | 0 | 0 |
 | "Example", "sample" or "illustrative" labels, explanatory captions, placeholder disclaimers on the page | 0 | 0 | 0 |
+| Lines that name one thing only to deny it: "X, not Y", "not just X", "more than a Y", "it isn't about X, it's about Y" (owner, 2026-12-01: "100% AI") | 0 | 0 | 0 |
 | Text blocks, card grids, lists or tables offset to an edge nothing else shares, including a list left at the browser's 40 px indent | 0 | 0 | 0 |
 | Side-by-side columns ending more than about a line apart | 0 | 0 | 0 |
 | Display text filling under two thirds of a row it has to itself | 0 | 0 | 0 |
