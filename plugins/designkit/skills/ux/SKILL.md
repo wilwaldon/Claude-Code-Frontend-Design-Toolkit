@@ -70,6 +70,7 @@ Each action gets an immediate visible response at the place the user is looking:
 - Group by the user's mental model, not by the organization's structure or the data schema.
 - Show where the user is, how they got here and how to go back. The current location is marked in the navigation.
 - Keep navigation stable. Items do not move, hide or reorder between pages.
+- A page's menu links to every main section and to the top, and each link lands somewhere different. It exists at every window width.
 - Depth costs more than breadth up to about seven visible items per level. Beyond that, group.
 - Search complements navigation for large collections. It does not replace it.
 - Links navigate and buttons act. Do not swap them.
