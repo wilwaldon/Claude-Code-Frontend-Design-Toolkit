@@ -39,7 +39,7 @@ If the project has a dev server command, use the project's own. Do not start ser
 
 Choose the matrix before looking. Record it so the coverage statement is honest.
 
-- **Widths.** 320, 375, 768, 1024, 1440, plus one width just below each breakpoint the project defines. Layouts break before breakpoints more than at them.
+- **Widths.** 320, 375, 768, 1024, 1280, 1366, 1440, plus one width just below each breakpoint the project defines. Laptop widths between 1024 and 1440 are where layered desktop layouts collide. Layouts break before breakpoints more than at them.
 - **States.** Default, then each reachable state: hover and focus on key controls, open menus and dialogs, form errors, loading, empty, long content.
 - **Themes.** Each theme the project supports. Check at least the densest screen in every theme.
 - **Scope.** For a change, the changed views plus anything sharing the changed components or tokens.

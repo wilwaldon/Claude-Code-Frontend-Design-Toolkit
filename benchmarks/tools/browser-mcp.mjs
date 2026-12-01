@@ -138,6 +138,13 @@ const tools = {
       }
       const params = { format: 'jpeg', quality: 72 };
       if (args.full_page) {
+        // Walk down the page first so content that appears on scroll has appeared, then return to
+        // the top. Without this, sections revealed by an intersection observer are captured blank.
+        await b.send('Runtime.evaluate', { awaitPromise: true, expression: `(async () => {
+          const h = () => Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0);
+          for (let y = 0; y < Math.min(h(), 30000); y += Math.round(innerHeight * 0.6)) { scrollTo({ top: y, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 120)); }
+          scrollTo({ top: 0, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 900));
+        })()` });
         const m = await b.send('Runtime.evaluate', { expression: 'Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0)', returnByValue: true });
         const full = Math.min(6000, Math.max(height, m.result.value || height));
         params.clip = { x: 0, y: 0, width, height: full, scale: 1 };

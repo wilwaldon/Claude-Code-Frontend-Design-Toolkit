@@ -64,6 +64,8 @@ Measured on every benchmark run. Marketing means agency, studio, SaaS and store 
 | Typeface families | 1, or 2 with a clear reason | 1, plus mono for figures | 2 |
 | h1 weight | 400 to 600 | 400 to 600 | serif, 400 to 600 |
 | Section padding | 100 px or more | 24 px or more between cards, 24 px or more inside | 64 px or more |
+| Text covered by another element, at 1024, 1280, 1366 and 1440 px | 0 | 0 | 0 |
+| First screen | one headline, one line, one action, one image | n/a | lead story and its image |
 
 These are floors for looking designed, taken from the references. Meeting them does not make a page good. The owner's eye is the final test.
 

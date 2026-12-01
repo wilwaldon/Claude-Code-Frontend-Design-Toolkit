@@ -31,6 +31,28 @@ save(await call('browser_screenshot', { path: page, width: 375, height: 800, bef
 const p = await call('browser_evaluate', { path: page, width: 1440, height: 900, before: settle, script: PROFILE });
 const broken = await call('browser_evaluate', { path: page, width: 1440, height: 900, before: settle, script: "({images: document.images.length, broken: [...document.images].filter((i) => i.complete && i.naturalWidth === 0).length, hosts: [...new Set([...document.images].map((i) => { try { return new URL(i.currentSrc || i.src).host; } catch { return ''; } }).filter(Boolean))]})" });
 const text = (r) => r.content[0].text.slice(r.content[0].text.indexOf('\n') + 1);
-console.log(JSON.stringify({ page, profile: JSON.parse(text(p)), images: JSON.parse(text(broken)) }));
+// Text covered by another element: at the centre of each visible text element in the first two
+// screens, the topmost element should be that element, something inside it, or something it is inside.
+const COVERED = `(() => {
+  const own = (e) => [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent.trim()).join(' ');
+  const out = [];
+  for (const e of document.querySelectorAll('h1,h2,h3,p,a,button,li,span,label')) {
+    if (own(e).length < 3) continue;
+    const s = getComputedStyle(e); if (s.visibility === 'hidden' || +s.opacity < 0.5) continue;
+    for (const r of e.getClientRects()) {
+      if (r.width < 8 || r.height < 8 || r.top < 0 || r.bottom > innerHeight * 2) continue;
+      const pts = [[r.left + r.width / 2, r.top + r.height / 2], [r.left + 4, r.top + r.height / 2], [r.right - 4, r.top + r.height / 2]];
+      const covered = pts.filter(([x, y]) => { if (x < 0 || x > innerWidth || y < 0 || y > innerHeight) return false; const t = document.elementFromPoint(x, y); return t && t !== e && !e.contains(t) && !t.contains(e); }).length;
+      if (covered) { out.push(own(e).slice(0, 40)); break; }
+    }
+  }
+  return { count: out.length, samples: out.slice(0, 5) };
+})()`;
+const coveredText = {};
+for (const w of [1024, 1280, 1366, 1440]) {
+  const r = await call('browser_evaluate', { path: page, width: w, height: 900, before: settle, script: COVERED });
+  try { coveredText[w] = JSON.parse(text(r)); } catch { coveredText[w] = null; }
+}
+console.log(JSON.stringify({ page, profile: JSON.parse(text(p)), images: JSON.parse(text(broken)), coveredText }));
 proc.stdin.end();
 setTimeout(() => process.exit(0), 500);

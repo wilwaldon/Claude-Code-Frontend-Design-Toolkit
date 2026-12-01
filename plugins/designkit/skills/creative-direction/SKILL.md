@@ -94,6 +94,8 @@ Build the chosen direction, not a safer interpretation of it. The safe rendition
 
 These are this project's house standard, taken from designs its owner judged good. The brief overrides any of them. Otherwise meet all of them.
 
+- **A quiet first screen.** The opening holds one headline, one supporting line, one action and one image. No second card, sample document, statistics row or feature list beside them. Whatever else matters gets its own screen further down.
+- **Nothing covers text.** A layered element may overlap an image. It never overlaps a headline, paragraph or control, at any window width. Layouts that overlap at 1440 px often collide at 1280 or 1366, so check those widths and 1024 as well.
 - **Room.** Say one thing per screen. A marketing page stays under about 90 words per screen and puts 100 px or more between sections. Let the page run long instead of packing it. Empty space is doing work.
 - **No borders by default.** Separate things with space, tonal fills and corner radius. Hairlines only to divide rows in a list or to outline an input. Never a border of 2 px or more. No outlined cards.
 - **Light, tight headlines.** Set headlines large at regular to semibold weight (400 to 600) with tight tracking, about -0.02 to -0.05 em. Heavy black weights shout in place of a typographic idea.
