@@ -2,7 +2,8 @@
 // Screenshots one benchmark run for a person to look at: the first screen and the whole page at
 // 1440 wide, and the first screen at 375 wide. Also prints the design profile.
 //
-// Usage: node scripts/benchmark-shot.mjs <run-dir> <output-prefix>
+// Usage: node scripts/benchmark-shot.mjs <run-dir> <output-prefix> [html-file]
+// Give the html file to measure one page of a multi-page site.
 import { spawn } from 'node:child_process';
 import { existsSync, readdirSync, statSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -14,7 +15,7 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = resolve(process.argv[2]);
 const prefix = resolve(process.argv[3]);
 mkdirSync(dirname(prefix), { recursive: true });
-const page = existsSync(join(dir, 'index.html')) ? 'index.html'
+const page = process.argv[4] ? process.argv[4] : existsSync(join(dir, 'index.html')) ? 'index.html'
   : readdirSync(dir).filter((f) => f.endsWith('.html') && !f.startsWith('_')).sort((a, b) => statSync(join(dir, b)).size - statSync(join(dir, a)).size)[0];
 
 const proc = spawn('node', [join(repoRoot, 'benchmarks', 'tools', 'browser-mcp.mjs')], { cwd: dir, stdio: ['pipe', 'pipe', 'inherit'] });
