@@ -69,6 +69,7 @@ Measured on every benchmark run. Marketing means agency, studio, SaaS and store 
 | Text blocks offset to an edge nothing else shares | 0 | 0 | 0 |
 | Side-by-side columns ending more than about a line apart | 0 | 0 | 0 |
 | Display text filling under two thirds of a row it has to itself | 0 | 0 | 0 |
+| Space from a section's last content to its edge, top and bottom | 100 px or more | n/a | 64 px or more |
 | First screen | one headline, one line, one action, one image | n/a | lead story and its image |
 
 These are floors for looking designed, taken from the references. Meeting them does not make a page good. The owner's eye is the final test.
