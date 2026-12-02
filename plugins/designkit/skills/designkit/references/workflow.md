@@ -63,6 +63,7 @@ Look at the rendered result when any tool here can render it: a browser tool, a 
 5. Contrast of text and of control boundaries, in each theme.
 6. States: trigger each one that can be triggered.
 7. The defaults audit: would any part of this have appeared without a decision being made?
+8. On a page of several sections, list them in order with how each is laid out under its heading. No two neighbours are laid out the same way, and no layout is used more than twice.
 
 Fix what the check finds, then check the fix. Report what was checked and what could not be.
 

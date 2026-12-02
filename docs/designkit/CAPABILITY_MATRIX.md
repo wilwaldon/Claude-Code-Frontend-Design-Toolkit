@@ -20,6 +20,7 @@ Reading the tables: "Seen in" names where a capability was observed during resea
 | Dark mode as a designed theme | several | Often "invert" or mandated `dark:` utilities | `color/themes`: separate ramp, elevation by lightness, role remapping | Done |
 | Spacing and grouping system | interface-design, make-interfaces-feel-better | Usually values without the grouping rule | `layout`: inside-group smaller than between-group, scale tokens, intrinsic grids | Done |
 | Small-detail craft (optical alignment, concentric radii) | make-interfaces-feel-better | Narrow scope | Folded into `layout`, `creative-direction/axes`, `visual-qa` | Done |
+| Varied section layouts down a page | The reference sites the owner named (QUALITY_BAR.md); upstream skills were not searched for it | Not assessed | `creative-direction/section-layouts`: arrangements chosen by what a section holds, none twice in a row, framed bands, a framed opening. Two operated arrangements are in `creative-direction/section-effects` | Done in 0.4.20, not yet exercised by a build |
 
 ### UX
 

@@ -52,6 +52,34 @@ One sentence of large display text, alone in its section, that appears word by w
 
 Suits one statement on a page. Two revealed statements read as a trick.
 
+## List that swaps a picture
+
+A list of three to five rows at one side and one large picture at the other. Choosing a row opens its two-line description and shows that row's picture. One row is open at a time, and the first is open when the page loads. Good for a few things of one kind where each deserves a large picture and one is looked at at a time. Not for more than five rows, and not for content that must all be read, such as prices or terms.
+
+1. **Rows.** Each row's name is a `button` with `aria-expanded` and `aria-controls` pointing at its description. Rows are divided by hairlines. A number before the name is allowed only when the rows are a sequence.
+2. **Pictures.** One `img` for each row, all in the same grid cell so they overlap, all with one ratio. Only the chosen one is shown: the others take `visibility: hidden` and `opacity: 0`. Fade between them on `opacity` over 200 to 300 ms.
+3. **By hand only.** A click, a tap, or Enter or Space on a focused row chooses it. Pointing at a row does not. It never advances by itself.
+4. **Height.** Opening a row changes the height of the list. Size the picture so the two columns end level when one row is open, and keep the picture's box fixed so the page does not jump.
+5. **Phone.** Below about 768 px the picture for a row sits inside that row, under its description, and shows when the row is open.
+6. **Reduced motion.** The pictures swap with no fade.
+7. **Without script.** Every description is shown and every picture sits under its own row: a plain illustrated list. Apply the swapping layout only under a class that the script adds.
+
+Check, with a browser tool: choose each row with the keyboard and confirm its `aria-expanded` is `true`, every other row's is `false`, and exactly one picture is visible; confirm the section's height does not change by more than the opened description; at 390 px wide confirm the open row's picture is under it and the page has no sideways scroll. Report each as measured, or say it was not checked.
+
+## Pinned heading beside pictures that scroll
+
+Two columns. One holds a large heading, with at most one line and one action, that stays in place. The other holds three to five tall pictures, each with a name and one line under it, that scroll past. Good for a few places, kinds or cases that each deserve a large picture. One per page.
+
+1. **Only when the pictures are tall enough.** The picture column is at least two windows tall. In a shorter row nothing scrolls past the heading and it only leaves a hole, so use another arrangement.
+2. **Build it in CSS.** A two-column grid with `align-items: start`, and `position: sticky` on the heading's block with a `top` equal to the menu bar's height plus the section's padding. No script. Never change how the page scrolls.
+3. **The heading.** Three lines or fewer at 1440 px wide, on the page's left edge when it is the left column.
+4. **The pictures.** One ratio, no taller than 80% of the window so each is seen whole, with 48 px or more between one caption and the next picture.
+5. **The end.** The pinned block comes to rest at the bottom of its column as the last caption arrives, so the two columns end together.
+6. **Narrow windows.** Below about 900 px nothing is pinned: the heading goes above and the pictures stack, or become an image strip the user can swipe.
+7. **Reduced motion.** Nothing to change. A pinned block does not move.
+
+Check, with a browser tool at 1440 by 900: scroll through the section in steps and confirm the heading's distance from the top of the window stays the same while at least two pictures pass, that it never overlaps the menu bar or the section after it, and that the columns end within 48 px of each other; at 390 px wide confirm nothing in the section is pinned. Report each as measured, or say it was not checked.
+
 ## Adding to this list
 
 An effect is added when the owner asks for it or approves it in a finished page. Each entry says what it is for, what it is not for, how people operate it by hand, what happens under reduced motion and how to check it.

@@ -212,3 +212,39 @@ The owner asked for the two failures and the two by-eye findings on that page to
 Run on five existing pages, `pictures-match-items` fails only the 0.4.18 architect page. `photo-light` warns on all five, and on the 0.4.18 page it names the darkest photograph (a roof space, 68 against a median of 124.5), not the desk photograph picked out by eye, which measures close to the middle (127). It is a pointer to candidates and no more.
 
 No page has been built on 0.4.19.
+
+## Architect rebuilt on 0.4.19
+
+T09 with-8, one build, 14.8 minutes, 68 turns, $6.89. It finished by itself; the 60 second limit on browser tool calls and the 40 minute limit on a run were both in place.
+
+| | Architect 0.4.18 | Architect 0.4.19 |
+|---|---|---|
+| Opening | headline beside a photograph | headline at the left, line and button at the right, above a container-wide photograph |
+| Opening words' share of their row, with and without the web font | not judged | 95% and 83% |
+| Headline lines with and without the web font | 2 and 2 | 2 and 2 |
+| Section headings off the page's left edge | 1 (at 651 px) | 0 |
+| Pictures against items | 3 photographs over 5 steps | one photograph across 6 steps |
+| Opening section's padding | 128 above, 86 below | 75 above, 128 below |
+| Corner radius values in use | 1 (2 px) | 2 (square pictures, 2 px buttons, fields and cards) |
+| Words per screen (target under 90) | 75 | 80 |
+| Pictures' share of the page (target 30%) | 31% | 36% |
+| Photographs | 10 | 9 |
+| Photographs far from the set's middle in light | 1 of 10 | 2 of 9 |
+| Checks at build time | 37 passed, 2 failed, 0 warnings | 36 passed, 2 failed, 2 warnings |
+
+Three of the four 0.4.19 rules were followed: headings on the page edge, pictures matched to items, and the space under the opening. The rule for the opening row from 0.4.18, untested until now, was followed too, and the headline holds its two lines in the fallback font. The fourth is half met: the opening now has 128 px below it and 75 px above its headline, against the 100 px floor.
+
+The two failures: that 75 px, and one section ("Three kinds of work...") that the menu does not link to. The two warnings: pictures are square-cornered where buttons, fields and cards have 2 px, and two photographs are far brighter than the rest, a kitchen and a photograph of a measured drawing used across the steps. The build read `section-effects.md` as well as the two files every build reads; it still opened 2 of 13 skills.
+
+## Five things from the healthcare software reference (0.4.20)
+
+The owner named a ninth reference for its layouts and approved all five proposals from it. See QUALITY_BAR.md for what was taken and what was not.
+
+- `creative-direction/SKILL.md`: the plan gains a line per section naming its arrangement; a new standard, no arrangement twice in a row; a third opening, the framed photograph; framed bands as a second form for dark or accent sections. Three short standards were folded into their neighbours to stay within 150 lines; no rule was dropped.
+- `creative-direction/references/section-layouts.md`, new: fourteen arrangements keyed to what a section holds, framed bands, the framed opening, and how to check variety.
+- `creative-direction/references/section-effects.md`: the list that swaps a picture, and the pinned heading beside pictures that scroll.
+- `bar.mjs`: `section-variety` names each section's arrangement and warns on a repeat; the section padding check leaves out the top of a framed opening.
+
+`section-variety` on six existing pages: it passes three, warns on the 0.4.17 and 0.4.19 architect pages for two neighbouring sections of one kind, and warns on the 0.4.17 tailor page because a paragraph beside the heading opens four of its five sections, which is the repetition noted by eye on that page. Its names are coarse: on the 0.4.19 page it calls three equal picture cards and a four-picture grid in long and short courses the same arrangement.
+
+No page has been built on 0.4.20.

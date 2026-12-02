@@ -317,6 +317,70 @@ async function photoSet() {
   return { photos: got, unread: list.length - got.length };
 }
 
+// How each section below the opening is laid out under its heading, so a page that repeats one
+// arrangement can be found. The names are ours and coarse: the list is printed so a person can read it.
+function sectionShapes() {
+  const flat = (el) => [...el.children].flatMap((k) => (getComputedStyle(k).display === 'contents' ? flat(k) : [k])).filter(vis);
+  const isPic = (e) => { const r = e.getBoundingClientRect(); return (e.matches('img,video') || /url\((?!["']?data:)/.test(getComputedStyle(e).backgroundImage)) && r.width >= 120 && r.height >= 80; };
+  const hasPic = (k) => isPic(k) || [...k.querySelectorAll('*')].some(isPic);
+  const wordsIn = (e) => (e.textContent || '').trim().split(/\s+/).filter(Boolean).length;
+  const h1 = [...document.querySelectorAll('h1')].find(vis);
+  const secs = [...document.querySelectorAll('main > section, body > section, main > div > section, main > article > section')].filter(vis).filter((s) => s.getBoundingClientRect().height >= 200 && !(h1 && s.contains(h1)));
+  const out = [];
+  for (const s of secs) {
+    const sr = s.getBoundingClientRect();
+    const head = [...s.querySelectorAll('h2')].find(vis);
+    let opener = 'no heading';
+    if (head) {
+      const hb = head.getBoundingClientRect();
+      const g = document.createRange(); g.selectNodeContents(head);
+      const rs = [...g.getClientRects()].filter((r) => r.width > 1);
+      const right = rs.length ? Math.max(...rs.map((r) => r.right)) : hb.right;
+      const beside = [...s.querySelectorAll('p')].filter(vis).some((p) => { const r = p.getBoundingClientRect(); return wordsIn(p) >= 6 && r.left >= right - 4 && Math.min(r.bottom, hb.bottom) - Math.max(r.top, hb.top) > Math.min(r.height, hb.height) * 0.3; });
+      opener = ['center', '-webkit-center'].includes(getComputedStyle(head).textAlign) ? 'centred heading' : beside ? 'paragraph beside the heading' : 'heading';
+    }
+    let kind = null, label = null;
+    const forms = [...s.querySelectorAll('form')].filter(vis);
+    if (forms.some((f) => { const r = f.getBoundingClientRect(); return r.width * r.height >= sr.width * sr.height * 0.2; })) kind = 'form';
+    else if ([...s.querySelectorAll('details')].filter(vis).length >= 3) kind = 'rows that open';
+    else if ([...s.querySelectorAll('*')].filter(vis).some((e) => ['auto', 'scroll'].includes(getComputedStyle(e).overflowX) && e.scrollWidth > e.clientWidth + 40 && e.children.length >= 3)) kind = 'sideways row';
+    if (!kind) {
+      let best = null;
+      for (const c of s.querySelectorAll('*')) {
+        if (!vis(c)) continue;
+        const cs = getComputedStyle(c);
+        if (!(cs.display.includes('grid') || (cs.display.includes('flex') && cs.flexDirection.startsWith('row')))) continue;
+        const r = c.getBoundingClientRect(); if (r.width < innerWidth * 0.6 || r.height < 120) continue;
+        const kids = flat(c); if (kids.length < 2) continue;
+        const a = kids[0].getBoundingClientRect();
+        const side = kids.filter((k) => { const q = k.getBoundingClientRect(); return Math.min(q.bottom, a.bottom) - Math.max(q.top, a.top) > Math.min(q.height, a.height) * 0.5; });
+        if (side.length < 2) continue;
+        const pics = kids.filter(hasPic).length;
+        // A row that only sets the heading beside its paragraph is the opener, not the content.
+        if (head && c.contains(head) && pics === 0 && kids.length < 3) continue;
+        if (!best || r.width * r.height > best.area) best = { c, kids, pics, area: r.width * r.height };
+      }
+      if (best) {
+        const t = best.kids.length, p = best.pics;
+        const uneven = t >= 3 && new Set(best.kids.map((k) => Math.round(k.getBoundingClientRect().width / 24))).size > 1;
+        const figure = (k) => [...k.querySelectorAll('*'), k].some((e) => own(e).length > 0 && own(e).length <= 8 && parseFloat(getComputedStyle(e).fontSize) >= 40);
+        if (t === 2 && p === 1) {
+          const other = best.kids.find((k) => !hasPic(k));
+          const stuck = [...best.c.querySelectorAll('*')].some((e) => getComputedStyle(e).position === 'sticky');
+          kind = other.querySelector('[aria-expanded]') ? 'list that swaps a picture' : stuck ? 'pinned text beside pictures' : 'picture beside text';
+        } else if (p === t) kind = uneven ? 'uneven grid of picture cards' : 'picture cards in a row';
+        else if (p === 0) kind = t === 2 ? 'two columns of text' : best.kids.every(figure) ? 'one figure per card' : uneven ? 'uneven grid of text cards' : 'text items in a row';
+        else kind = 'mixed grid';
+        label = kind + (t === 2 && p === 1 ? '' : ' (' + t + ')');
+        if ([...s.querySelectorAll('img,video')].filter(vis).some((m) => !best.c.contains(m) && m.getBoundingClientRect().width >= sr.width * 0.7)) { kind += ' under a wide picture'; label += ' under a wide picture'; }
+      }
+    }
+    if (!kind) kind = [...s.querySelectorAll('img,video')].filter(vis).some((m) => m.getBoundingClientRect().width >= sr.width * 0.7) ? 'wide picture with text' : [...s.querySelectorAll('li,tr,dt')].filter(vis).length >= 3 ? 'stacked rows' : wordsIn(s) <= 40 ? 'statement alone' : 'text';
+    out.push({ where: head ? head.textContent.replace(/\s+/g, ' ').trim().slice(0, 28) : name(s), opener, kind, label: label || kind });
+  }
+  return out;
+}
+
 function deadSpace() {
   const H = document.documentElement.scrollHeight;
   const spans = contentRects(document.body, pinned).map((r) => [r.top + scrollY, r.bottom + scrollY]).filter((s) => s[1] > 0 && s[0] < H).sort((a, b) => a[0] - b[0]);
@@ -333,7 +397,10 @@ function deadSpace() {
     const rs = contentRects(sec, pinned); if (!rs.length) continue;
     const top = Math.round(Math.min(...rs.map((x) => x.top)) - r.top), bottom = Math.round(r.bottom - Math.max(...rs.map((x) => x.bottom)));
     const bleeds = (edge) => [...sec.querySelectorAll('img,video,picture')].some((m) => { const mr = m.getBoundingClientRect(); return mr.width >= r.width * 0.8 && Math.abs((edge === 'top' ? mr.top - r.top : r.bottom - mr.bottom)) <= 2; });
-    tight.push({ where: name(sec), top: top <= 2 && bleeds('top') ? null : top, bottom: bottom <= 2 && bleeds('bottom') ? null : bottom });
+    // A framed opening photograph, with the headline set over it, sits one page margin below the bar.
+    const h1 = [...sec.querySelectorAll('h1')].find(vis), hr = h1 ? h1.getBoundingClientRect() : null;
+    const framed = !!hr && [...sec.querySelectorAll('*')].filter(vis).some((m) => { if (!(m.matches('img,video') || getComputedStyle(m).backgroundImage.includes('url('))) return false; const mr = m.getBoundingClientRect(); return mr.width >= r.width * 0.8 && mr.top <= hr.top && mr.bottom >= hr.bottom && mr.left <= hr.left && mr.right >= hr.right && mr.top - r.top <= Math.max(80, mr.left - r.left + 16); });
+    tight.push({ where: name(sec), top: (top <= 2 && bleeds('top')) || framed ? null : top, bottom: bottom <= 2 && bleeds('bottom') ? null : bottom });
   }
   return { height: H, largest: gaps.slice(0, 3).map(([y, h]) => h + 'px at y=' + y), largestPx: gaps.length ? gaps[0][1] : 0, sections: tight };
 }
@@ -548,6 +615,19 @@ await safe('columns', async () => {
 await safe('matched-rows', async () => {
   const m = need(await ev(matchedRows));
   verdict('pictures-match-items', m.pairs.length === 0, `${m.pairs.length} row(s) of pictures next to a row of items with a different count${list(m.pairs, 3)} (target one picture for each item, or one picture across the row)`);
+});
+
+// The rule is the owner's (0.4.20); the naming of arrangements is ours and coarse, so this warns.
+if (type === 'marketing') await safe('section-shapes', async () => {
+  const s = need(await ev(sectionShapes));
+  if (s.length < 3) return add('section-variety', 'info', `${s.length} section(s) below the opening, too few to compare`);
+  const twice = s.filter((x, i) => i > 0 && x.kind === s[i - 1].kind).map((x) => `"${x.where}" repeats ${x.kind}`);
+  const tally = {}; for (const x of s) tally[x.kind] = (tally[x.kind] || 0) + 1;
+  const often = Object.entries(tally).filter(([, n]) => n > 2).map(([k, n]) => `${k} used ${n} times`);
+  const split = s.filter((x) => x.opener === 'paragraph beside the heading').length;
+  const notes = twice.concat(often, split > 2 ? [`a paragraph beside the heading opens ${split} sections`] : []);
+  add('section-variety', notes.length ? 'warn' : 'pass', notes.length ? `${notes.join('; ')} (the skill asks for no arrangement twice in a row, none more than twice, and a paragraph beside the heading on two sections at most)` : `${s.length} sections below the opening, no two neighbours laid out alike and none used more than twice`);
+  add('section-shapes', 'info', s.map((x, i) => `${i + 1} ${x.label}${x.opener === 'heading' ? '' : ', ' + x.opener}`).join(' | '));
 });
 
 await safe('dead-space', async () => {

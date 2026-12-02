@@ -38,7 +38,7 @@ Why skill-only: skills are the one component that loads on every surface (chat, 
 | Skill | Concern | References |
 |---|---|---|
 | `designkit` | Orchestration: task sizing, stage order, routing, conflict order, floors, done criteria | workflow, essentials, context-template |
-| `creative-direction` | Concept, carrying decisions, signature, defaults audit | axes, defaults-audit |
+| `creative-direction` | Concept, carrying decisions, signature, defaults audit, the house craft standard, imagery, how sections are laid out | axes, defaults-audit, imagery, section-layouts, section-effects, notices |
 | `ux` | Task structure, states, forms, navigation, copy, review method | states, forms-and-copy |
 | `typography` | Family choice, scale, measure, hierarchy, loading | scale-and-rhythm, font-loading |
 | `color` | Roles, OKLCH ramps, contrast, themes, data color | palettes, themes |
