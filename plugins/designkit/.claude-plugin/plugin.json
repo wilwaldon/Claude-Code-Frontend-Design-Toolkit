@@ -1,6 +1,6 @@
 {
   "name": "designkit",
-  "version": "0.4.15",
+  "version": "0.4.16",
   "description": "Modular frontend design skills for Claude: an orchestrator plus twelve specialists for creative direction, UX, typography, color, layout, components, motion, responsive design, accessibility, visual QA, performance and design systems. Framework-agnostic, skill-only, no network access, no telemetry.",
   "author": {
     "name": "Wil Waldon",
