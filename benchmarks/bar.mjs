@@ -109,11 +109,15 @@ function borders() {
   const all = [...document.querySelectorAll('body *')].filter(vis);
   const sides = (s) => ['Top', 'Right', 'Bottom', 'Left'].map((k) => (!['none', 'hidden'].includes(s['border' + k + 'Style']) && rgba(s['border' + k + 'Color'])[3] > 0.02 ? parseFloat(s['border' + k + 'Width']) || 0 : 0));
   const boxes = [], thick = [], pseudoBorders = [], pseudoLines = [];
+  // A line under each row of a table or list is one line to the eye, however many cells carry it,
+  // and the skills allow it. Row lines are counted once per row and apart from other borders.
+  let other = 0; const rowLines = new Set();
   for (const e of all) {
     const r = e.getBoundingClientRect();
     const w = sides(getComputedStyle(e)); const n = w.filter((x) => x > 0).length;
     const marker = r.width <= 16 && r.height <= 16;
     const indicator = n === 1 && e.matches('a,button,[role=tab],summary');
+    if (n && !marker) { if (e.matches('td,th,tr,li,dt,dd') && w[1] === 0 && w[3] === 0 && Math.max(...w) < 2) rowLines.add(e.closest('tr') || e); else other++; }
     if (n === 4 && !marker && !e.matches('input,select,textarea')) boxes.push(name(e));
     if (n && !marker && !indicator && Math.max(...w) >= 2) thick.push(name(e) + ' ' + Math.max(...w) + 'px');
     for (const p of ['::before', '::after']) {
@@ -125,7 +129,7 @@ function borders() {
     }
   }
   const uniq = (a) => [...new Set(a)];
-  return { boxes: boxes.length, boxNames: uniq(boxes).slice(0, 8), thick: thick.length, thickNames: uniq(thick).slice(0, 8), pseudoBorders: pseudoBorders.length, pseudoLines: pseudoLines.length, pseudoNames: uniq(pseudoBorders.concat(pseudoLines)).slice(0, 6) };
+  return { elements: all.length, other, rowLines: rowLines.size, boxes: boxes.length, boxNames: uniq(boxes).slice(0, 8), thick: thick.length, thickNames: uniq(thick).slice(0, 8), pseudoBorders: pseudoBorders.length, pseudoLines: pseudoLines.length, pseudoNames: uniq(pseudoBorders.concat(pseudoLines)).slice(0, 6) };
 }
 
 function firstScreen() {
@@ -189,7 +193,7 @@ function columns() {
     for (const kids of rows) {
       if (kids.length !== 2) continue;
       const [a, b] = kids.map((k) => k.getBoundingClientRect());
-      // The opening may set a headline block centred beside a photograph as tall as the window.
+      // The opening may set a headline block centred beside a taller photograph.
       if (Math.min(a.top, b.top) + scrollY < innerHeight * 0.5) continue;
       if (Math.max(a.height, b.height) < 240 || Math.min(a.width, b.width) < innerWidth * 0.2 || Math.min(a.right, b.right) > Math.max(a.left, b.left) + 4) continue;
       if (kids.some((k) => pinned(k) || [...k.querySelectorAll('*')].some((d) => getComputedStyle(d).position === 'sticky'))) continue;
@@ -219,7 +223,7 @@ function deadSpace() {
     if (getComputedStyle(sec).backgroundImage.includes('url(') || [...sec.querySelectorAll('img,video')].some((m) => { const mr = m.getBoundingClientRect(); return mr.width >= r.width * 0.95 && mr.height >= r.height * 0.9; })) continue;
     const rs = contentRects(sec, pinned); if (!rs.length) continue;
     const top = Math.round(Math.min(...rs.map((x) => x.top)) - r.top), bottom = Math.round(r.bottom - Math.max(...rs.map((x) => x.bottom)));
-    const bleeds = (edge) => [...sec.querySelectorAll('img,video,picture')].some((m) => { const mr = m.getBoundingClientRect(); return mr.width >= r.width * 0.9 && Math.abs((edge === 'top' ? mr.top - r.top : r.bottom - mr.bottom)) <= 2; });
+    const bleeds = (edge) => [...sec.querySelectorAll('img,video,picture')].some((m) => { const mr = m.getBoundingClientRect(); return mr.width >= r.width * 0.8 && Math.abs((edge === 'top' ? mr.top - r.top : r.bottom - mr.bottom)) <= 2; });
     tight.push({ where: name(sec), top: top <= 2 && bleeds('top') ? null : top, bottom: bottom <= 2 && bleeds('bottom') ? null : bottom });
   }
   return { height: H, largest: gaps.slice(0, 3).map(([y, h]) => h + 'px at y=' + y), largestPx: gaps.length ? gaps[0][1] : 0, sections: tight };
@@ -361,7 +365,6 @@ const p = await ev(PROFILE);
 await safe('profile', async () => {
   need(p);
   verdict('eyebrows', p.eyebrows === 0, `${p.eyebrows} small uppercase label(s) directly above a heading`);
-  if (T.share !== null) verdict('border-share', p.borderedShare < T.share, `${(p.borderedShare * 100).toFixed(1)}% of elements carry a visible border (target under ${T.share * 100}%)`);
   verdict('words-per-screen', p.wordsPerScreen < T.words, `${p.wordsPerScreen} words per screen over ${p.screens} screens (target under ${T.words})`);
   if (T.media !== null) verdict('picture-share', p.mediaAreaShare >= T.media, `pictures cover ${Math.round(p.mediaAreaShare * 100)}% of the page, ${p.photos} photograph(s) (target ${T.media * 100}% or more)`);
   add('typefaces', p.fonts.length <= 1 ? 'pass' : p.fonts.length === 2 ? 'warn' : 'FAIL', `${p.fonts.length} famil${p.fonts.length === 1 ? 'y' : 'ies'}: ${p.fonts.join(', ')}${p.fonts.length === 2 ? ' (two need a clear reason)' : ''}`);
@@ -372,6 +375,10 @@ await safe('profile', async () => {
 
 await safe('borders', async () => {
   const b = need(await ev(borders));
+  if (T.share !== null) {
+    const share = b.other / b.elements, withRows = (b.other + b.rowLines) / b.elements;
+    add('border-share', share >= T.share ? 'FAIL' : withRows >= T.share ? 'warn' : 'pass', `${(share * 100).toFixed(1)}% of elements carry a visible border (target under ${T.share * 100}%)${b.rowLines ? `; ${b.rowLines} row line(s) in tables and lists, which the skills allow, bring it to ${(withRows * 100).toFixed(1)}%` : ''}`);
+  }
   verdict('boxes', b.boxes === 0, `${b.boxes} element(s) outlined on all four sides, form inputs left out${list(b.boxNames, 5)}`);
   verdict('thick-borders', b.thick === 0, `${b.thick} border(s) or drawn line(s) 2 px or thicker, pseudo-elements included${list(b.thickNames, 5)}`);
   add('pseudo-lines', 'info', `${b.pseudoBorders} border(s) and ${b.pseudoLines} thin line(s) drawn on pseudo-elements, which the profile's border count leaves out${list(b.pseudoNames, 4)}`);

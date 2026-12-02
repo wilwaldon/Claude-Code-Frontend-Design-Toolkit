@@ -64,3 +64,27 @@ One build per page, so nothing here says how much a number moves between builds.
 The three rules were followed. The pages did not get better. Both builds met "columns end together" by cropping photographs short and by filling the text column, the architect page with a table of facts per project, which is where the extra words and hairlines come from. Both also opened with a headline beside a picture where the earlier builds set text over a full-window photograph. That is not a fault: the owner said on 2026-12-02 that the full-window opening is an option and should not be used every time. The architect page's photographs do not look like one set: a cluttered kitchen, an attic under construction and two sheets of drawings sit with two house fronts.
 
 With one build per version this does not show that 0.4.12 caused the losses. Words, pictures and the opening all moved between the two plumber builds as well. The mechanism for the column rule is plain in the pages, though: its suggested fix, crop the photograph to the text, makes pictures smaller.
+
+## Rebuilds on 0.4.14
+
+0.4.13 rewrote the column rule: fix uneven columns by restacking, never by shrinking a photograph or adding words. 0.4.14 made the full-window photograph opening a choice per page. Both pages were rebuilt once more, one build each, Fable 5.1, and checked with the checker as it stood on 2026-12-02 (row lines in tables and lists counted once per row and apart from other borders; the opening row left out of the column check).
+
+| | Tailor 0.4.12 | Tailor 0.4.14 | Architect 0.4.12 | Architect 0.4.14 |
+|---|---|---|---|---|
+| Column pairs ending apart, below the opening | 0 | 0 | 0 | 0 |
+| Words per screen (target under 90) | 101 | 81 | 113 | 57 |
+| Pictures' share of the page (target 30%) | 19% | 22% | 19% | 32% |
+| Photographs | 8 | 3 | 7 | 7 |
+| Borders other than row lines (target under 3%) | 0.0% | 0.0% | 2.4% | 3.4% |
+| Row lines in tables and lists | 15 | 13 | 44 | 0 |
+| Opening | headline beside a photograph | headline beside a photograph | headline beside a photograph | headline beside a photograph |
+| Checks passed, failed | 29, 4 | 31, 2 | 31, 3 | 30, 4 |
+| Build | 10.9 min, $5.33 | 14.3 min, $6.00 | 19.3 min, $8.27 | 19.4 min, $7.46 |
+
+The 0.4.12 columns were rechecked with the current checker, so their pass and fail counts differ from the table above.
+
+Both builds restacked: photographs sit in rows of their own with the text under them, and neither padded a column. Words per screen came back under target on both. The architect page is back over the picture target. The tailor page is not, because it carries only three photographs.
+
+What still fails. Tailor: picture share, and the opening photograph ran from the menu bar to the next section in one column with no space above or below. The owner flagged that on 2026-12-02: a picture touches the top and bottom of its section only when it runs the full width of the container, and a vertical picture in one column keeps space above and below. That is the rule in 0.4.15 and the checker now fails it. The copy on the links page was fixed by hand. Architect: its opening photograph does keep space above and below, 58 px against the 100 px floor; borders are at 3.4%; one empty band of 336 px at desktop and one of 232 px on a phone are just over the thresholds.
+
+All four builds on 0.4.12 and 0.4.14 chose a headline beside a photograph. None chose the full-window opening, including the two built after 0.4.14 offered both as equal. Four builds is too few to say the option is never taken.
