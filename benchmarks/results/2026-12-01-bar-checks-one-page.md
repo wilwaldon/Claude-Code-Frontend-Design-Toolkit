@@ -141,3 +141,31 @@ By eye: the three steps under "How it works" are numbered 01, 02, 03 in the acce
 One build. Whether the new rule or chance removed the pinned column cannot be told from it.
 
 On 2026-12-02 the owner decided that form field outlines do not count against the border target. The checker now leaves them out and says how many it left out. Rechecked: tailor 0.4.16 has 32 passed, 0 failed, 2 warnings (two typefaces; eight row lines); tailor 0.4.15 has 31 passed, 2 failed (picture share, the uneven pair); architect 0.4.15 is unchanged at 33 passed, 0 failed. Border figures in the tables above were measured before this change.
+
+## Rebuilds on 0.4.17
+
+0.4.17 added four rules after the owner named a property site as a reference on 2026-12-02: a page always has an accent colour when the brief gives none; section headings are phrases of about five to twelve words; one corner radius on pictures, cards, buttons and fields; and a wide container with 32 to 64 px to the window's edges. Both pages were rebuilt once, Fable 5.1, on 2026-12-02. The checker gained four checks for these rules, reported as warnings, and no longer counts form field outlines as borders, so the totals below are out of 38 and are not comparable with earlier tables. The earlier builds were rechecked with the same checker for the four new lines.
+
+| | Tailor 0.4.16 | Tailor 0.4.17 | Architect 0.4.15 | Architect 0.4.17 |
+|---|---|---|---|---|
+| Accent colour present | yes (red) | yes (yellow) | yes (green) | yes (green) |
+| Corner radius values in use | 3 | 1 (4 px) | 2 | 1 (square) |
+| Section headings under four words | 6 of 6 | 0 of 5 | 1 of 5 | 0 of 5 |
+| Content to window edge at 1440 px | 144 px | 58 px | 112 px | 56 px |
+| Words per screen (target under 90) | 67 | 74 | 63 | 49 |
+| Pictures' share of the page (target 30%) | 30% | 30% | 60% | 37% |
+| Photographs | 5 | 5 | 8 | 7 |
+| Column pairs ending apart, below the opening | 0 | 0 | 0 | 0 |
+| Opening | headline beside a photograph | headline beside a photograph | photograph filling the window | headline above a container-wide photograph |
+| Checks failed | 0 | 0 | 0 | 1 |
+| Build | 11.5 min, $4.79 | 12.6 min, $8.38 | 15.0 min, $7.01 | 16.1 min, $7.03 |
+
+All four rules were followed on both pages. Each build chose an accent without being given one. Neither opened a skill beyond the two every build opens.
+
+Tailor: no failures and no warnings. Architect: one failure, 93 px above the opening headline against the 100 px floor, and one warning for four row lines.
+
+By eye, on the architect page: at 1440 by 900 the opening headline sets in three lines down the left half of the row and the right half is blank, although the checker measured two lines; the second of the three project photographs is two thirds of the container's width where the other two fill it; and the photographs differ in light, with a blue-sky street, a warm lamp-lit bedroom and a pale interior. On the tailor page: three sections open with a heading at the left and a short paragraph at the right, which repeats one arrangement; the three steps are numbered 01 to 03.
+
+The tailor build's transcript reports 4.4 minutes and 36 turns; the run's own start and finish times give 12.6 minutes, which is the figure in the table.
+
+One build per version. The four measured changes are large and match the four new rules on both pages; the other differences may be chance.
