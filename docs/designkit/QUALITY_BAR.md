@@ -6,7 +6,7 @@ The earlier target, beating Claude Code's default, was the wrong target. The def
 
 ## Reference sites
 
-Eight sites the owner named as good design, studied in a browser at 1440 by 900: six on 2026-11-30, the architect site on 2026-12-01 and the property site on 2026-12-02. They are a bar to measure against, not designs to reproduce. Never copy their layouts, text, images or identities.
+Nine sites the owner named as good design, studied in a browser at 1440 by 900: six on 2026-11-30, the architect site on 2026-12-01, and the property site and the healthcare software site on 2026-12-02. They are a bar to measure against, not designs to reproduce. Never copy their layouts, text, images or identities.
 
 | Site | Type | What carries it |
 |---|---|---|
@@ -18,6 +18,7 @@ Eight sites the owner named as good design, studied in a browser at 1440 by 900:
 | publica-news.framer.website | News | Dense but ordered. Serif headlines, grotesque body, a blackletter masthead. Photography on nearly every story. Hairline dividers. |
 | thearchitect.framer.website | Architect | Added by the owner on 2026-12-01 as "a great architect website". A full-window, slowly moving picture of one concrete house in fog, with a quiet headline, one line and two actions set over it. White, near-black and one pale grey, with a short tan rule under headings as the only accent. Square corners throughout. One sans at small sizes: a 56 px headline and 30 px section headings. Every picture shares one grey, overcast look. Ten sections, each built differently: numbers, service rows with a thumbnail, a sideways row of projects, process cards, a client's words beside a picture, questions that open, journal cards, a closing panel. |
 | veyora.framer.ai | Property agency | Added by the owner on 2026-12-02 as "a great design for architecture" and "a clean design in general all purpose use". One photograph of a low stone house under a wide evening sky fills the window, with the headline, one line and one button centred over the sky. The menu sits over the photograph with no bar and takes a pale solid bar once the page scrolls. No colour at all: a pale grey page, white cards, near-black bands for two sections and the footer, black or white buttons. One sans in two weights. One 8 px corner on every picture, card and button. No borders: cards are white on grey, and a few hairlines separate rows. Every picture is a building or a street in warm, low sun. Ten sections, each built differently. |
+| cofactorai.com | Healthcare software | Added by the owner on 2026-12-02 as "another great example of layouts". A moving picture in a rounded frame set 32 px inside the window, with a four-word headline over its lower left corner and a plain white menu bar above. A white page, near-black panels and one blue. One sans. Every large band is a rounded panel set inside the page margin, not a stripe across the window. Eight sections after the opening, and no two neighbours are built alike: three picture-led cards; a numbered list that swaps one large picture; a pinned dark panel that builds a drawing as the page scrolls; four cards that each hold one large figure; a pinned heading beside a column of tall pictures that scrolls past; an uneven grid of three cards; a sideways row of quotes with arrows; a closing panel in the accent. |
 
 ## Measured profile
 
@@ -33,6 +34,7 @@ Same measurement on every page (`benchmarks/profile.mjs`; the expression in that
 | Publica (news) | 6.8 | 214 | 0 | 44% | many | n/a | 90 px |
 | The Architect (architect) | 8.1 | 64 | 25 hairlines, see note | 44% | 17 | 400 | 80 px |
 | Veyora (property agency) | 11 | 80 | 0, and 5 hairlines drawn as thin elements | 34% | 15 | 500 | 80 px |
+| Cofactor (healthcare software) | 15 | 95 | 46 (7%), 44 of them outlined boxes | 31% | 11 | 700 | 64 px, up to 192 px |
 | **Ours: architect one-pager, plugin 0.4.8, Fable 5.1** | 8.5 | 60 | 0 | 47% | 11 | 450 | 120 px |
 | **Ours: landing, baseline** | 3.8 to 4.2 | 143 to 178 | 17 to 57 (7 to 20%) | 3 to 4% | 0 | 500 to 850 | 72 to 80 px |
 | **Ours: landing, plugin** | 3.6 | 69 | 12, all 2 px or more | 19% | 0 | 900 | 112 px |
@@ -55,6 +57,17 @@ On 2026-12-02 the owner asked for four things from this reference to go into the
 - **Wide content.** A container up to about 1440 px with 32 to 64 px to the window's edges, and a 2:1 or wider crop for a photograph in a row of its own so it stays within the image height limit.
 
 The word counts, sizes and widths in these four rules are our reading of the reference, not figures the owner gave. `bar.mjs` reports each as a warning, never a failure.
+
+Notes on the healthcare software reference, measured on 2026-12-02. The owner named it for its layouts. Type: one sans; the headline is 80 px at weight 700 in two lines; section headings are 48 px at weight 600, with one at 72 px and two at 40 px, and every heading has each word capitalised. Content runs to within 32 px of the window's edges. The corner is 16 px on 28 of the 38 large rounded blocks, with 4, 12 and 24 px on the rest. What its layouts do:
+
+- **Framed bands.** The opening picture, the dark product panel and the closing panel are each a rounded block set inside the page margin, with the white page showing round them. Nothing is a stripe across the window except the footer.
+- **A third kind of opening.** The picture fills the container, not the window, and the headline sits over its lower left corner with nothing else on it. The menu is on the white page above.
+- **No arrangement used twice in a row.** Each of the eight sections after the opening is laid out differently from the one before it, and only the heading's place repeats: left on six, centred on two.
+- **Sections the visitor operates.** A numbered list where choosing a row changes the large picture beside it, and a row of quotes moved with arrows.
+- **Two pinned sections.** One pins a list while a drawing is built up layer by layer over about five screens of scrolling. The other pins a large heading while a column of tall pictures, each with a name and one line, scrolls past it. Both are taller than the window, which is the case our pinned-column rule allows.
+- **Figures given a card each.** Four equal cards, one large figure at the top of each and one line at the bottom, with empty space between.
+
+Against our targets it passes on one typeface, picture share, eyebrows and distance to the window's edge. It does not meet four: the headline is weight 700 against our 400 to 600; 7% of its elements carry a border against our limit of under 3%, most of them outlined cards, which our rule excludes; it runs 95 words per screen against under 90; and two section headings are centred. Its closing line is of the form the owner ruled out on 2026-12-01, naming one thing only to deny another. The targets stand until the owner says the reference changes them.
 
 ## What separates them from our output
 
