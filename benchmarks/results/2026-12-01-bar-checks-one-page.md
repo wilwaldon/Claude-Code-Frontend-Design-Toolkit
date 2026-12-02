@@ -136,7 +136,7 @@ The build did not pin anything. The prices sit in two lists of five rows side by
 
 The one failure is borders at 3.1%: five bordered elements of 160, which matches the five outlined fields of the booking form, the only bordered rule in the page's styles apart from table row lines. The checker leaves form fields out of the boxes check and still counts them in the border share. Whether a form's own field outlines should count against the 3% target is the owner's call and the checker was not changed. Two typefaces is a warning: both are from one family, a regular and a condensed cut.
 
-By eye: the three steps under "How it works" are numbered 01, 02, 03 in the accent colour, the pattern the owner has called templated before. The second paragraph under "What it costs" starts one line lower than the first. The five photographs are close in subject and differ in light: a cool daylight opening, a warm lamp over the sewing machine, and a bright studio portrait.
+By eye: the three steps under "How it works" are numbered 01, 02, 03 in the accent colour. (This line first said the owner had called that pattern templated. There is no record of that, and the property reference the owner added the same day numbers its four process cards the same way.) The second paragraph under "What it costs" starts one line lower than the first. The five photographs are close in subject and differ in light: a cool daylight opening, a warm lamp over the sewing machine, and a bright studio portrait.
 
 One build. Whether the new rule or chance removed the pinned column cannot be told from it.
 

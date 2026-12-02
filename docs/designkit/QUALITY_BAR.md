@@ -6,7 +6,7 @@ The earlier target, beating Claude Code's default, was the wrong target. The def
 
 ## Reference sites
 
-Seven sites the owner named as good design, studied in a browser at 1440 by 900: six on 2026-11-30 and the architect site on 2026-12-01. They are a bar to measure against, not designs to reproduce. Never copy their layouts, text, images or identities.
+Eight sites the owner named as good design, studied in a browser at 1440 by 900: six on 2026-11-30, the architect site on 2026-12-01 and the property site on 2026-12-02. They are a bar to measure against, not designs to reproduce. Never copy their layouts, text, images or identities.
 
 | Site | Type | What carries it |
 |---|---|---|
@@ -17,6 +17,7 @@ Seven sites the owner named as good design, studied in a browser at 1440 by 900:
 | mirabio.framer.website | Dashboard | White cards with large radii on a soft gradient field. No borders. One lime accent used sparingly. A few items per card. |
 | publica-news.framer.website | News | Dense but ordered. Serif headlines, grotesque body, a blackletter masthead. Photography on nearly every story. Hairline dividers. |
 | thearchitect.framer.website | Architect | Added by the owner on 2026-12-01 as "a great architect website". A full-window, slowly moving picture of one concrete house in fog, with a quiet headline, one line and two actions set over it. White, near-black and one pale grey, with a short tan rule under headings as the only accent. Square corners throughout. One sans at small sizes: a 56 px headline and 30 px section headings. Every picture shares one grey, overcast look. Ten sections, each built differently: numbers, service rows with a thumbnail, a sideways row of projects, process cards, a client's words beside a picture, questions that open, journal cards, a closing panel. |
+| veyora.framer.ai | Property agency | Added by the owner on 2026-12-02 as "a great design for architecture" and "a clean design in general all purpose use". One photograph of a low stone house under a wide evening sky fills the window, with the headline, one line and one button centred over the sky. The menu sits over the photograph with no bar and takes a pale solid bar once the page scrolls. No colour at all: a pale grey page, white cards, near-black bands for two sections and the footer, black or white buttons. One sans in two weights. One 8 px corner on every picture, card and button. No borders: cards are white on grey, and a few hairlines separate rows. Every picture is a building or a street in warm, low sun. Ten sections, each built differently. |
 
 ## Measured profile
 
@@ -31,6 +32,7 @@ Same measurement on every page (`benchmarks/profile.mjs`; the expression in that
 | Mira (dashboard) | 2.5 | 70 | 0 | 39% (gradient field) | 0 | 400 | 24 px between cards |
 | Publica (news) | 6.8 | 214 | 0 | 44% | many | n/a | 90 px |
 | The Architect (architect) | 8.1 | 64 | 25 hairlines, see note | 44% | 17 | 400 | 80 px |
+| Veyora (property agency) | 11 | 80 | 0, and 5 hairlines drawn as thin elements | 34% | 15 | 500 | 80 px |
 | **Ours: architect one-pager, plugin 0.4.8, Fable 5.1** | 8.5 | 60 | 0 | 47% | 11 | 450 | 120 px |
 | **Ours: landing, baseline** | 3.8 to 4.2 | 143 to 178 | 17 to 57 (7 to 20%) | 3 to 4% | 0 | 500 to 850 | 72 to 80 px |
 | **Ours: landing, plugin** | 3.6 | 69 | 12, all 2 px or more | 19% | 0 | 900 | 112 px |
@@ -40,6 +42,10 @@ Same measurement on every page (`benchmarks/profile.mjs`; the expression in that
 Note on the architect reference: its hairlines are drawn on pseudo-elements, which `profile.mjs` does not inspect, so the script reports 0 borders for it. The 25 was counted separately in the browser on 2026-12-01. The same gap would hide such borders on our own pages, so `benchmarks/bar.mjs` counts borders and thin lines on pseudo-elements for every page it checks.
 
 Our architect page already matches this reference on every number in the table. The differences are ones the table does not measure: the reference opens with text over a full-window picture, where ours puts the headline above a pair of photographs; its pictures share one look, where ours were picked one by one and differ in light and colour; its type is smaller and its palette has no colour; and it has ten differently built sections, three of them operated by the visitor, where ours has six. The owner approved carrying the first three into the skills on 2026-12-01 (0.4.9): text over a full-window photograph for subjects people look at, photographs chosen as one set, and a quieter headline with neutrals and one small accent where photographs carry the page. The range of sections was not carried over. On 2026-12-02 the owner said the full-window opening is an option to keep and should not be used every time. Since 0.4.14 the skill offers it as one of two good openings, the other being a photograph beside or below the headline, and asks the build to choose for the page.
+
+Notes on the property reference, measured on 2026-12-02. Type: the headline is 80 px at weight 500 with a line height of 1.0; section headings are 48 px at weight 400; card titles are 24 px; body text is 16 to 18 px in grey; everything is tracked at -0.04 em. Section headings are whole sentences set in two lines across about half the page, where ours are one or two words. Sections have 80 px above and below and 64 px between a heading and its content. Content runs to within 32 px of the window's edges at 1440 wide, where our pages keep 112 to 144 px. Its sections: a statement with three large numbers; three listing cards with facts as small chips; three pictures with a name and an arrow; rows of services that open, with a thumbnail; a large photograph beside four numbered cards; a rating beside a photograph and a moving column of reviews; questions that open beside a small contact card; three journal cards; a form in a white card over a second full-window photograph; a footer with the name set very large.
+
+Against our targets it passes words per screen, picture share, borders, headline weight and section padding as that reference measures it (80 px, under our 100 px floor). Two things in it are ones the owner has ruled out on our pages: a small label with a marker sits above every section heading, in capitalised 14 px text, and its opening text is centred where our rule starts text on the page's left edge. Our eyebrow check looks for uppercase labels and would not report this one. The targets stand until the owner says the reference changes them. Nothing from this reference has been carried into the skills.
 
 ## What separates them from our output
 
