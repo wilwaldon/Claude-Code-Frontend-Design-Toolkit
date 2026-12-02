@@ -46,6 +46,8 @@ function launch() {
   });
 }
 
+const CALL_LIMIT_MS = 60000;
+
 async function connect() {
   if (browser) return browser;
   const { proc, profile, url } = await launch();
@@ -64,7 +66,15 @@ async function connect() {
   };
   b.send = (method, params = {}, sessionId = b.sessionId) => new Promise((ok, fail) => {
     const id = b.nextId++;
-    b.pending.set(id, { ok, fail });
+    // Every call has a time limit. A script whose promise never settles (an error thrown inside a
+    // setTimeout callback, say) would otherwise hold this call, and every call queued behind it,
+    // until the client's own idle timeout: 30 minutes each in a build on 2026-12-02.
+    const timer = setTimeout(() => {
+      if (!b.pending.delete(id)) return;
+      if (method === 'Runtime.evaluate') { try { ws.send(JSON.stringify({ id: b.nextId++, method: 'Runtime.terminateExecution', params: {}, ...(sessionId ? { sessionId } : {}) })); } catch {} }
+      fail(new Error(`${method} did not finish in ${CALL_LIMIT_MS / 1000} s. A script passed to this tool must return a value or a promise that settles.`));
+    }, CALL_LIMIT_MS);
+    b.pending.set(id, { ok: (v) => { clearTimeout(timer); ok(v); }, fail: (e) => { clearTimeout(timer); fail(e); } });
     ws.send(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) }));
   });
   b.waitFor = (method, ms = 10000) => new Promise((ok) => {

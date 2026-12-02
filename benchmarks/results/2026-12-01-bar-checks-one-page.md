@@ -169,3 +169,31 @@ By eye, on the architect page: at 1440 by 900 the opening headline sets in three
 The tailor build's transcript reports 4.4 minutes and 36 turns; the run's own start and finish times give 12.6 minutes, which is the figure in the table.
 
 One build per version. The four measured changes are large and match the four new rules on both pages; the other differences may be chance.
+
+## Architect rebuilt on 0.4.18, and a build that hung
+
+The owner asked why the 0.4.17 architect page opened with its headline, line and button at the left above a container-wide photograph, in three lines, with the right half of the row blank. The build had capped the headline in `ch`, so it fit two lines in the web font with 28 px to spare and broke to three in the fallback font. Measured in a browser at 1440 and 1720 px: two lines and 884 px wide with Archivo loaded, three lines and about 495 px with Arial. The checker measured with the font loaded and passed it.
+
+0.4.18 adds two rules: when the photograph sits below the headline the opening's words use the whole row, and the headline's line count must hold in the fallback font. `bar.mjs` gained `opening-row` and `headline-fallback`, which measure the opening at 1440 px with and without web fonts. Run on the 0.4.17 architect page they report 67% of the row with the web font and 3 lines and 43% without it, a failure. The tailor pages and the 0.4.15 architect page pass.
+
+The rebuild (T09 with-7) wrote its page in 12 minutes and then did not finish. In its final checks it sent eight browser tool calls at once. The first was the fallback-font check the new rule asks for, written so that its promise could never settle, and `benchmarks/tools/browser-mcp.mjs` had no time limit on a call. Each queued call then waited out the client's 30 minute idle timeout in turn. The run was stopped by hand after 2 hours 37 minutes. The model was waiting, not generating, for all but the first 12 minutes; the run's cost was not recorded because it never finished. Two fixes: every call in the browser tool now fails after 60 seconds (tested: a script that never settles returns an error at 61 s and the next call works), and `scripts/benchmark-run.sh` stops a run after `MAX_MINUTES`, 40 by default.
+
+The page is the one the build left at the 12 minute mark, with none of the fixes its final checks might have led to.
+
+| | Architect 0.4.17 | Architect 0.4.18 |
+|---|---|---|
+| Opening | headline above a container-wide photograph | headline beside a photograph |
+| Headline lines with and without the web font | 2 and 3 | 2 and 2 |
+| Opening words' share of their row without the web font | 43% | not judged, a picture shares the row |
+| Accent colour | green | green |
+| Corner radius values in use | 1 (square) | 1 (2 px) |
+| Section headings under four words | 0 of 5 | 0 of 5 |
+| Content to window edge at 1440 px | 56 px | 56 px |
+| Words per screen (target under 90) | 49 | 75 |
+| Pictures' share of the page (target 30%) | 37% | 31% |
+| Photographs | 7 | 10 |
+| Checks | 34 passed, 2 failed, 1 warning (with the new checks) | 37 passed, 2 failed, 0 warnings |
+
+The two failures on the 0.4.18 page: the approach section's heading starts at 651 px, an edge no other section shares, and the opening section has 86 px below its photograph against the 100 px floor.
+
+This build set the photograph beside the headline, so the new rule for a photograph below the headline was not exercised. Its effect is untested. By eye: the five numbered stages sit under a row of three photographs, so pictures and steps do not line up; the practice section's photograph is dark and cool where the others are daylight.

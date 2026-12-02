@@ -10,6 +10,7 @@
 #   CLAUDE_BIN     claude executable (default: claude)
 #   MODEL          model id (default: claude-opus-5-5)
 #   MAX_BUDGET_USD per-run spend cap (default: 6)
+#   MAX_MINUTES    wall-clock limit for the model run (default: 40); exit 124 means it was reached
 #   PROMPT_APPEND  text added after the prompt, for example a user's answer to a question the skill asks
 #   EXTRA_TOOLS    extra allowed tools, comma separated, for example "WebSearch,WebFetch(domain:unsplash.com)"
 #                  Both are recorded in the run's meta file. Leave them unset for comparable benchmark runs.
@@ -74,8 +75,13 @@ if [ "${BROWSER_TOOL:-1}" = "1" ]; then
   [ -n "${EXTRA_TOOLS:-}" ] && echo "extra_tools=$EXTRA_TOOLS" >>"$meta"
 fi
 
+# A run that outlives MAX_MINUTES is stopped. One build on 2026-12-02 sat for two and a half hours
+# on a tool call that never answered, with nothing to end it.
+limit=()
+if command -v timeout >/dev/null 2>&1; then limit=(timeout --kill-after=30 "${MAX_MINUTES:-40}m"); fi
+
 cd "$dir" || exit 2
-"$bin" -p "$prompt" --model "$model" "${plugin_args[@]}" "${tool_args[@]}" \
+${limit[@]+"${limit[@]}"} "$bin" -p "$prompt" --model "$model" "${plugin_args[@]}" "${tool_args[@]}" \
   --setting-sources project --permission-mode acceptEdits \
   --output-format stream-json --verbose --no-session-persistence \
   --max-budget-usd "$budget" >"$runs/$id/$cond-$n.transcript.jsonl" 2>"$runs/$id/$cond-$n.stderr.txt"
