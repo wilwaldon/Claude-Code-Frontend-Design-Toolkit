@@ -189,6 +189,8 @@ function columns() {
     for (const kids of rows) {
       if (kids.length !== 2) continue;
       const [a, b] = kids.map((k) => k.getBoundingClientRect());
+      // The opening may set a headline block centred beside a photograph as tall as the window.
+      if (Math.min(a.top, b.top) + scrollY < innerHeight * 0.5) continue;
       if (Math.max(a.height, b.height) < 240 || Math.min(a.width, b.width) < innerWidth * 0.2 || Math.min(a.right, b.right) > Math.max(a.left, b.left) + 4) continue;
       if (kids.some((k) => pinned(k) || [...k.querySelectorAll('*')].some((d) => getComputedStyle(d).position === 'sticky'))) continue;
       const ends = kids.map(end);
@@ -403,7 +405,7 @@ await safe('left-edge', async () => {
 
 await safe('columns', async () => {
   const c = need(await ev(columns));
-  verdict('columns-end-together', c.count === 0, `${c.count} pair(s) of side-by-side columns ending more than 48 px apart${list(c.worst, 4)}`);
+  verdict('columns-end-together', c.count === 0, `${c.count} pair(s) of side-by-side columns below the opening ending more than 48 px apart${list(c.worst, 4)}`);
 });
 
 await safe('dead-space', async () => {

@@ -151,7 +151,7 @@ What it measures, at 1440 by 900 unless stated:
 - **Borders.** Elements outlined on all four sides other than form inputs, and borders or drawn lines 2 px or thicker. Borders and thin lines drawn on `::before` and `::after` are counted, which `profile.mjs` does not do.
 - **First screen.** One headline, one line of text, one action and one picture, with nothing else beside them.
 - **Left edge.** The headline against the logo and the section headings, any heading on an edge nothing else on the page shares, and lists left at the browser's 40 px indent.
-- **Columns.** Pairs of side-by-side columns whose content ends more than 48 px apart. Rows of three or more are treated as cards and skipped. Columns that stay fixed while the other scrolls are skipped.
+- **Columns.** Pairs of side-by-side columns whose content ends more than 48 px apart. The opening row is skipped, because a headline block may sit centred beside a photograph as tall as the window. Rows of three or more are treated as cards and skipped. Columns that stay fixed while the other scrolls are skipped.
 - **Space.** The largest empty band down the page, flagged over 320 px (220 px at 390 wide), and the distance from each section's first and last content to its edge. A full-width picture may touch the edge.
 - **Fixed bar or rail.** Whether it shares its colour with a band it touches at any scroll position.
 - **Menu.** A menu with links at 390, 768, 1024 and 1440 px, every link landing somewhere different, every main section reached. At 390 px: the button opens it, links are 44 px tall or more and inside the window, it closes on a link and on Escape, and there is a link to the top.
