@@ -83,3 +83,20 @@ status=$?
 echo "finished=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >>"$meta"
 echo "exit=$status" >>"$meta"
 echo "$id $cond-$n exit=$status"
+
+# Check a built page against the owner's quality bar (docs/designkit/QUALITY_BAR.md): one pass or
+# fail line per target, what the build read, and its photographs side by side. BAR=0 skips it.
+if [ "${BAR:-1}" = "1" ] && ls "$dir"/*.html >/dev/null 2>&1; then
+  case "$id" in
+    T05|B02|H02|H04) kind=dashboard ;;
+    T06) kind=news ;;
+    T*|S*|H*|B01) kind=marketing ;;
+    *) kind="" ;;
+  esac
+  if [ -n "$kind" ]; then
+    (cd "$repo_root" && node benchmarks/bar.mjs "$dir" --type "$kind" \
+      --transcript "$runs/$id/$cond-$n.transcript.jsonl" --sheet "$runs/$id/$cond-$n.photos.jpg") \
+      >"$runs/$id/$cond-$n.bar.txt" 2>&1
+    tail -1 "$runs/$id/$cond-$n.bar.txt"
+  fi
+fi

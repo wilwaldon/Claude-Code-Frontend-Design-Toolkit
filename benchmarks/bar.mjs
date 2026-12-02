@@ -1,0 +1,543 @@
+#!/usr/bin/env node
+// Checks one built page against the owner's quality bar (docs/designkit/QUALITY_BAR.md) and prints
+// one line per target: pass, FAIL, warn, info, or eye for what only a person can judge. Each check
+// began as something the owner pointed at on a page. Renders the page headlessly through
+// benchmarks/tools/browser-mcp.mjs. No dependencies. The page's own images load from their hosts.
+//
+// Usage: node benchmarks/bar.mjs <run-dir> [html-file] [--type marketing|dashboard|news]
+//          [--transcript <run>.transcript.jsonl] [--sheet <photos.jpg>] [--json]
+//
+// --transcript also reports which skills and reference files the build opened. When left out,
+//   <run-dir>.transcript.jsonl is used if it exists.
+// --sheet writes every photograph on the page side by side into one image, for the by-eye check
+//   that they look like one set.
+//
+// Limits: these are measurements and text searches. A pass means the page clears a floor; it does
+// not mean the page is good. The text searches can flag an innocent line; read the samples.
+import { spawn } from 'node:child_process';
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync, unlinkSync, mkdirSync } from 'node:fs';
+import { basename, dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createInterface } from 'node:readline';
+import { PROFILE } from './profile.mjs';
+
+const args = process.argv.slice(2);
+const opt = (name) => { const i = args.indexOf(name); if (i < 0) return null; const v = args[i + 1]; args.splice(i, 2); return v; };
+const flag = (name) => { const i = args.indexOf(name); if (i < 0) return false; args.splice(i, 1); return true; };
+const type = opt('--type') || 'marketing';
+let transcript = opt('--transcript');
+const sheet = opt('--sheet');
+const asJson = flag('--json');
+if (!args[0] || !existsSync(args[0]) || !['marketing', 'dashboard', 'news'].includes(type)) {
+  console.error('usage: node benchmarks/bar.mjs <run-dir> [html-file] [--type marketing|dashboard|news] [--transcript file.jsonl] [--sheet photos.jpg] [--json]');
+  process.exit(2);
+}
+const here = dirname(fileURLToPath(import.meta.url));
+const dir = resolve(args[0]);
+const page = args[1] || (existsSync(join(dir, 'index.html')) ? 'index.html'
+  : readdirSync(dir).filter((f) => f.endsWith('.html') && !f.startsWith('_')).sort((a, b) => statSync(join(dir, b)).size - statSync(join(dir, a)).size)[0]);
+if (!transcript && existsSync(`${dir}.transcript.jsonl`)) transcript = `${dir}.transcript.jsonl`;
+
+// Targets by page type, from the table in QUALITY_BAR.md.
+const T = {
+  marketing: { words: 90, media: 0.3, pad: 100, share: 0.03, firstScreen: true, headline: 8 },
+  dashboard: { words: 120, media: null, pad: 24, share: 0.03, firstScreen: false, headline: null },
+  news: { words: 250, media: 0.3, pad: 64, share: null, firstScreen: false, headline: null },
+}[type];
+const ALLOWED_HOSTS = ['images.unsplash.com', 'picsum.photos'];
+
+// ---------------------------------------------------------------- code that runs in the page
+// Each function below is turned into text and evaluated in the page, with the helpers from lib().
+function lib() {
+  const vis = (e) => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 2 && r.height > 2 && s.visibility !== 'hidden' && s.display !== 'none'; };
+  const own = (e) => [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent.trim()).join(' ').trim();
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const cv = document.createElement('canvas'); cv.width = cv.height = 1;
+  const cx = cv.getContext('2d', { willReadFrequently: true });
+  const seen = new Map();
+  // Any CSS colour as [r, g, b, alpha].
+  const rgba = (c) => { if (seen.has(c)) return seen.get(c); cx.clearRect(0, 0, 1, 1); cx.fillStyle = '#000'; cx.fillStyle = c; cx.fillRect(0, 0, 1, 1); const d = cx.getImageData(0, 0, 1, 1).data; const v = [d[0], d[1], d[2], d[3] / 255]; seen.set(c, v); return v; };
+  // The colour a person sees behind an element, or 'image' when a picture is behind it.
+  const backdrop = (e) => { for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const s = getComputedStyle(n); if (n.matches('img,video,canvas,picture') || s.backgroundImage.includes('url(') || s.backgroundImage.includes('gradient(')) return 'image'; const c = rgba(s.backgroundColor); if (c[3] > 0.5) return c; } return [255, 255, 255, 1]; };
+  const name = (e) => e.tagName.toLowerCase() + (e.id ? '#' + e.id : e.classList[0] ? '.' + e.classList[0] : '');
+  const textLeft = (e) => { const g = document.createRange(); g.selectNodeContents(e); const rs = [...g.getClientRects()].filter((r) => r.width > 1); return rs.length ? Math.round(Math.min(...rs.map((r) => r.left))) : Math.round(e.getBoundingClientRect().left); };
+  // Rectangles of everything a person reads or looks at: text, pictures, controls.
+  const contentRects = (root, skip) => {
+    const out = [];
+    for (const e of root.querySelectorAll('*')) {
+      if (!vis(e) || (skip && skip(e))) continue;
+      const s = getComputedStyle(e);
+      if (e.matches('img,video,canvas,svg,picture,input,select,textarea,button,iframe') || s.backgroundImage.includes('url(')) { out.push(e.getBoundingClientRect()); continue; }
+      if (own(e).length > 1) { const g = document.createRange(); g.selectNodeContents(e); for (const r of g.getClientRects()) if (r.width > 1 && r.height > 1) out.push(r); }
+    }
+    return out;
+  };
+  const pinned = (e) => { for (let n = e; n && n.nodeType === 1; n = n.parentElement) if (['fixed', 'sticky'].includes(getComputedStyle(n).position)) return true; return false; };
+  return { vis, own, wait, rgba, backdrop, name, textLeft, contentRects, pinned };
+}
+
+function words() {
+  // Every block of text in the document, shown or not, so that words inside a closed panel count.
+  const blocks = new Map();
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    if (n.parentElement.closest('script,style,noscript,template,svg')) continue;
+    let b = n.parentElement;
+    while (b !== document.body && getComputedStyle(b).display.startsWith('inline')) b = b.parentElement;
+    blocks.set(b, (blocks.get(b) || '') + ' ' + n.textContent);
+  }
+  const texts = [...blocks.values()].map((t) => t.replace(/\s+/g, ' ').trim()).filter((t) => t.length > 2);
+  const find = (patterns) => { const hits = []; for (const t of texts) for (const [re, label] of patterns) { const m = re.exec(t); if (m) { hits.push(label + ': "' + t.slice(Math.max(0, m.index - 50), m.index + m[0].length + 40).trim() + '"'); break; } } return hits; };
+  const deny = find([
+    [/,\s+not\s+(?!least\b|only\b|including\b)/i, 'X, not Y'],
+    [/\bnot (?:just|only|merely|simply)\b/i, 'not just X'],
+    [/\bmore than (?:a|an|just)\b/i, 'more than a Y'],
+    [/\b(?:isn['’]t|is not|aren['’]t|are not|wasn['’]t|it['’]s not|we['’]re not) (?:just |only |about |a |an )/i, "it isn't X"],
+    [/\bnot\b[^.!?]{1,40}\bbut\b/i, 'not X but Y'],
+    [/\s[—–-]\s*not\s/i, 'X - not Y'],
+    [/[.!?]\s+Not\s+(?:a|an|the|just|your)\b/, 'X. Not a Y.'],
+    [/\bno\b[^.!?,]{1,30},\s*(?:just|only)\b/i, 'No X, just Y'],
+  ]);
+  const disclaimers = find([
+    [/(?<!for )\bexamples?\b/i, 'example'],
+    [/\b(?:sample|illustrative|for illustration|placeholder|demo|mock-?up|stock photo|not a real|fictional|lorem ipsum)\b/i, 'disclaimer'],
+  ]);
+  return { blocks: texts.length, deny, disclaimers };
+}
+
+function borders() {
+  const all = [...document.querySelectorAll('body *')].filter(vis);
+  const sides = (s) => ['Top', 'Right', 'Bottom', 'Left'].map((k) => (!['none', 'hidden'].includes(s['border' + k + 'Style']) && rgba(s['border' + k + 'Color'])[3] > 0.02 ? parseFloat(s['border' + k + 'Width']) || 0 : 0));
+  const boxes = [], thick = [], pseudoBorders = [], pseudoLines = [];
+  for (const e of all) {
+    const r = e.getBoundingClientRect();
+    const w = sides(getComputedStyle(e)); const n = w.filter((x) => x > 0).length;
+    const marker = r.width <= 16 && r.height <= 16;
+    const indicator = n === 1 && e.matches('a,button,[role=tab],summary');
+    if (n === 4 && !marker && !e.matches('input,select,textarea')) boxes.push(name(e));
+    if (n && !marker && !indicator && Math.max(...w) >= 2) thick.push(name(e) + ' ' + Math.max(...w) + 'px');
+    for (const p of ['::before', '::after']) {
+      const s = getComputedStyle(e, p);
+      if (s.content === 'none' || s.content === 'normal' || s.display === 'none') continue;
+      const pw = sides(s); const W = parseFloat(s.width), H = parseFloat(s.height);
+      if (pw.some((x) => x > 0)) { if (!(W <= 16 && H <= 16)) { pseudoBorders.push(name(e) + p); if (Math.max(...pw) >= 2 && !indicator) thick.push(name(e) + p + ' ' + Math.max(...pw) + 'px'); } }
+      else if (rgba(s.backgroundColor)[3] > 0.02 && ((H <= 3 && W >= 24) || (W <= 3 && H >= 24))) pseudoLines.push(name(e) + p + ' ' + Math.min(W, H) + 'px');
+    }
+  }
+  const uniq = (a) => [...new Set(a)];
+  return { boxes: boxes.length, boxNames: uniq(boxes).slice(0, 8), thick: thick.length, thickNames: uniq(thick).slice(0, 8), pseudoBorders: pseudoBorders.length, pseudoLines: pseudoLines.length, pseudoNames: uniq(pseudoBorders.concat(pseudoLines)).slice(0, 6) };
+}
+
+function firstScreen() {
+  const head = (e) => e.closest('header,nav,[role=banner],[role=navigation]');
+  const on = (r, min) => Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) >= min && r.right > 0 && r.left < innerWidth;
+  const centre = (e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2 < innerHeight && r.bottom > 0; };
+  const els = [...document.querySelectorAll('body *')].filter((e) => vis(e) && !head(e) && +getComputedStyle(e).opacity > 0.05);
+  const headlines = els.filter((e) => e.matches('h1,h2,h3') && centre(e));
+  const looksLikeButton = (e) => { const s = getComputedStyle(e); return e.tagName === 'BUTTON' || rgba(s.backgroundColor)[3] > 0.1 || ['Top', 'Bottom'].every((k) => s['border' + k + 'Style'] !== 'none' && parseFloat(s['border' + k + 'Width']) > 0); };
+  const acts = els.filter((e) => e.matches('a,button') && centre(e) && !e.closest('h1,h2,h3'));
+  const buttons = acts.filter(looksLikeButton);
+  const links = acts.filter((e) => !looksLikeButton(e));
+  const lines = els.filter((e) => !e.matches('h1,h2,h3,a,button') && !e.closest('h1,h2,h3,a,button') && own(e).split(' ').filter(Boolean).length >= 2 && centre(e));
+  const pics = els.filter((e) => (e.matches('img,video,canvas') || getComputedStyle(e).backgroundImage.includes('url(')) && on(e.getBoundingClientRect(), 100) && e.getBoundingClientRect().width >= 150);
+  const short = (e) => (e.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 48);
+  return { headlines: headlines.map(short), buttons: buttons.map(short), links: links.map(short), lines: lines.map(short), pictures: pics.length };
+}
+
+function h1Lines() {
+  const h = [...document.querySelectorAll('h1')].find(vis); if (!h) return null;
+  const g = document.createRange(); g.selectNodeContents(h);
+  const tops = [...g.getClientRects()].filter((r) => r.width > 1).map((r) => r.top).sort((a, b) => a - b);
+  const gap = parseFloat(getComputedStyle(h).fontSize) / 2;
+  return tops.reduce((n, t, i) => n + (i === 0 || t - tops[i - 1] > gap ? 1 : 0), 0);
+}
+
+function edges() {
+  const sectionOf = (e) => e.closest('section,header,footer,article,main > div') || document.body;
+  const blocks = [...document.querySelectorAll('h1,h2,h3,h4,p,ul,ol,dl,table,figure,img,form,blockquote')].filter(vis).filter((e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.left < innerWidth; });
+  const centred = (e) => { const s = getComputedStyle(e); return s.textAlign === 'center' || s.textAlign === '-webkit-center'; };
+  const left = (e) => (e.matches('img,figure,table,form,ul,ol,dl') ? Math.round(e.getBoundingClientRect().left) : textLeft(e));
+  const all = blocks.map((e) => ({ e, x: left(e), s: sectionOf(e) }));
+  const heads = all.filter((b) => b.e.matches('h1,h2') && !centred(b.e) && !pinned(b.e));
+  const orphans = heads.filter((h) => !all.some((b) => b.s !== h.s && Math.abs(b.x - h.x) <= 2)).map((h) => (h.e.textContent.trim().slice(0, 32)) + ' @' + h.x);
+  const logo = [...document.querySelectorAll('header a, header img, nav a')].find(vis);
+  const h1 = heads.find((h) => h.e.tagName === 'H1');
+  const h2s = heads.filter((h) => h.e.tagName === 'H2').map((h) => h.x);
+  const tally = {}; for (const x of h2s) tally[x] = (tally[x] || 0) + 1;
+  const mode = Object.entries(tally).sort((a, b) => b[1] - a[1])[0];
+  const indents = [...document.querySelectorAll('ul,ol')].filter(vis).filter((e) => { const s = getComputedStyle(e); return parseFloat(s.paddingLeft) === 40 || parseFloat(s.paddingInlineStart) === 40; }).map(name);
+  return { h1Left: h1 ? h1.x : null, h1Centred: !h1 && !![...document.querySelectorAll('h1')].find((e) => vis(e) && centred(e)), logoLeft: logo ? textLeft(logo) : null, h2Left: mode ? +mode[0] : null, h2Edges: Object.keys(tally).map(Number), orphans, indents };
+}
+
+function columns() {
+  const out = [];
+  const flat = (el) => [...el.children].flatMap((k) => (getComputedStyle(k).display === 'contents' ? flat(k) : [k])).filter(vis);
+  const end = (k) => { const rs = contentRects(k).concat(k.matches('img,video,picture') ? [k.getBoundingClientRect()] : []); return rs.length ? Math.max(...rs.map((r) => r.bottom)) : null; };
+  for (const c of document.querySelectorAll('main *, body > section *')) {
+    if (!vis(c) || c.closest('header,nav,footer')) continue;
+    const s = getComputedStyle(c);
+    if (!(s.display.includes('grid') || (s.display.includes('flex') && s.flexDirection.startsWith('row')))) continue;
+    if (c.getBoundingClientRect().width < innerWidth * 0.6) continue;
+    // Children that sit side by side form a row. Only rows of two wide columns are judged: a row
+    // of three or more is a set of cards, whose boxes are meant to match and whose text is not.
+    const rows = [];
+    for (const k of flat(c)) {
+      const r = k.getBoundingClientRect();
+      const row = rows.find((g) => { const f = g[0].getBoundingClientRect(); return Math.min(f.bottom, r.bottom) - Math.max(f.top, r.top) > Math.min(f.height, r.height) * 0.5; });
+      if (row) row.push(k); else rows.push([k]);
+    }
+    for (const kids of rows) {
+      if (kids.length !== 2) continue;
+      const [a, b] = kids.map((k) => k.getBoundingClientRect());
+      if (Math.max(a.height, b.height) < 240 || Math.min(a.width, b.width) < innerWidth * 0.2 || Math.min(a.right, b.right) > Math.max(a.left, b.left) + 4) continue;
+      if (kids.some((k) => pinned(k) || [...k.querySelectorAll('*')].some((d) => getComputedStyle(d).position === 'sticky'))) continue;
+      const ends = kids.map(end);
+      if (ends.some((v) => v === null)) continue;
+      const diff = Math.round(Math.abs(ends[0] - ends[1]));
+      if (diff > 48) out.push({ where: name(c), apart: diff, y: Math.round(Math.min(a.top, b.top) + scrollY) });
+    }
+  }
+  // A wrapper and the grid inside it can both match the same row; count each row once.
+  const keep = out.filter((o, i) => !out.slice(0, i).some((q) => q.apart === o.apart && Math.abs(q.y - o.y) < 8));
+  return { count: keep.length, worst: keep.sort((x, y) => y.apart - x.apart).slice(0, 4).map((o) => o.where + ' ' + o.apart + 'px at y=' + o.y) };
+}
+
+function deadSpace() {
+  const H = document.documentElement.scrollHeight;
+  const spans = contentRects(document.body, pinned).map((r) => [r.top + scrollY, r.bottom + scrollY]).filter((s) => s[1] > 0 && s[0] < H).sort((a, b) => a[0] - b[0]);
+  const gaps = []; let end = 0;
+  for (const [t, b] of spans) { if (t - end > 0) gaps.push([Math.round(end), Math.round(t - end)]); end = Math.max(end, b); }
+  if (H - end > 0) gaps.push([Math.round(end), Math.round(H - end)]);
+  gaps.sort((a, b) => b[1] - a[1]);
+  // Section padding, measured as the owner asked: from the last thing in a section to its edge.
+  const tight = [];
+  for (const sec of document.querySelectorAll('main > section, body > section, main > div > section')) {
+    if (!vis(sec)) continue;
+    const r = sec.getBoundingClientRect(); if (r.height < 300) continue;
+    if (getComputedStyle(sec).backgroundImage.includes('url(') || [...sec.querySelectorAll('img,video')].some((m) => { const mr = m.getBoundingClientRect(); return mr.width >= r.width * 0.95 && mr.height >= r.height * 0.9; })) continue;
+    const rs = contentRects(sec, pinned); if (!rs.length) continue;
+    const top = Math.round(Math.min(...rs.map((x) => x.top)) - r.top), bottom = Math.round(r.bottom - Math.max(...rs.map((x) => x.bottom)));
+    const bleeds = (edge) => [...sec.querySelectorAll('img,video,picture')].some((m) => { const mr = m.getBoundingClientRect(); return mr.width >= r.width * 0.9 && Math.abs((edge === 'top' ? mr.top - r.top : r.bottom - mr.bottom)) <= 2; });
+    tight.push({ where: name(sec), top: top <= 2 && bleeds('top') ? null : top, bottom: bottom <= 2 && bleeds('bottom') ? null : bottom });
+  }
+  return { height: H, largest: gaps.slice(0, 3).map(([y, h]) => h + 'px at y=' + y), largestPx: gaps.length ? gaps[0][1] : 0, sections: tight };
+}
+
+function phoneTop() {
+  const header = [...document.querySelectorAll('header,[role=banner],nav')].find(vis);
+  const hb = header ? header.getBoundingClientRect().bottom : 0;
+  const inHeader = (e) => header && header.contains(e);
+  const pics = [...document.querySelectorAll('body *')].filter((e) => vis(e) && !inHeader(e) && (e.matches('img,video,picture') || getComputedStyle(e).backgroundImage.includes('url('))).map((e) => e.getBoundingClientRect()).filter((r) => r.width >= innerWidth * 0.8 && r.bottom > 0);
+  const text = contentRects(document.body, (e) => inHeader(e) || e.matches('img,video,picture,svg,canvas')).filter((r) => r.bottom > 0);
+  const firstPic = pics.length ? Math.min(...pics.map((r) => r.top)) : null, firstText = text.length ? Math.min(...text.map((r) => r.top)) : null;
+  const pictureFirst = firstPic !== null && (firstText === null || firstPic < firstText);
+  return { headerBottom: Math.round(hb), pictureFirst, strip: pictureFirst ? Math.round(firstPic - hb) : null, textStarts: firstText === null ? null : Math.round(firstText - hb), overflowX: document.documentElement.scrollWidth - innerWidth };
+}
+
+async function menu() {
+  document.documentElement.style.scrollBehavior = 'auto';
+  await wait(500);
+  const shown = (e) => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return s.display !== 'none' && s.visibility !== 'hidden' && +s.opacity > 0.1 && r.width > 0 && r.height > 0 && r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight; };
+  const links = () => [...document.querySelectorAll('nav a[href^="#"], header a[href^="#"], [role=navigation] a[href^="#"]')].filter((a) => !a.closest('footer') && shown(a));
+  const out = { width: innerWidth, linksAtStart: links().length };
+  const btn = [...document.querySelectorAll('header button[aria-expanded], nav button[aria-expanded], button[aria-expanded], summary')].find(shown);
+  out.button = btn ? (btn.getAttribute('aria-label') || btn.textContent.trim().slice(0, 20) || 'unnamed') : null;
+  if (btn && out.linksAtStart < 3) { btn.click(); await wait(450); out.opened = btn.getAttribute('aria-expanded') === 'true' || !!btn.closest('details[open]'); }
+  const panel = btn && document.getElementById(btn.getAttribute('aria-controls') || '');
+  const open = links();
+  out.links = open.map((a) => a.textContent.trim().slice(0, 18));
+  out.minLinkHeight = open.length ? Math.round(Math.min(...open.map((a) => a.getBoundingClientRect().height))) : null;
+  out.offWindow = open.filter((a) => { const r = a.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth; }).length;
+  const targets = [...new Set(open.map((a) => a.getAttribute('href')))];
+  const lands = [];
+  for (const href of targets) {
+    scrollTo(0, 0); await wait(60);
+    if (btn && out.opened && btn.getAttribute('aria-expanded') === 'false') { btn.click(); await wait(300); }
+    const a = links().find((l) => l.getAttribute('href') === href); if (!a) { lands.push(null); continue; }
+    a.click(); await wait(450);
+    lands.push(Math.round(scrollY));
+    if (btn && out.opened && panel && panel.contains(a) && btn.getAttribute('aria-expanded') === 'true') (out.leftOpen = out.leftOpen || []).push(href);
+  }
+  out.sameLanding = targets.filter((h, i) => lands.findIndex((y, j) => j !== i && y === lands[i]) >= 0);
+  if (btn && out.opened) {
+    scrollTo(0, 0); if (btn.getAttribute('aria-expanded') === 'false') { btn.click(); await wait(300); }
+    btn.focus(); btn.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await wait(300);
+    out.escapeCloses = btn.getAttribute('aria-expanded') === 'false';
+  }
+  scrollTo(0, 0);
+  // Main sections (those with a heading of their own) that no menu link reaches.
+  const ys = targets.map((h) => { const t = h.length > 1 && document.getElementById(decodeURIComponent(h.slice(1))); return t ? t.getBoundingClientRect().top + scrollY : null; }).filter((y) => y !== null);
+  const secs = [...document.querySelectorAll('main > section, body > section, main > div > section')].filter((s) => vis(s) && s.querySelector('h2') && s.getBoundingClientRect().height >= 300);
+  out.unlinked = secs.filter((s) => { const r = s.getBoundingClientRect(); const top = r.top + scrollY; return !ys.some((y) => y >= top - 120 && y < top + r.height - 40); }).map((s) => s.querySelector('h2').textContent.trim().slice(0, 28));
+  out.topLink = targets.some((h) => h === '#' || h === '#top') || ys.some((y) => y < 120);
+  return out;
+}
+
+async function barBlend() {
+  document.documentElement.style.scrollBehavior = 'auto';
+  const bars = [...document.querySelectorAll('body *')].filter((e) => vis(e) && ['fixed', 'sticky'].includes(getComputedStyle(e).position)).filter((e) => { const r = e.getBoundingClientRect(); return (r.width >= innerWidth * 0.6 && r.height < innerHeight * 0.3 && r.top <= 8) || (r.height >= innerHeight * 0.6 && r.width < innerWidth * 0.3); });
+  const bar = bars[0]; if (!bar) return { bar: null };
+  const side = bar.getBoundingClientRect().height >= innerHeight * 0.6;
+  const page = backdrop(document.body);
+  const same = (a, b) => Array.isArray(a) && Array.isArray(b) && Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]), Math.abs(a[2] - b[2])) <= 10;
+  const H = document.documentElement.scrollHeight; const hits = new Map();
+  for (let y = 0; y < H - innerHeight * 0.5; y += Math.round(innerHeight * 0.4)) {
+    scrollTo(0, y); await wait(380);
+    const s = getComputedStyle(bar); const c = rgba(s.backgroundColor); if (c[3] < 0.5) continue;
+    const r = bar.getBoundingClientRect();
+    const pt = side ? [r.left > innerWidth / 2 ? r.left - 6 : r.right + 6, innerHeight / 2] : [innerWidth / 2, r.bottom + 6];
+    const under = document.elementsFromPoint(pt[0], pt[1]).find((e) => !bar.contains(e)); if (!under) continue;
+    const b = backdrop(under); if (!same(c, b)) continue;
+    const sec = under.closest('section,footer,main,article') || under;
+    const lined = (side ? ['Left', 'Right'] : ['Bottom']).some((k) => s['border' + k + 'Style'] !== 'none' && parseFloat(s['border' + k + 'Width']) > 0 && rgba(s['border' + k + 'Color'])[3] > 0.05) || s.boxShadow !== 'none';
+    hits.set(sec, { where: name(sec), band: !same(b, page), lined });
+  }
+  scrollTo(0, 0);
+  return { bar: name(bar), side, hits: [...hits.values()] };
+}
+
+function rows() {
+  const out = [];
+  for (const e of document.querySelectorAll('body *')) {
+    if (!vis(e)) continue;
+    const s = getComputedStyle(e);
+    if (!['auto', 'scroll'].includes(s.overflowX) || e.scrollWidth <= e.clientWidth + 40 || e.querySelectorAll('img').length < 3) continue;
+    out.push({ where: name(e), keyboard: e.tabIndex >= 0 || !!e.querySelector('a[href],button') });
+  }
+  const moving = document.getAnimations().filter((a) => a.playState === 'running' && a.effect && a.effect.target && a.effect.target.querySelectorAll && a.effect.target.querySelectorAll('img').length >= 3).map((a) => name(a.effect.target));
+  return { rows: out, moving: [...new Set(moving)] };
+}
+
+function pictures() {
+  const big = [...document.querySelectorAll('svg,canvas')].filter(vis).filter((e) => { const r = e.getBoundingClientRect(); return r.width * r.height > 40000; }).map(name);
+  const imgs = [...document.images];
+  const src = (i) => i.currentSrc || i.src || '';
+  const host = (u) => { try { const h = new URL(u, location.href); return h.protocol === 'file:' ? 'local' : h.host; } catch { return ''; } };
+  const bg = [...document.querySelectorAll('body *')].filter(vis).map((e) => /url\(["']?([^"')]+)/.exec(getComputedStyle(e).backgroundImage)).filter(Boolean).map((m) => m[1]);
+  const shown = imgs.filter((i) => vis(i) && i.getBoundingClientRect().width * i.getBoundingClientRect().height > 40000);
+  return { drawn: big, images: imgs.length, broken: imgs.filter((i) => i.complete && i.naturalWidth === 0).length, hosts: [...new Set(imgs.map(src).concat(bg).map(host).filter(Boolean))], photos: shown.map((i) => ({ src: src(i), filter: getComputedStyle(i).filter })).concat(bg.map((u) => ({ src: u, filter: 'none' }))) };
+}
+
+const COVERED = function covered() {
+  const out = [];
+  for (const e of document.querySelectorAll('h1,h2,h3,p,a,button,li,span,label')) {
+    if (own(e).length < 3) continue;
+    const s = getComputedStyle(e); if (s.visibility === 'hidden' || +s.opacity < 0.5) continue;
+    for (const r of e.getClientRects()) {
+      if (r.width < 8 || r.height < 8 || r.top < 0 || r.bottom > innerHeight * 2) continue;
+      const pts = [[r.left + r.width / 2, r.top + r.height / 2], [r.left + 4, r.top + r.height / 2], [r.right - 4, r.top + r.height / 2]];
+      const n = pts.filter(([x, y]) => { if (x < 0 || x > innerWidth || y < 0 || y > innerHeight) return false; const t = document.elementFromPoint(x, y); return t && t !== e && !e.contains(t) && !t.contains(e); }).length;
+      if (n) { out.push(own(e).slice(0, 40)); break; }
+    }
+  }
+  return { count: out.length, samples: out.slice(0, 3) };
+};
+
+// ---------------------------------------------------------------- the browser
+const proc = spawn('node', [join(here, 'tools', 'browser-mcp.mjs')], { cwd: dir, stdio: ['pipe', 'pipe', 'inherit'] });
+const pending = new Map();
+createInterface({ input: proc.stdout }).on('line', (l) => { const m = JSON.parse(l); pending.get(m.id)?.(m.result); });
+let seq = 1;
+const call = (tool, a) => new Promise((ok) => { const id = seq++; pending.set(id, ok); proc.stdin.write(JSON.stringify({ jsonrpc: '2.0', id, method: 'tools/call', params: { name: tool, arguments: a } }) + '\n'); });
+const settle = 'new Promise((r) => setTimeout(r, 1200))';
+const wrap = (fn) => `(async () => { const { vis, own, wait, rgba, backdrop, name, textLeft, contentRects, pinned } = (${lib.toString()})(); return await (${fn.toString()})(); })()`;
+const parse = (r) => { const t = r?.content?.[0]?.text || ''; if (r?.isError || t.startsWith('Error')) return { error: t.slice(0, 300) }; try { return JSON.parse(t.slice(t.indexOf('\n') + 1)); } catch { return { error: t.slice(0, 300) }; } };
+const ev = async (fn, o = {}) => parse(await call('browser_evaluate', { path: o.path || page, width: o.width || 1440, height: o.height || 900, reduced_motion: !!o.reduced, before: settle, script: typeof fn === 'string' ? fn : wrap(fn) }));
+
+// ---------------------------------------------------------------- run the checks
+const results = [];
+const add = (id, mark, detail) => results.push({ id, mark, detail });
+const verdict = (id, ok, detail) => add(id, ok ? 'pass' : 'FAIL', detail);
+const list = (a, n = 3) => (a.length ? ': ' + a.slice(0, n).join(' | ') + (a.length > n ? ` (+${a.length - n} more)` : '') : '');
+const safe = async (id, fn) => { try { await fn(); } catch (e) { add(id, 'warn', `check could not run: ${e.message}`); } };
+const need = (v) => { if (!v || v.error) throw new Error(v ? v.error : 'no result'); return v; };
+
+const p = await ev(PROFILE);
+await safe('profile', async () => {
+  need(p);
+  verdict('eyebrows', p.eyebrows === 0, `${p.eyebrows} small uppercase label(s) directly above a heading`);
+  if (T.share !== null) verdict('border-share', p.borderedShare < T.share, `${(p.borderedShare * 100).toFixed(1)}% of elements carry a visible border (target under ${T.share * 100}%)`);
+  verdict('words-per-screen', p.wordsPerScreen < T.words, `${p.wordsPerScreen} words per screen over ${p.screens} screens (target under ${T.words})`);
+  if (T.media !== null) verdict('picture-share', p.mediaAreaShare >= T.media, `pictures cover ${Math.round(p.mediaAreaShare * 100)}% of the page, ${p.photos} photograph(s) (target ${T.media * 100}% or more)`);
+  add('typefaces', p.fonts.length <= 1 ? 'pass' : p.fonts.length === 2 ? 'warn' : 'FAIL', `${p.fonts.length} famil${p.fonts.length === 1 ? 'y' : 'ies'}: ${p.fonts.join(', ')}${p.fonts.length === 2 ? ' (two need a clear reason)' : ''}`);
+  if (p.h1) verdict('headline-weight', +p.h1.weight >= 400 && +p.h1.weight <= 600, `h1 is ${p.h1.px} px at weight ${p.h1.weight} (target 400 to 600)`);
+  if (p.h1 && T.headline) verdict('headline-words', p.h1.words <= T.headline, `h1 has ${p.h1.words} words (target ${T.headline} or fewer)`);
+  verdict('tall-images', p.tallImages === 0, `${p.tallImages} image(s) taller than the limit for their place`);
+});
+
+await safe('borders', async () => {
+  const b = need(await ev(borders));
+  verdict('boxes', b.boxes === 0, `${b.boxes} element(s) outlined on all four sides, form inputs left out${list(b.boxNames, 5)}`);
+  verdict('thick-borders', b.thick === 0, `${b.thick} border(s) or drawn line(s) 2 px or thicker, pseudo-elements included${list(b.thickNames, 5)}`);
+  add('pseudo-lines', 'info', `${b.pseudoBorders} border(s) and ${b.pseudoLines} thin line(s) drawn on pseudo-elements, which the profile's border count leaves out${list(b.pseudoNames, 4)}`);
+});
+
+if (T.headline) await safe('headline-lines', async () => {
+  const n = {}; for (const w of [1024, 1440, 1920]) n[w] = await ev(h1Lines, { width: w, height: w === 1920 ? 1080 : 900 });
+  verdict('headline-lines', Object.values(n).every((v) => typeof v === 'number' && v <= 3), `h1 runs to ${Object.entries(n).map(([w, v]) => `${v} line(s) at ${w}`).join(', ')} (target 3 or fewer)`);
+});
+
+await safe('covered-text', async () => {
+  const bad = [];
+  for (const w of [390, 1024, 1280, 1366, 1440]) { const c = need(await ev(COVERED, { width: w, height: w === 390 ? 844 : 900 })); if (c.count) bad.push(`${c.count} at ${w} px (${c.samples[0]})`); }
+  verdict('covered-text', bad.length === 0, bad.length ? `text covered by another element: ${bad.join('; ')}` : 'no text covered by another element at 390, 1024, 1280, 1366 or 1440 px');
+});
+
+if (T.firstScreen) await safe('first-screen', async () => {
+  const f = need(await ev(firstScreen));
+  const ok = f.headlines.length === 1 && f.lines.length <= 1 && f.buttons.length + f.links.length <= 1 && f.pictures === 1;
+  verdict('first-screen', ok, `first screen at 1440 by 900 holds ${f.headlines.length} headline(s), ${f.lines.length} line(s) of text, ${f.buttons.length} button(s), ${f.links.length} other link(s), ${f.pictures} picture(s) (target one of each, no extras)${f.lines.length > 1 ? list(f.lines, 3) : ''}${f.buttons.length + f.links.length > 1 ? list(f.buttons.concat(f.links), 4) : ''}`);
+});
+
+let edgeInfo = null;
+await safe('left-edge', async () => {
+  const e = edgeInfo = need(await ev(edges));
+  const refs = [e.logoLeft, e.h2Left].filter((v) => v !== null);
+  const off = e.h1Left !== null && refs.length > 0 && !refs.some((x) => Math.abs(x - e.h1Left) <= 2);
+  verdict('left-edge', !off && e.orphans.length === 0, `headline starts at ${e.h1Centred ? 'centre' : e.h1Left} px, logo at ${e.logoLeft}, section headings at ${e.h2Edges.join(', ') || 'none'}${e.orphans.length ? '; heading(s) on an edge nothing else shares' + list(e.orphans) : ''}`);
+  verdict('list-indent', e.indents.length === 0, `${e.indents.length} list(s) left at the browser's 40 px indent${list(e.indents)}`);
+});
+
+await safe('columns', async () => {
+  const c = need(await ev(columns));
+  verdict('columns-end-together', c.count === 0, `${c.count} pair(s) of side-by-side columns ending more than 48 px apart${list(c.worst, 4)}`);
+});
+
+await safe('dead-space', async () => {
+  const d = need(await ev(deadSpace));
+  verdict('dead-space', d.largestPx <= 320, `largest empty band down the page at 1440: ${d.largest.join(', ') || 'none'} (flagged over 320 px)`);
+  if (type !== 'dashboard') {
+    const tight = d.sections.filter((s) => (s.top !== null && s.top < T.pad - 4) || (s.bottom !== null && s.bottom < T.pad - 4));
+    verdict('section-padding', tight.length === 0, `${tight.length} of ${d.sections.length} section(s) with under ${T.pad} px from content to edge${list(tight.map((s) => `${s.where} top ${s.top ?? 'picture'} bottom ${s.bottom ?? 'picture'}`), 4)}`);
+  }
+});
+
+await safe('bar-blend', async () => {
+  const b = need(await ev(barBlend));
+  if (!b.bar) return add('bar-blend', 'info', 'no fixed bar or side rail found');
+  const bands = b.hits.filter((h) => h.band), plain = b.hits.filter((h) => !h.band && !h.lined);
+  add('bar-blend', bands.length ? 'FAIL' : plain.length ? 'warn' : 'pass', bands.length ? `fixed ${b.side ? 'rail' : 'bar'} shares its colour with a band it touches${list(bands.map((h) => h.where))}` : plain.length ? `fixed ${b.side ? 'rail' : 'bar'} matches the page background with no line or shadow to mark it${list(plain.map((h) => h.where))}` : `fixed ${b.side ? 'rail' : 'bar'} ${b.bar} stays distinct from what it touches`);
+});
+
+await safe('menu', async () => {
+  const missing = [], same = [], unlinked = new Set(), notes = [];
+  let phone = null;
+  for (const [w, h] of [[390, 844], [768, 1024], [1024, 900], [1440, 900]]) {
+    const m = need(await ev(menu, { width: w, height: h }));
+    if (w === 390) phone = m;
+    if (m.links.length < 2) missing.push(w);
+    if (m.sameLanding.length) same.push(`${w}: ${m.sameLanding.join(' ')}`);
+    m.unlinked.forEach((u) => unlinked.add(u));
+  }
+  verdict('menu-every-width', missing.length === 0, missing.length ? `no usable menu at ${missing.join(', ')} px` : 'a menu with links at 390, 768, 1024 and 1440 px');
+  verdict('menu-distinct', same.length === 0, same.length ? `menu links landing in the same place${list(same)}` : 'every menu link lands somewhere different');
+  verdict('menu-covers-sections', unlinked.size === 0, `${unlinked.size} main section(s) with no menu link${list([...unlinked], 5)}`);
+  if (phone && phone.button) {
+    if (phone.minLinkHeight < 44) notes.push(`links ${phone.minLinkHeight} px tall`);
+    if (phone.offWindow) notes.push(`${phone.offWindow} link(s) off the window`);
+    if (phone.escapeCloses === false) notes.push('Escape does not close it');
+    if (phone.leftOpen) notes.push(`stays open after ${phone.leftOpen.join(' ')}`);
+    if (!phone.topLink) notes.push('no link back to the top');
+    verdict('phone-menu', phone.opened && notes.length === 0, `phone menu "${phone.button}" ${phone.opened ? 'opens' : 'does not open'} with ${phone.links.length} link(s)${notes.length ? '; ' + notes.join('; ') : ', closes on a link and on Escape'}`);
+  } else if (phone) add('phone-menu', 'info', `no menu button at 390 px; ${phone.links.length} link(s) shown directly`);
+});
+
+let phoneProfile = null;
+await safe('phone', async () => {
+  const t = need(await ev(phoneTop, { width: 390, height: 844 }));
+  const n = need(await ev(phoneTop, { width: 320, height: 700 }));
+  verdict('phone-overflow', t.overflowX <= 0 && n.overflowX <= 0, `sideways scroll: ${Math.max(0, t.overflowX)} px at 390, ${Math.max(0, n.overflowX)} px at 320`);
+  if (t.pictureFirst) verdict('phone-top-strip', t.strip <= 8, `the opening picture starts ${t.strip} px below the bar at 390 px wide (a blank strip over 8 px is flagged)`);
+  else add('phone-top-strip', 'info', `text opens the page at 390 px wide, ${t.textStarts} px below the bar`);
+  const d = need(await ev(deadSpace, { width: 390, height: 844 }));
+  verdict('phone-dead-space', d.largestPx <= 220, `largest empty band down the page at 390: ${d.largest[0] || 'none'} (flagged over 220 px)`);
+  phoneProfile = need(await ev(PROFILE, { width: 390, height: 844 }));
+  add('phone-picture-share', 'info', `pictures cover ${Math.round(phoneProfile.mediaAreaShare * 100)}% of the page at 390 px wide, ${phoneProfile.wordsPerScreen} words per screen over ${phoneProfile.screens} screens (no target set)`);
+});
+
+await safe('rows', async () => {
+  const r = need(await ev(rows));
+  const still = need(await ev(rows, { reduced: true }));
+  if (!r.rows.length && !r.moving.length) return add('sideways-rows', 'info', 'no sideways row of images or marquee on the page');
+  const noKeys = r.rows.filter((x) => !x.keyboard).map((x) => x.where);
+  if (r.rows.length) verdict('sideways-rows', noKeys.length === 0, `${r.rows.length} sideways row(s) of images; ${noKeys.length} cannot be reached with the keyboard${list(noKeys)}`);
+  if (r.moving.length) verdict('marquee-reduced-motion', still.moving.length === 0, `${r.moving.length} moving row(s); ${still.moving.length} still moving under reduced motion`);
+});
+
+let pics = null;
+await safe('pictures', async () => {
+  pics = need(await ev(pictures));
+  verdict('broken-images', pics.broken === 0, `${pics.broken} of ${pics.images} image(s) failed to load`);
+  const other = pics.hosts.filter((h) => h !== 'local' && !ALLOWED_HOSTS.includes(h));
+  verdict('image-hosts', other.length === 0, `images come from ${pics.hosts.join(', ') || 'nowhere'}${other.length ? `; not on the allow-list: ${other.join(', ')}` : ''}`);
+  add('drawn-pictures', pics.drawn.length === 0 ? 'pass' : type === 'dashboard' ? 'info' : 'FAIL', `${pics.drawn.length} large drawn picture(s) in SVG or canvas${list(pics.drawn)}${type === 'dashboard' && pics.drawn.length ? ' (charts of data are allowed)' : ''}`);
+});
+
+await safe('words', async () => {
+  const w = need(await ev(words));
+  verdict('deny-lines', w.deny.length === 0, `${w.deny.length} line(s) that name one thing only to deny it${list(w.deny, 6)}`);
+  verdict('disclaimers', w.disclaimers.length === 0, `${w.disclaimers.length} label(s) or disclaimer(s) such as "example" or "placeholder"${list(w.disclaimers, 4)}`);
+});
+
+// Every photograph side by side, as it is graded on the page, for the by-eye check of the set.
+if (sheet && pics && pics.photos.length) await safe('sheet', async () => {
+  const seenSrc = new Set(); const photos = pics.photos.filter((ph) => !seenSrc.has(ph.src) && seenSrc.add(ph.src));
+  const tmp = join(dir, '_bar-sheet.html');
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  writeFileSync(tmp, `<!doctype html><meta charset="utf-8"><title>Photographs</title><style>body{margin:16px;background:#fff;display:flex;flex-wrap:wrap;gap:12px}img{height:260px;width:346px;object-fit:cover;display:block}</style>${photos.map((ph) => `<img src="${esc(ph.src)}" style="filter:${esc(ph.filter)}" alt="">`).join('')}`);
+  try {
+    const r = await call('browser_screenshot', { path: '_bar-sheet.html', width: 1440, height: 600, full_page: true, before: 'new Promise((r) => setTimeout(r, 3000))' });
+    const img = r.content.find((c) => c.type === 'image');
+    if (img) { mkdirSync(dirname(resolve(sheet)), { recursive: true }); writeFileSync(resolve(sheet), Buffer.from(img.data, 'base64')); }
+    add('photo-sheet', 'info', `${photos.length} photograph(s) written side by side to ${resolve(sheet)}`);
+  } finally { try { unlinkSync(tmp); } catch {} }
+});
+
+proc.stdin.end();
+
+// ---------------------------------------------------------------- what the build read
+if (transcript && existsSync(transcript)) {
+  const skills = new Set(), refs = new Set(), widths = new Set(); let searches = 0, asked = 0, res = null;
+  for (const line of readFileSync(transcript, 'utf8').split('\n')) {
+    let d; try { d = JSON.parse(line); } catch { continue; }
+    if (d.type === 'result') res = d;
+    if (d.type !== 'assistant') continue;
+    for (const c of d.message?.content || []) {
+      if (c.type !== 'tool_use') continue;
+      const i = c.input || {};
+      if (c.name === 'Skill') skills.add(String(i.skill || '').replace(/^designkit:/, ''));
+      const m = /skills[\\/]([\w-]+)[\\/](SKILL\.md|references[\\/]([\w.-]+))$/.exec(String(i.file_path || ''));
+      if (c.name === 'Read' && m) { if (m[3]) refs.add(`${m[1]}/${m[3]}`); else skills.add(m[1]); }
+      if (/browser_(screenshot|evaluate)$/.test(c.name) && !/^_|candidates/.test(String(i.path || ''))) widths.add(+i.width || 1280);
+      if (c.name === 'WebSearch') searches++;
+      if (c.name === 'AskUserQuestion') asked++;
+    }
+  }
+  const skillsDir = resolve(here, '..', 'plugins', 'designkit', 'skills');
+  const available = existsSync(skillsDir) ? readdirSync(skillsDir) : [];
+  const unread = [];
+  for (const s of skills) { const rd = join(skillsDir, s, 'references'); if (existsSync(rd)) for (const f of readdirSync(rd)) if (f.endsWith('.md') && f !== 'notices.md' && !refs.has(`${s}/${f}`)) unread.push(`${s}/${f}`); }
+  add('skills-opened', 'info', `${skills.size} of ${available.length} skills opened: ${[...skills].join(', ') || 'none'}; never opened: ${available.filter((s) => !skills.has(s)).join(', ') || 'none'}`);
+  add('references-read', 'info', `${refs.size} reference file(s) read: ${[...refs].join(', ') || 'none'}${unread.length ? `; not read, from the skills that were opened: ${unread.join(', ')}` : ''}`);
+  if (p && !p.error && p.photos > 0) verdict('read-imagery', refs.has('creative-direction/imagery.md'), `page has photographs; the build ${refs.has('creative-direction/imagery.md') ? 'read' : 'did not read'} creative-direction/imagery.md`);
+  const ws = [...widths].sort((a, b) => a - b);
+  verdict('looked-at-phone', ws.some((w) => w <= 430), `the build rendered its page at ${ws.join(', ') || 'no'} px wide (needs one at 430 or under)`);
+  verdict('looked-at-desktop', ws.some((w) => w >= 1280), `the build rendered its page at 1280 px or wider: ${ws.some((w) => w >= 1280) ? 'yes' : 'no'}`);
+  add('build', 'info', `${searches} web search(es), ${asked} question(s) to the user${res ? `, ${res.num_turns} turns, ${(res.duration_ms / 60000).toFixed(1)} min, $${(res.total_cost_usd || 0).toFixed(2)}` : ''}`);
+} else add('transcript', 'info', 'no transcript given, so what the build read is not reported');
+
+for (const e of [
+  'text over a photograph sits clear of the subject, at 1440 and at 390 px wide',
+  'every photograph looks like part of one set (use --sheet to see them side by side)',
+  'display text fills two thirds or more of a row it has to itself',
+  'a moving row pauses under the pointer and shows no jump where it loops',
+  'the page as a whole: not boring, cheap or templated',
+]) add('by-eye', 'eye', e);
+
+const fails = results.filter((r) => r.mark === 'FAIL').length, passes = results.filter((r) => r.mark === 'pass').length, warns = results.filter((r) => r.mark === 'warn').length;
+if (asJson) console.log(JSON.stringify({ run: basename(dir), page, type, passed: passes, failed: fails, warnings: warns, results }, null, 2));
+else {
+  for (const r of results) console.log(`${r.mark.padEnd(5)} ${r.id.padEnd(24)} ${r.detail}`);
+  console.log(`\n${passes} passed, ${fails} failed, ${warns} warning(s). ${basename(dir)}/${page}, judged as a ${type} page.`);
+}
+setTimeout(() => process.exit(0), 500);

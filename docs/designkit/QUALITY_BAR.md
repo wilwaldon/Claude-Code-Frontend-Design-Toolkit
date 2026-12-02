@@ -37,7 +37,7 @@ Same measurement on every page (`benchmarks/profile.mjs`; the expression in that
 | **Ours: operations screen, plugin** | 2.1 | 233 | 172 (33%), 95 thick | 0 | 0 | 700 | none |
 | **Ours: operations screen, baseline** | 1 to 1.8 | 316 to 1,181 | 141 to 496 (20 to 39%) | 0 | 0 | 700 | none |
 
-Note on the architect reference: its hairlines are drawn on pseudo-elements, which `profile.mjs` does not inspect, so the script reports 0 borders for it. The 25 was counted separately in the browser on 2026-12-01. The same gap would hide such borders on our own pages.
+Note on the architect reference: its hairlines are drawn on pseudo-elements, which `profile.mjs` does not inspect, so the script reports 0 borders for it. The 25 was counted separately in the browser on 2026-12-01. The same gap would hide such borders on our own pages, so `benchmarks/bar.mjs` counts borders and thin lines on pseudo-elements for every page it checks.
 
 Our architect page already matches this reference on every number in the table. The differences are ones the table does not measure: the reference opens with text over a full-window picture, where ours puts the headline above a pair of photographs; its pictures share one look, where ours were picked one by one and differ in light and colour; its type is smaller and its palette has no colour; and it has ten differently built sections, three of them operated by the visitor, where ours has six. The owner approved carrying the first three into the skills on 2026-12-01 (0.4.9): text over a full-window photograph for subjects people look at, photographs chosen as one set, and a quieter headline with neutrals and one small accent where photographs carry the page. The range of sections was not carried over.
 
@@ -93,6 +93,8 @@ Measured on every benchmark run. Marketing means agency, studio, SaaS and store 
 How borders are counted, since 2026-12-01: a side counts only if it is visible (it has a style, a width and a colour that is not transparent). Round markers of 16 px or less are not borders. A one-sided underline on a link, button or tab is an indicator: it is reported separately and may be 2 px or thicker, as may a focus ring. Border counts in the measured-profile table above were taken before this change and include transparent borders.
 
 These are floors for looking designed, taken from the references. Meeting them does not make a page good. The owner's eye is the final test.
+
+`node benchmarks/bar.mjs <run-dir>` checks a built page against this table and prints one pass or fail line per row, so that a fault the owner has already named is caught before the owner sees it again. Four rows stay with the eye and are printed as such: text over a photograph clear of its subject, photographs as one set, display text filling its row, and a moving row's behaviour under a pointer. TESTING.md lists what each check measures and its limits.
 
 ## The imagery problem
 

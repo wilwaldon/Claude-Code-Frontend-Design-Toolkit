@@ -1,0 +1,45 @@
+# Quality-bar checks on the one-page builds, 2026-12-01
+
+First run of `benchmarks/bar.mjs`. Six pages, all built by Fable 5.1 with the plugin and Unsplash placeholders, one build each. The purpose was to see whether the checks report the faults already found by eye, and what else they find.
+
+| Page | Plugin | Passed | Failed | What failed |
+|---|---|---|---|---|
+| T08 plumber, first build | 0.4.8 | 27 | 7 | words per screen 113; pictures 25%; two buttons on the first screen; four column pairs ending apart (worst 135 px); one section padded 64 px; phone menu links 31 px tall; opening picture 64 px below the bar on a phone |
+| T08 plumber, rebuilt | 0.4.11 | 28 | 5 | borders on 3.3% of elements; words per screen 106; pictures 15%; opening columns end 172 px apart; opening section 54 px from content to its lower edge |
+| T09 architect, first build | 0.4.8 | 27 | 5 | two pictures and two actions on the first screen; one heading on an edge nothing else shares; one column pair 53 px apart; opening section; phone menu links 36 px tall. Warning: two typeface families |
+| T09 architect, rebuilt, as built | 0.4.9 | 29 | 5 | two lines of text on the first screen; headline at 416 px against a page edge of 58; seven column pairs ending apart (worst 423 px); Escape does not close the phone menu; "a conversation, not a pitch" |
+| T09 architect, rebuilt, after hand fixes | 0.4.9 | 32 | 2 | the seven column pairs; Escape does not close the phone menu |
+| T10 tailor | 0.4.11 | 31 | 3 | pictures 26%; booking columns end 288 px apart; opening picture 64 px below the bar on a phone |
+
+## Known faults, and whether the checks reported them
+
+| Fault found by eye | Reported |
+|---|---|
+| Architect rebuild: headline block centred at 416 px instead of the page's left edge | Yes, `left-edge` |
+| Architect rebuild: "The first visit is a conversation, not a pitch." | Yes, `deny-lines`, and as a second line of text in `first-screen` |
+| Plumber rebuild: too many words per screen, too few pictures | Yes |
+| Tailor: blank strip between the bar and the photograph on a phone | Yes, `phone-top-strip` |
+| Tailor: pictures just under target | Yes |
+| Architect rebuild: headline over the building's wall on a phone | No. Left to the eye |
+
+## Faults nobody had noticed
+
+- **Columns ending apart on every page.** The tailor's booking section leaves a 288 px hole under the address beside the form. The architect's four project rows each leave 350 to 420 px of blank under a short text column beside a tall photograph. The skill's rule ("Columns end together") is in `creative-direction/SKILL.md` and was loaded in every build.
+- **The architect page's phone menu does not close on Escape.** The page has no key handler at all.
+- **Phone menu links under 44 px tall on both 0.4.8 pages** (31 and 36 px). Both 0.4.11 pages pass.
+
+## What the builds read
+
+| Page | Skills opened, of 13 | Reference files read |
+|---|---|---|
+| T08 0.4.8 | designkit, creative-direction, typography, color | workflow, imagery, section-effects |
+| T08 0.4.11 | designkit, creative-direction | workflow, imagery |
+| T09 0.4.8 | designkit, creative-direction | workflow, imagery, section-effects |
+| T09 0.4.9 | designkit, creative-direction | workflow, imagery, section-effects |
+| T10 0.4.11 | designkit, creative-direction | workflow, imagery, section-effects |
+
+Four of five builds opened two skills. None opened ux, layout, responsive, accessibility or visual-qa. Rules that live only in those skills did not reach these builds: the 44 px touch target (accessibility and responsive) and closing a menu on Escape (reference files of accessibility, components and responsive). The rule that a menu reaches every section is in creative-direction, which every build opened, and every page passes it. Every build read `imagery.md`, and every build rendered its own page at phone and desktop widths. No build asked the user a question, which is expected in a run with nobody to ask.
+
+## Limits
+
+One build per page, so nothing here says how much a number moves between builds. The column threshold (48 px) and the empty-band thresholds were chosen from these six pages. Of the column flags, the tailor's booking section and the architect's project rows were confirmed by looking at screenshots; the others were not looked at.

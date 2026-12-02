@@ -107,6 +107,8 @@ Location: `benchmarks/`.
 | `checks.mjs` | Static checks on generated output: about thirty objective signals |
 | `results/TEMPLATE.md` | Record format for a run |
 | `score.mjs` | Renders run output headlessly and measures it: overflow, contrast, targets, third-party requests, and each planted defect for B05 and B10 |
+| `profile.mjs` | Design profile of a rendered page: density, type, borders, picture share, spacing. The same numbers are taken from the reference sites |
+| `bar.mjs` | One pass or fail line per target in QUALITY_BAR.md for a rendered page, plus which skills and reference files the build opened |
 | `tools/browser-mcp.mjs` | Local screenshot and measurement tool given to both conditions during runs. Not part of the plugin. |
 
 ### Running it
@@ -134,6 +136,34 @@ Document basics (language, title, viewport, zoom), structure (single h1, heading
 These are regex heuristics over source text. They are not a browser, not an accessibility audit and not a performance measurement. They give a cheap, repeatable signal for comparing two conditions.
 
 Self-test: the checker is run against the seeds in CI. The seeds with planted defects must fail specific checks, which guards against the checker silently passing everything.
+
+### The quality-bar checks
+
+`benchmarks/bar.mjs` renders one built page and reports against the owner's targets in QUALITY_BAR.md. Each check began as something the owner pointed at on a page, so a fault the owner has already named is caught before the owner sees it again. `scripts/benchmark-run.sh` runs it at the end of every type, site and landing brief and writes `<run>.bar.txt` and `<run>.photos.jpg` beside the transcript. Set `BAR=0` to skip it.
+
+```text
+node benchmarks/bar.mjs <run-dir> [html-file] [--type marketing|dashboard|news] [--transcript <run>.transcript.jsonl] [--sheet photos.jpg] [--json]
+```
+
+What it measures, at 1440 by 900 unless stated:
+
+- **Profile targets.** Eyebrows, share of elements with a border, words per screen, picture share, typeface families, headline weight, words and lines (at 1024, 1440 and 1920), images taller than their limit.
+- **Borders.** Elements outlined on all four sides other than form inputs, and borders or drawn lines 2 px or thicker. Borders and thin lines drawn on `::before` and `::after` are counted, which `profile.mjs` does not do.
+- **First screen.** One headline, one line of text, one action and one picture, with nothing else beside them.
+- **Left edge.** The headline against the logo and the section headings, any heading on an edge nothing else on the page shares, and lists left at the browser's 40 px indent.
+- **Columns.** Pairs of side-by-side columns whose content ends more than 48 px apart. Rows of three or more are treated as cards and skipped. Columns that stay fixed while the other scrolls are skipped.
+- **Space.** The largest empty band down the page, flagged over 320 px (220 px at 390 wide), and the distance from each section's first and last content to its edge. A full-width picture may touch the edge.
+- **Fixed bar or rail.** Whether it shares its colour with a band it touches at any scroll position.
+- **Menu.** A menu with links at 390, 768, 1024 and 1440 px, every link landing somewhere different, every main section reached. At 390 px: the button opens it, links are 44 px tall or more and inside the window, it closes on a link and on Escape, and there is a link to the top.
+- **Phone.** Sideways scroll at 390 and 320 px, text covered by another element, a blank strip between the bar and an opening picture, and picture share and words per screen at 390 px. The last two are reported without a target because none has been set.
+- **Sideways rows.** Rows of images that scroll sideways can be reached with the keyboard, and moving rows stop under reduced motion.
+- **Pictures.** Broken images, image hosts outside the allow-list, large drawn pictures in SVG or canvas.
+- **Words.** Lines that name one thing only to deny it, and labels such as "example" or "placeholder". Text inside closed panels is included.
+- **The build**, when a transcript is given. Which skills were opened, which reference files were read and which were not, whether `imagery.md` was read when the page has photographs, and whether the build looked at its own page at phone and desktop widths.
+
+What it does not measure is printed at the end of every report as lines marked `eye`: whether text over a photograph sits clear of the subject, whether the photographs look like one set (`--sheet` puts them side by side to make this quick), whether display text fills its row, how a moving row behaves under a pointer, and whether the page is any good.
+
+Limits. A pass means the page clears a floor. The word searches match shapes of sentence and can flag an innocent line, so read the sample printed with the failure. The column and space checks use thresholds chosen on 2026-12-01 from six pages; they are not targets the owner set. The checks have been run against six one-page builds (`benchmarks/results/2026-12-01-bar-checks-one-page.md`), where they reported every fault already found by eye on those pages. They have not been run on the dashboard, news or multi-page builds.
 
 ### Status
 
