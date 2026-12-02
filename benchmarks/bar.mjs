@@ -196,7 +196,9 @@ function columns() {
       // The opening may set a headline block centred beside a taller photograph.
       if (Math.min(a.top, b.top) + scrollY < innerHeight * 0.5) continue;
       if (Math.max(a.height, b.height) < 240 || Math.min(a.width, b.width) < innerWidth * 0.2 || Math.min(a.right, b.right) > Math.max(a.left, b.left) + 4) continue;
-      if (kids.some((k) => pinned(k) || [...k.querySelectorAll('*')].some((d) => getComputedStyle(d).position === 'sticky'))) continue;
+      // A column that stays pinned beside a longer one fills the hole as the page scrolls, but only
+      // when the longer column is taller than the window. In a row that fits one window it does nothing.
+      if (Math.max(a.height, b.height) > innerHeight && kids.some((k) => pinned(k) || [...k.querySelectorAll('*')].some((d) => getComputedStyle(d).position === 'sticky'))) continue;
       const ends = kids.map(end);
       if (ends.some((v) => v === null)) continue;
       const diff = Math.round(Math.abs(ends[0] - ends[1]));

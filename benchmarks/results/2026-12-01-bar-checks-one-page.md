@@ -88,3 +88,27 @@ Both builds restacked: photographs sit in rows of their own with the text under 
 What still fails. Tailor: picture share, and the opening photograph ran from the menu bar to the next section in one column with no space above or below. The owner flagged that on 2026-12-02: a picture touches the top and bottom of its section only when it runs the full width of the container, and a vertical picture in one column keeps space above and below. That is the rule in 0.4.15 and the checker now fails it. The copy on the links page was fixed by hand. Architect: its opening photograph does keep space above and below, 58 px against the 100 px floor; borders are at 3.4%; one empty band of 336 px at desktop and one of 232 px on a phone are just over the thresholds.
 
 All four builds on 0.4.12 and 0.4.14 chose a headline beside a photograph. None chose the full-window opening, including the two built after 0.4.14 offered both as equal. Four builds is too few to say the option is never taken.
+
+## Rebuilds on 0.4.15
+
+0.4.15 added one rule: a picture touches the top or bottom of its section only when it runs the full width of the container or the window, and a picture in one column keeps the section's padding above and below it. Both pages were rebuilt once, Fable 5.1, on 2026-12-02.
+
+| | Tailor 0.4.14 | Tailor 0.4.15 | Architect 0.4.14 | Architect 0.4.15 |
+|---|---|---|---|---|
+| Opening | headline beside a photograph that touched the section's top and bottom | headline beside a photograph with space above and below | headline beside a photograph, 58 px above and below | one photograph filling the window, text over it |
+| Words per screen (target under 90) | 81 | 67 | 57 | 63 |
+| Pictures' share of the page (target 30%) | 22% | 29% | 32% | 60% |
+| Photographs | 3 | 7 | 7 | 9 |
+| Column pairs ending apart, below the opening | 0 | 1 | 0 | 0 |
+| Borders other than row lines (target under 3%) | 0.0% | 3.6% | 3.4% | 0.8% |
+| Row lines in tables and lists | 13 | 13 | 0 | 3 |
+| Checks passed, failed | 31, 2 | 31, 3 | 30, 4 | 33, 0 |
+| Build | 14.3 min, $6.00 | 16.7 min, $6.31 | 19.4 min, $7.46 | 15.0 min, $7.01 |
+
+The picture-edge rule was followed. The tailor's opening photograph sits in its column with 120 px above and below. The architect build is the first of six since 0.4.12 to choose the full-window photograph, where the rule does not apply; on a phone it stacks the photograph above the text on a solid band.
+
+Architect: no failures, two warnings (two typefaces; three row lines bring borders to 3.0%). By eye, the headline crosses the lower edge of the glass room and the two figures at the left of the opening photograph, and the eight photographs do not read as one shoot: a snapshot with people in it, a dark graded brick wall, a building site and a sheet of drawings sit beside the interiors. The checker leaves both to the eye.
+
+Tailor: picture share is 29% against 30%. Borders are at 3.6% from dashed lines over the three numbered steps and the columns of the address block. The photograph beside the price list ends 218 px above it. The build pinned that photograph with `position: sticky`, which the checker used to skip; the row is shorter than the window, so pinning fills nothing, and the checker now skips a pinned column only when the longer column is taller than the window. As built and checked at build time the page had 32 passed, 2 failed. By eye, the booking form's garment field is stretched taller than the date field beside it and sits lower under its label.
+
+One build per version: the differences between 0.4.14 and 0.4.15 other than the opening picture's spacing are as likely to be chance as cause.
