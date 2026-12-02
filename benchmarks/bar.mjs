@@ -212,6 +212,28 @@ function columns() {
   return { count: keep.length, worst: keep.sort((x, y) => y.apart - x.apart).slice(0, 4).map((o) => o.where + ' ' + o.apart + 'px at y=' + o.y) };
 }
 
+// House choices added on 2026-12-02 from the property reference: one corner radius, wide content,
+// section headings that are phrases. Reported as warnings: the limits are ours, not the owner's.
+function house() {
+  const corner = (e) => { const r = e.getBoundingClientRect(); const v = parseFloat(getComputedStyle(e).borderTopLeftRadius) || 0; if (v >= Math.min(r.width, r.height) / 2 - 1 && v > 0) return Math.abs(r.width - r.height) < 4 ? null : 'pill'; return Math.round(v) + 'px'; };
+  const filled = (e) => rgba(getComputedStyle(e).backgroundColor)[3] > 0.5;
+  const big = [...document.querySelectorAll('main *, body > section *')].filter(vis).filter((e) => !e.closest('nav,header,footer'));
+  const groups = {
+    pictures: big.filter((e) => e.matches('img,video') && e.getBoundingClientRect().width >= 150 && e.getBoundingClientRect().width < innerWidth * 0.98),
+    buttons: [...document.querySelectorAll('button, a')].filter(vis).filter((e) => filled(e) && e.getBoundingClientRect().height >= 32 && e.getBoundingClientRect().width >= 80),
+    fields: big.filter((e) => e.matches('input:not([type=checkbox]):not([type=radio]),select,textarea')),
+    cards: big.filter((e) => { const r = e.getBoundingClientRect(); return !e.matches('img,video,input,select,textarea,button,a') && filled(e) && r.width >= 200 && r.width < innerWidth * 0.98 && r.height >= 120 && parseFloat(getComputedStyle(e).borderTopLeftRadius) > 0; }),
+  };
+  const used = {};
+  for (const [g, els] of Object.entries(groups)) for (const e of els) { const c = corner(e); if (c === null) continue; (used[c] = used[c] || new Set()).add(g); }
+  const h2 = [...document.querySelectorAll('main h2, body > section h2')].filter(vis).map((h) => h.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  // Colour that is not a photograph's: a fill or a text colour with clear chroma.
+  const chroma = (c) => (c[3] > 0.5 ? Math.max(c[0], c[1], c[2]) - Math.min(c[0], c[1], c[2]) : 0);
+  const coloured = [...document.querySelectorAll('body *')].filter(vis).filter((e) => { if (e.matches('img,video,picture,svg,canvas')) return false; const cs = getComputedStyle(e); const r = e.getBoundingClientRect(); return (chroma(rgba(cs.backgroundColor)) >= 60 && r.width * r.height >= 400) || (own(e).length > 1 && chroma(rgba(cs.color)) >= 60); });
+  const first = coloured.filter((e) => e.getBoundingClientRect().top + scrollY < innerHeight).length;
+  return { colour: { all: coloured.length, first, sample: coloured.slice(0, 3).map(name) }, corners: Object.entries(used).map(([c, g]) => c + ' on ' + [...g].join(', ')), h2: h2.map((t) => ({ text: t.slice(0, 40), words: t.split(' ').length })) };
+}
+
 function deadSpace() {
   const H = document.documentElement.scrollHeight;
   const spans = contentRects(document.body, pinned).map((r) => [r.top + scrollY, r.bottom + scrollY]).filter((s) => s[1] > 0 && s[0] < H).sort((a, b) => a[0] - b[0]);
@@ -412,6 +434,15 @@ await safe('left-edge', async () => {
   const off = e.h1Left !== null && refs.length > 0 && !refs.some((x) => Math.abs(x - e.h1Left) <= 2);
   verdict('left-edge', !off && e.orphans.length === 0, `headline starts at ${e.h1Centred ? 'centre' : e.h1Left} px, logo at ${e.logoLeft}, section headings at ${e.h2Edges.join(', ') || 'none'}${e.orphans.length ? '; heading(s) on an edge nothing else shares' + list(e.orphans) : ''}`);
   verdict('list-indent', e.indents.length === 0, `${e.indents.length} list(s) left at the browser's 40 px indent${list(e.indents)}`);
+});
+
+if (type === 'marketing') await safe('house', async () => {
+  const h = need(await ev(house));
+  add('one-corner', h.corners.length <= 1 ? 'pass' : 'warn', `${h.corners.length} corner radius value(s) on pictures, cards, buttons and fields${list(h.corners, 6)} (the skill asks for one)`);
+  add('has-colour', h.colour.all === 0 ? 'warn' : 'pass', h.colour.all === 0 ? 'no coloured fill or text anywhere on the page, photographs aside (the skill asks for an accent unless the user asked for none)' : `${h.colour.all} element(s) carry the accent colour, ${h.colour.first} of them on the first screen${list(h.colour.sample)}`);
+  const short = h.h2.filter((x) => x.words < 4);
+  if (h.h2.length) add('section-headings', short.length === 0 ? 'pass' : 'warn', `${short.length} of ${h.h2.length} section heading(s) under four words${list(short.map((x) => '"' + x.text + '"'), 6)} (the skill asks for a phrase of about five to twelve)`);
+  if (edgeInfo) { const m = [edgeInfo.logoLeft, edgeInfo.h2Left].filter((v) => v !== null); if (m.length) { const side = Math.min(...m); add('wide-content', side <= 64 ? 'pass' : 'warn', `content starts ${side} px from the window's edge at 1440 px wide (the skill asks for 32 to 64)`); } }
 });
 
 await safe('columns', async () => {

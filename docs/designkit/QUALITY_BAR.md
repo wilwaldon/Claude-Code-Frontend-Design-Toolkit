@@ -45,7 +45,16 @@ Our architect page already matches this reference on every number in the table. 
 
 Notes on the property reference, measured on 2026-12-02. Type: the headline is 80 px at weight 500 with a line height of 1.0; section headings are 48 px at weight 400; card titles are 24 px; body text is 16 to 18 px in grey; everything is tracked at -0.04 em. Section headings are whole sentences set in two lines across about half the page, where ours are one or two words. Sections have 80 px above and below and 64 px between a heading and its content. Content runs to within 32 px of the window's edges at 1440 wide, where our pages keep 112 to 144 px. Its sections: a statement with three large numbers; three listing cards with facts as small chips; three pictures with a name and an arrow; rows of services that open, with a thumbnail; a large photograph beside four numbered cards; a rating beside a photograph and a moving column of reviews; questions that open beside a small contact card; three journal cards; a form in a white card over a second full-window photograph; a footer with the name set very large.
 
-Against our targets it passes words per screen, picture share, borders, headline weight and section padding as that reference measures it (80 px, under our 100 px floor). Two things in it are ones the owner has ruled out on our pages: a small label with a marker sits above every section heading, in capitalised 14 px text, and its opening text is centred where our rule starts text on the page's left edge. Our eyebrow check looks for uppercase labels and would not report this one. The targets stand until the owner says the reference changes them. Nothing from this reference has been carried into the skills.
+Against our targets it passes words per screen, picture share, borders, headline weight and section padding as that reference measures it (80 px, under our 100 px floor). Two things in it are ones the owner has ruled out on our pages: a small label with a marker sits above every section heading, in capitalised 14 px text, and its opening text is centred where our rule starts text on the page's left edge. Our eyebrow check looks for uppercase labels and would not report this one. The targets stand until the owner says the reference changes them.
+
+On 2026-12-02 the owner asked for four things from this reference to go into the skills (0.4.17), and added a condition on the first:
+
+- **Colour.** The reference has no colour. The owner's condition: "make sure we have color - if none is provided." So the rule is the opposite of the reference's: when the brief and the project give no colours, the build picks an accent, and a page with no colour at all is built only when the user asks for it or the brand's own colours are neutral. What is taken from the reference is the neutral ground around the accent: a pale page, white surfaces, one or two near-black bands.
+- **Section headings that say something.** A phrase or short sentence of about five to twelve words, at 36 to 48 px and regular weight, with the one-word label left to the menu. It runs to about two thirds of the row, which is wider than the reference's half, to agree with the owner's earlier rule that a row is filled.
+- **One corner.** One radius on every picture, card, button and field, with one smaller value for chips.
+- **Wide content.** A container up to about 1440 px with 32 to 64 px to the window's edges, and a 2:1 or wider crop for a photograph in a row of its own so it stays within the image height limit.
+
+The word counts, sizes and widths in these four rules are our reading of the reference, not figures the owner gave. `bar.mjs` reports each as a warning, never a failure.
 
 ## What separates them from our output
 
@@ -72,6 +81,10 @@ Measured on every benchmark run. Marketing means agency, studio, SaaS and store 
 | Measure | Marketing | Dashboard | News |
 |---|---|---|---|
 | Eyebrows | 0 | 0 | category labels allowed |
+| An accent colour on the page when the brief gives none (owner, 2026-12-02) | present | present | present |
+| Corner radius values on pictures, cards, buttons and fields | 1 | 1 | 1 |
+| Section headings | a phrase of about 5 to 12 words | short labels | short labels |
+| Content to window edge at 1440 px | 32 to 64 px | n/a | n/a |
 | Elements with a visible border. The outlines of form fields do not count (owner, 2026-12-02) | under 3% | under 3% | hairline dividers only |
 | Boxes (a border on all four sides), other than form inputs | 0 | 0 | 0 |
 | Boxes or dividers 2 px or thicker | 0 | 0 | 0 |
