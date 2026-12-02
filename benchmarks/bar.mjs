@@ -111,13 +111,15 @@ function borders() {
   const boxes = [], thick = [], pseudoBorders = [], pseudoLines = [];
   // A line under each row of a table or list is one line to the eye, however many cells carry it,
   // and the skills allow it. Row lines are counted once per row and apart from other borders.
-  let other = 0; const rowLines = new Set();
+  let other = 0, fields = 0; const rowLines = new Set();
   for (const e of all) {
     const r = e.getBoundingClientRect();
     const w = sides(getComputedStyle(e)); const n = w.filter((x) => x > 0).length;
     const marker = r.width <= 16 && r.height <= 16;
     const indicator = n === 1 && e.matches('a,button,[role=tab],summary');
-    if (n && !marker) { if (e.matches('td,th,tr,li,dt,dd') && w[1] === 0 && w[3] === 0 && Math.max(...w) < 2) rowLines.add(e.closest('tr') || e); else other++; }
+    // A form field's own outline is how the field is seen and is left out of the share (owner, 2026-12-02).
+    if (n && !marker && e.matches('input,select,textarea')) fields++;
+    else if (n && !marker) { if (e.matches('td,th,tr,li,dt,dd') && w[1] === 0 && w[3] === 0 && Math.max(...w) < 2) rowLines.add(e.closest('tr') || e); else other++; }
     if (n === 4 && !marker && !e.matches('input,select,textarea')) boxes.push(name(e));
     if (n && !marker && !indicator && Math.max(...w) >= 2) thick.push(name(e) + ' ' + Math.max(...w) + 'px');
     for (const p of ['::before', '::after']) {
@@ -129,7 +131,7 @@ function borders() {
     }
   }
   const uniq = (a) => [...new Set(a)];
-  return { elements: all.length, other, rowLines: rowLines.size, boxes: boxes.length, boxNames: uniq(boxes).slice(0, 8), thick: thick.length, thickNames: uniq(thick).slice(0, 8), pseudoBorders: pseudoBorders.length, pseudoLines: pseudoLines.length, pseudoNames: uniq(pseudoBorders.concat(pseudoLines)).slice(0, 6) };
+  return { elements: all.length, other, fields, rowLines: rowLines.size, boxes: boxes.length, boxNames: uniq(boxes).slice(0, 8), thick: thick.length, thickNames: uniq(thick).slice(0, 8), pseudoBorders: pseudoBorders.length, pseudoLines: pseudoLines.length, pseudoNames: uniq(pseudoBorders.concat(pseudoLines)).slice(0, 6) };
 }
 
 function firstScreen() {
@@ -379,7 +381,7 @@ await safe('borders', async () => {
   const b = need(await ev(borders));
   if (T.share !== null) {
     const share = b.other / b.elements, withRows = (b.other + b.rowLines) / b.elements;
-    add('border-share', share >= T.share ? 'FAIL' : withRows >= T.share ? 'warn' : 'pass', `${(share * 100).toFixed(1)}% of elements carry a visible border (target under ${T.share * 100}%)${b.rowLines ? `; ${b.rowLines} row line(s) in tables and lists, which the skills allow, bring it to ${(withRows * 100).toFixed(1)}%` : ''}`);
+    add('border-share', share >= T.share ? 'FAIL' : withRows >= T.share ? 'warn' : 'pass', `${(share * 100).toFixed(1)}% of elements carry a visible border (target under ${T.share * 100}%)${b.rowLines ? `; ${b.rowLines} row line(s) in tables and lists, which the skills allow, bring it to ${(withRows * 100).toFixed(1)}%` : ''}${b.fields ? `; ${b.fields} form field outline(s) left out` : ''}`);
   }
   verdict('boxes', b.boxes === 0, `${b.boxes} element(s) outlined on all four sides, form inputs left out${list(b.boxNames, 5)}`);
   verdict('thick-borders', b.thick === 0, `${b.thick} border(s) or drawn line(s) 2 px or thicker, pseudo-elements included${list(b.thickNames, 5)}`);

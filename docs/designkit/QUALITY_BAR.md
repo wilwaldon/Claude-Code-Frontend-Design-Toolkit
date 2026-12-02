@@ -66,7 +66,7 @@ Measured on every benchmark run. Marketing means agency, studio, SaaS and store 
 | Measure | Marketing | Dashboard | News |
 |---|---|---|---|
 | Eyebrows | 0 | 0 | category labels allowed |
-| Elements with a visible border | under 3% | under 3% | hairline dividers only |
+| Elements with a visible border. The outlines of form fields do not count (owner, 2026-12-02) | under 3% | under 3% | hairline dividers only |
 | Boxes (a border on all four sides), other than form inputs | 0 | 0 | 0 |
 | Boxes or dividers 2 px or thicker | 0 | 0 | 0 |
 | Words per screen | under 90 | under 120 | under 250 |

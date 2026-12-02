@@ -139,3 +139,5 @@ The one failure is borders at 3.1%: five bordered elements of 160, which matches
 By eye: the three steps under "How it works" are numbered 01, 02, 03 in the accent colour, the pattern the owner has called templated before. The second paragraph under "What it costs" starts one line lower than the first. The five photographs are close in subject and differ in light: a cool daylight opening, a warm lamp over the sewing machine, and a bright studio portrait.
 
 One build. Whether the new rule or chance removed the pinned column cannot be told from it.
+
+On 2026-12-02 the owner decided that form field outlines do not count against the border target. The checker now leaves them out and says how many it left out. Rechecked: tailor 0.4.16 has 32 passed, 0 failed, 2 warnings (two typefaces; eight row lines); tailor 0.4.15 has 31 passed, 2 failed (picture share, the uneven pair); architect 0.4.15 is unchanged at 33 passed, 0 failed. Border figures in the tables above were measured before this change.

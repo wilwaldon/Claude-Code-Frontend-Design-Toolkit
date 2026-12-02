@@ -148,7 +148,7 @@ node benchmarks/bar.mjs <run-dir> [html-file] [--type marketing|dashboard|news] 
 What it measures, at 1440 by 900 unless stated:
 
 - **Profile targets.** Eyebrows, share of elements with a border, words per screen, picture share, typeface families, headline weight, words and lines (at 1024, 1440 and 1920), images taller than their limit.
-- **Borders.** Elements outlined on all four sides other than form inputs, and borders or drawn lines 2 px or thicker. Borders and thin lines drawn on `::before` and `::after` are counted, which `profile.mjs` does not do.
+- **Borders.** The share of elements that carry a visible border. Form field outlines are left out of the share, by the owner's decision on 2026-12-02, and lines under table and list rows are counted once per row and reported apart. Also elements outlined on all four sides other than form inputs, and borders or drawn lines 2 px or thicker. Borders and thin lines drawn on `::before` and `::after` are counted, which `profile.mjs` does not do.
 - **First screen.** One headline, one line of text, one action and one picture, with nothing else beside them.
 - **Left edge.** The headline against the logo and the section headings, any heading on an edge nothing else on the page shares, and lists left at the browser's 40 px indent.
 - **Columns.** Pairs of side-by-side columns whose content ends more than 48 px apart. The opening row is skipped, because a headline block may sit centred beside a taller photograph. Rows of three or more are treated as cards and skipped. A column that stays pinned while the other scrolls is skipped only when the longer column is taller than the window: in a row that fits one window, pinning fills nothing.
