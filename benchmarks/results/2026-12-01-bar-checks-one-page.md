@@ -78,7 +78,7 @@ With one build per version this does not show that 0.4.12 caused the losses. Wor
 | Borders other than row lines (target under 3%) | 0.0% | 0.0% | 2.4% | 3.4% |
 | Row lines in tables and lists | 15 | 13 | 44 | 0 |
 | Opening | headline beside a photograph | headline beside a photograph | headline beside a photograph | headline beside a photograph |
-| Checks passed, failed | 29, 4 | 31, 2 | 31, 3 | 30, 4 |
+| Checks passed, failed | 29, 4 | 31, 2 | 30, 4 | 30, 4 |
 | Build | 10.9 min, $5.33 | 14.3 min, $6.00 | 19.3 min, $8.27 | 19.4 min, $7.46 |
 
 The 0.4.12 columns were rechecked with the current checker, so their pass and fail counts differ from the table above.
