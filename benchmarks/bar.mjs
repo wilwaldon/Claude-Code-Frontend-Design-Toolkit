@@ -231,7 +231,10 @@ function phoneTop() {
   const text = contentRects(document.body, (e) => inHeader(e) || e.matches('img,video,picture,svg,canvas')).filter((r) => r.bottom > 0);
   const firstPic = pics.length ? Math.min(...pics.map((r) => r.top)) : null, firstText = text.length ? Math.min(...text.map((r) => r.top)) : null;
   const pictureFirst = firstPic !== null && (firstText === null || firstPic < firstText);
-  return { headerBottom: Math.round(hb), pictureFirst, strip: pictureFirst ? Math.round(firstPic - hb) : null, textStarts: firstText === null ? null : Math.round(firstText - hb), overflowX: document.documentElement.scrollWidth - innerWidth };
+  // Buttons, form fields and links drawn as buttons, as a thumb meets them.
+  const taps = [...document.querySelectorAll('button,select,textarea,input,a')].filter((e) => vis(e) && !e.matches('input[type=checkbox],input[type=radio],input[type=hidden],input[type=range]') && (e.matches('button,select,textarea,input') || rgba(getComputedStyle(e).backgroundColor)[3] > 0.1));
+  const small = taps.filter((e) => e.getBoundingClientRect().height < 43.5).map((e) => name(e) + ' ' + Math.round(e.getBoundingClientRect().height) + 'px');
+  return { taps: taps.length, small: small.length, smallNames: [...new Set(small)].slice(0, 5), headerBottom: Math.round(hb), pictureFirst, strip: pictureFirst ? Math.round(firstPic - hb) : null, textStarts: firstText === null ? null : Math.round(firstText - hb), overflowX: document.documentElement.scrollWidth - innerWidth };
 }
 
 async function menu() {
@@ -449,6 +452,7 @@ await safe('phone', async () => {
   verdict('phone-overflow', t.overflowX <= 0 && n.overflowX <= 0, `sideways scroll: ${Math.max(0, t.overflowX)} px at 390, ${Math.max(0, n.overflowX)} px at 320`);
   if (t.pictureFirst) verdict('phone-top-strip', t.strip <= 8, `the opening picture starts ${t.strip} px below the bar at 390 px wide (a blank strip over 8 px is flagged)`);
   else add('phone-top-strip', 'info', `text opens the page at 390 px wide, ${t.textStarts} px below the bar`);
+  verdict('phone-tap-size', t.small === 0, `${t.small} of ${t.taps} button(s) and form field(s) under 44 px tall at 390 px wide${list(t.smallNames, 5)}`);
   const d = need(await ev(deadSpace, { width: 390, height: 844 }));
   verdict('phone-dead-space', d.largestPx <= 220, `largest empty band down the page at 390: ${d.largest[0] || 'none'} (flagged over 220 px)`);
   phoneProfile = need(await ev(PROFILE, { width: 390, height: 844 }));

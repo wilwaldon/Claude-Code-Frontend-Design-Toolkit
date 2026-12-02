@@ -79,9 +79,9 @@ A direction never overrides a floor. A bold concept still has readable text, vis
 These hold for every task at every scale. Meeting them is the minimum, not the goal: a page that passes every floor and serves the main task poorly has failed.
 
 - Text contrast meets WCAG 2.2 AA: 4.5:1 for body text, 3:1 for large text and for the boundaries of controls.
-- Everything interactive is reachable and operable by keyboard, with a visible focus indicator.
+- Everything interactive is reachable and operable by keyboard, with a visible focus indicator. Anything that opens over the page, such as a menu, dialog or popover, closes on Escape and returns focus to the control that opened it.
 - Nothing overflows at 320 CSS pixels wide, and nothing covers text at any width. Check 320, 768, 1024, 1366 and 1440. No horizontal page scroll.
-- Every interactive target is at least 24 by 24 CSS pixels, including text links in navigation and controls inside table rows. Pad small ones.
+- Every interactive target is at least 24 by 24 CSS pixels, including text links in navigation and controls inside table rows. Pad small ones. On a phone, the controls a thumb has to hit, which are buttons, menu links and form fields, are 44 px tall or more. The 24 px figure is the WCAG 2.2 AA minimum and 44 is this plugin's choice for touch.
 - Every interactive element has default, hover, focus, active and disabled states where they apply. Every data view has loading, empty and error states.
 - Motion respects `prefers-reduced-motion`.
 - Colors, type sizes and spacing come from tokens or variables, never scattered literals.

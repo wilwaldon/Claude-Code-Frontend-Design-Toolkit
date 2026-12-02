@@ -78,7 +78,7 @@ Measured on every benchmark run. Marketing means agency, studio, SaaS and store 
 | "Example", "sample" or "illustrative" labels, explanatory captions, placeholder disclaimers on the page | 0 | 0 | 0 |
 | Lines that name one thing only to deny it: "X, not Y", "not just X", "more than a Y", "it isn't about X, it's about Y" (owner, 2026-12-01: "100% AI") | 0 | 0 | 0 |
 | Text blocks, card grids, lists or tables offset to an edge nothing else shares, including a list left at the browser's 40 px indent | 0 | 0 | 0 |
-| Side-by-side columns ending more than about a line apart | 0 | 0 | 0 |
+| Side-by-side columns ending more than about a line apart, measured as more than 48 px between where the content of two columns ends | 0 | 0 | 0 |
 | Display text filling under two thirds of a row it has to itself | 0 | 0 | 0 |
 | Space from a section's last content to its edge, top and bottom | 100 px or more | n/a | 64 px or more |
 | Images taller than 80% of the window at 1440 by 900. The opening image on the first screen (owner's decision, 2026-12-01) and a full-bleed photograph spanning the page width may be as tall as the window | 0 | 0 | 0 |
@@ -86,6 +86,7 @@ Measured on every benchmark run. Marketing means agency, studio, SaaS and store 
 | Photographs that stand out from the page's set in light, warmth or distance, judged by eye with all of them side by side | 0 | n/a | 0 |
 | Sections sharing a background with a fixed navigation bar or side rail they touch | 0 | 0 | 0 |
 | Main sections with no link in the page's menu; menu links that land in the same place as another; window widths with no menu | 0 | 0 | 0 |
+| A folded phone menu that stays open after a link is chosen or after Escape; buttons, menu links or form fields under 44 px tall at 390 px wide (found by `bar.mjs` on 2026-12-01, rule approved by the owner for 0.4.12) | 0 | 0 | 0 |
 | Sideways rows of images that cannot be swiped on touch, dragged with a mouse, and moved with arrow keys | 0 | 0 | 0 |
 | Marquees that show buttons (owner's decision, 2026-12-01: none are needed when the row moves and can be swiped), that keep moving under a pointer or under reduced motion, or that show a jump at the loop. One pause button, hidden until keyboard focus, is kept for keyboard and screen-reader users | 0 | 0 | 0 |
 | First screen | one headline, one line, one action, one image | n/a | lead story and its image |

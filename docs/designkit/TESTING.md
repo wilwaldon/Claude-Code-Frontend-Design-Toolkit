@@ -155,7 +155,7 @@ What it measures, at 1440 by 900 unless stated:
 - **Space.** The largest empty band down the page, flagged over 320 px (220 px at 390 wide), and the distance from each section's first and last content to its edge. A full-width picture may touch the edge.
 - **Fixed bar or rail.** Whether it shares its colour with a band it touches at any scroll position.
 - **Menu.** A menu with links at 390, 768, 1024 and 1440 px, every link landing somewhere different, every main section reached. At 390 px: the button opens it, links are 44 px tall or more and inside the window, it closes on a link and on Escape, and there is a link to the top.
-- **Phone.** Sideways scroll at 390 and 320 px, text covered by another element, a blank strip between the bar and an opening picture, and picture share and words per screen at 390 px. The last two are reported without a target because none has been set.
+- **Phone.** Sideways scroll at 390 and 320 px, buttons and form fields under 44 px tall, text covered by another element, a blank strip between the bar and an opening picture, and picture share and words per screen at 390 px. The last two are reported without a target because none has been set.
 - **Sideways rows.** Rows of images that scroll sideways can be reached with the keyboard, and moving rows stop under reduced motion.
 - **Pictures.** Broken images, image hosts outside the allow-list, large drawn pictures in SVG or canvas.
 - **Words.** Lines that name one thing only to deny it, and labels such as "example" or "placeholder". Text inside closed panels is included.

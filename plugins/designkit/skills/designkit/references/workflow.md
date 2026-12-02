@@ -56,12 +56,13 @@ Write real copy while building. Headings say what the thing is. Buttons say what
 
 Look at the rendered result when any tool here can render it: a browser tool, a preview, a screenshot command. Check, in this order:
 
-1. Narrow (about 360 wide), medium (about 768), wide (about 1280 or more). Overflow, overlap, clipping, orphaned elements, unreadable line lengths.
+1. Narrow (about 360 wide), medium (about 768), wide (about 1280 or more). Overflow, overlap, clipping, orphaned elements, unreadable line lengths. At the narrow width, measure the height of each button, menu link and form field: 44 px or more.
 2. Hierarchy with eyes half closed: is the first thing seen the most important thing?
-3. Keyboard: tab through. Order follows reading order, focus is always visible, nothing traps.
-4. Contrast of text and of control boundaries, in each theme.
-5. States: trigger each one that can be triggered.
-6. The defaults audit: would any part of this have appeared without a decision being made?
+3. Keyboard: tab through. Order follows reading order, focus is always visible, nothing traps. Open each menu, dialog and popover and press Escape: it closes and focus returns to the control that opened it.
+4. Two-column rows at the wide width: measure where the content of each column ends. A pair ending more than about 48 px apart leaves a blank hole beside the longer one. Fix it before going on.
+5. Contrast of text and of control boundaries, in each theme.
+6. States: trigger each one that can be triggered.
+7. The defaults audit: would any part of this have appeared without a decision being made?
 
 Fix what the check finds, then check the fix. Report what was checked and what could not be.
 
