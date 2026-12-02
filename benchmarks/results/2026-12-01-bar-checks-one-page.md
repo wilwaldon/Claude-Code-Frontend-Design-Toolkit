@@ -43,3 +43,24 @@ Four of five builds opened two skills. None opened ux, layout, responsive, acces
 ## Limits
 
 One build per page, so nothing here says how much a number moves between builds. The column threshold (48 px) and the empty-band thresholds were chosen from these six pages. Of the column flags, the tailor's booking section and the architect's project rows were confirmed by looking at screenshots; the others were not looked at.
+
+## Rebuilds on 0.4.12
+
+0.4.12 wrote three of the faults above into the skills every build opens: measure where columns end, phone menus close on Escape, touch controls 44 px tall. The tailor and architect pages were then rebuilt, one build each, Fable 5.1.
+
+| | Tailor 0.4.11 | Tailor 0.4.12 | Architect 0.4.9 as built | Architect 0.4.12 |
+|---|---|---|---|---|
+| Column pairs ending apart, below the opening | 1 (288 px) | 0 | 7 (up to 423 px) | 0 |
+| Opening columns ending apart | none (text over a photograph) | 111 px | none (text over a photograph) | 201 px |
+| Phone menu closes on Escape | yes | yes | no | yes |
+| Buttons, links and fields under 44 px on a phone | 0 | 0 | 0 | 0 |
+| Words per screen (target under 90) | 81 | 101 | 61 | 113 |
+| Pictures' share of the page (target 30%) | 26% | 19% | 41% | 19% |
+| Elements with a border (target under 3%) | 1.9% | 6.3% | under 3% | 23.2% |
+| Opening | text over a full-window photograph | headline beside a photograph | text over a full-window photograph | headline beside a photograph |
+| Checks passed, failed | 31, 3 | 28, 6 | 29, 5 | 29, 6 |
+| Build | 14.7 min, $6.21 | 10.9 min, $5.33 | 15.3 min, $5.99 | 19.3 min, $8.27 |
+
+The three rules were followed. The pages did not get better. Both builds met "columns end together" by cropping photographs short and by filling the text column, the architect page with a table of facts per project, which is where the extra words and hairlines come from. Both also dropped the full-window photograph for a headline beside a picture, and the architect page's photographs do not look like one set: a cluttered kitchen, an attic under construction and two sheets of drawings sit with two house fronts.
+
+With one build per version this does not show that 0.4.12 caused the losses. Words, pictures and the opening all moved between the two plumber builds as well. The mechanism for the column rule is plain in the pages, though: its suggested fix, crop the photograph to the text, makes pictures smaller.
