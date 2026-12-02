@@ -45,7 +45,7 @@ Photographs picked one slot at a time look like stock: one warm, one blue, one a
 
 ## Text over a photograph
 
-For an opening on a subject people look at: one photograph fills the window, and the headline, one line and the action sit over it.
+This is one way to open a page and a choice made per page. Use this section when the plan chose it: one photograph fills the window, and the headline, one line and the action sit over it. When no photograph passes the first point below, open with the picture beside the headline.
 
 - Choose the photograph for this job. A third or more of it is calm, such as sky, wall, water, mist or floor, and the subject sits in the rest. Place the text over the calm part and keep it off the subject.
 - The text holds a contrast of 4.5:1 at its worst point. Use a gradient scrim only as strong as that needs, and only on the text's side. A dark veil over the whole picture throws the photograph away.
