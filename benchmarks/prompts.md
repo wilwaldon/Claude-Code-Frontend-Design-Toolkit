@@ -194,6 +194,10 @@ One brief for each kind of site in the owner's reference set (see `docs/designki
 
 **Prompt:** Build a one-page website for Quoin, an architect who designs extensions and renovations of old houses for the people who live in them.
 
+## T10 one-page-shop
+
+**Prompt:** Build a one-page website for Fell & Gusset, a tailor's shop that alters and repairs clothes: hems, new zips, taking in and letting out, and fittings for wedding dresses and suits.
+
 # Site briefs
 
 Complete builds of more than one page, to test the plugin from an empty folder to a finished small site. Judged like the type briefs, on every page, plus: the pages share one navigation, one footer and one design system, every internal link works, and no page is a thinner copy of another.
