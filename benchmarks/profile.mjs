@@ -34,9 +34,10 @@ export const PROFILE = `(() => {
   const bw = (e) => { const s = getComputedStyle(e); const w = ['Top', 'Right', 'Bottom', 'Left'].map((k) => (!['none', 'hidden'].includes(s['border' + k + 'Style']) && alpha(s['border' + k + 'Color']) > 0.02 ? parseFloat(s['border' + k + 'Width']) || 0 : 0)); const r = e.getBoundingClientRect(); const sides = w.filter((x) => x > 0).length; const marker = r.width <= 16 && r.height <= 16; const indicator = sides === 1 && e.matches('a,button,[role=tab],summary'); return { max: Math.max(...w), sides, marker, indicator }; };
   const borders = all.map(bw).filter((b) => b.sides > 0 && !b.marker);
   const media = [...document.querySelectorAll('img,video,canvas,svg,picture')].filter(vis).map((e) => e.getBoundingClientRect()).filter((r) => r.width * r.height > 10000);
-  const bg = all.filter((e) => getComputedStyle(e).backgroundImage.includes('url(')).map((e) => e.getBoundingClientRect()).filter((r) => r.width * r.height > 10000);
+  // An inline data: background is an icon, such as a select's arrow, and is not a picture.
+  const bg = all.filter((e) => { const b = getComputedStyle(e).backgroundImage; return b.includes('url(') && !b.includes('url("data:'); }).map((e) => e.getBoundingClientRect()).filter((r) => r.width * r.height > 10000);
   const mediaArea = media.concat(bg).reduce((a, r) => a + Math.min(r.width, W) * r.height, 0);
-  const photos = [...document.querySelectorAll('img,video,picture')].filter(vis).filter((e) => { const r = e.getBoundingClientRect(); return r.width * r.height > 40000 && !(e.currentSrc || e.src || '').includes('.svg'); }).length + bg.length;
+  const photos = [...document.querySelectorAll('img,video')].filter(vis).filter((e) => { const r = e.getBoundingClientRect(); return r.width * r.height > 40000 && !(e.currentSrc || e.src || '').includes('.svg'); }).length + bg.length;
   const h1 = heads.find((h) => h.tagName === 'H1') || heads[0];
   const big = all.filter((e) => { const r = e.getBoundingClientRect(); return r.width > W * 0.9 && r.height > 300; });
   const pads = big.map((e) => Math.round(parseFloat(getComputedStyle(e).paddingTop))).filter((p) => p >= 24).sort((a, b) => a - b);

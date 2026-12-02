@@ -143,7 +143,7 @@ function firstScreen() {
   const buttons = acts.filter(looksLikeButton);
   const links = acts.filter((e) => !looksLikeButton(e));
   const lines = els.filter((e) => !e.matches('h1,h2,h3,a,button') && !e.closest('h1,h2,h3,a,button') && own(e).split(' ').filter(Boolean).length >= 2 && centre(e));
-  const pics = els.filter((e) => (e.matches('img,video,canvas') || getComputedStyle(e).backgroundImage.includes('url(')) && on(e.getBoundingClientRect(), 100) && e.getBoundingClientRect().width >= 150);
+  const pics = els.filter((e) => (e.matches('img,video,canvas') || /url\((?!["']?data:)/.test(getComputedStyle(e).backgroundImage)) && on(e.getBoundingClientRect(), 100) && e.getBoundingClientRect().width >= 150);
   const short = (e) => (e.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 48);
   return { headlines: headlines.map(short), buttons: buttons.map(short), links: links.map(short), lines: lines.map(short), pictures: pics.length };
 }
@@ -324,7 +324,7 @@ function pictures() {
   const imgs = [...document.images];
   const src = (i) => i.currentSrc || i.src || '';
   const host = (u) => { try { const h = new URL(u, location.href); return h.protocol === 'file:' ? 'local' : h.host; } catch { return ''; } };
-  const bg = [...document.querySelectorAll('body *')].filter(vis).map((e) => /url\(["']?([^"')]+)/.exec(getComputedStyle(e).backgroundImage)).filter(Boolean).map((m) => m[1]);
+  const bg = [...document.querySelectorAll('body *')].filter(vis).map((e) => /url\(["']?([^"')]+)/.exec(getComputedStyle(e).backgroundImage)).filter(Boolean).map((m) => m[1]).filter((u) => !u.startsWith('data:')); // an inline data: image is an icon, such as a select's arrow
   const shown = imgs.filter((i) => vis(i) && i.getBoundingClientRect().width * i.getBoundingClientRect().height > 40000);
   return { drawn: big, images: imgs.length, broken: imgs.filter((i) => i.complete && i.naturalWidth === 0).length, hosts: [...new Set(imgs.map(src).concat(bg).map(host).filter(Boolean))], photos: shown.map((i) => ({ src: src(i), filter: getComputedStyle(i).filter })).concat(bg.map((u) => ({ src: u, filter: 'none' }))) };
 }

@@ -98,7 +98,7 @@ All four builds on 0.4.12 and 0.4.14 chose a headline beside a photograph. None 
 | Opening | headline beside a photograph that touched the section's top and bottom | headline beside a photograph with space above and below | headline beside a photograph, 58 px above and below | one photograph filling the window, text over it |
 | Words per screen (target under 90) | 81 | 67 | 57 | 63 |
 | Pictures' share of the page (target 30%) | 22% | 29% | 32% | 60% |
-| Photographs | 3 | 7 | 7 | 9 |
+| Photographs | 3 | 6 | 7 | 8 |
 | Column pairs ending apart, below the opening | 0 | 1 | 0 | 0 |
 | Borders other than row lines (target under 3%) | 0.0% | 3.6% | 3.4% | 0.8% |
 | Row lines in tables and lists | 13 | 13 | 0 | 3 |
@@ -112,3 +112,30 @@ Architect: no failures, two warnings (two typefaces; three row lines bring borde
 Tailor: picture share is 29% against 30%. Borders are at 3.6% from dashed lines over the three numbered steps and the columns of the address block. The photograph beside the price list ends 218 px above it. The build pinned that photograph with `position: sticky`, which the checker used to skip; the row is shorter than the window, so pinning fills nothing, and the checker now skips a pinned column only when the longer column is taller than the window. As built and checked at build time the page had 32 passed, 2 failed. By eye, the booking form's garment field is stretched taller than the date field beside it and sits lower under its label.
 
 One build per version: the differences between 0.4.14 and 0.4.15 other than the opening picture's spacing are as likely to be chance as cause.
+
+The photograph counts for the 0.4.15 builds were first recorded as 7 and 9. The profile counted a form field's inline arrow icon as a photograph and counted a `picture` wrapper as well as the image inside it. Both are fixed in `benchmarks/profile.mjs` and the table above carries the corrected counts. Counts in earlier tables were not rechecked.
+
+## Tailor rebuilt on 0.4.16
+
+0.4.16 added one rule: pinning the shorter column counts as a fix for uneven columns only when the longer column is taller than the window. The tailor page was rebuilt once, Fable 5.1, on 2026-12-02.
+
+| | Tailor 0.4.15 | Tailor 0.4.16 |
+|---|---|---|
+| Column pairs ending apart, below the opening | 1 (218 px) | 0 |
+| Pinned columns | 1 | 0 |
+| Words per screen (target under 90) | 67 | 67 |
+| Pictures' share of the page (target 30%) | 29% | 30% |
+| Photographs | 6 | 5 |
+| Borders other than row lines (target under 3%) | 3.6% | 3.1% |
+| Row lines in tables and lists | 13 | 8 |
+| Skills opened, of 13 | 2 | 4 |
+| Checks passed, failed | 31, 3 | 32, 1 |
+| Build | 16.7 min, $6.31 | 11.5 min, $4.79 |
+
+The build did not pin anything. The prices sit in two lists of five rows side by side that end together, with no photograph beside them. The opening photograph keeps space above and below it. The booking form's fields line up. This build opened the typography and layout skills as well as the two every build opens, the first of the seven builds since 0.4.12 to open more than two.
+
+The one failure is borders at 3.1%: five bordered elements of 160, which matches the five outlined fields of the booking form, the only bordered rule in the page's styles apart from table row lines. The checker leaves form fields out of the boxes check and still counts them in the border share. Whether a form's own field outlines should count against the 3% target is the owner's call and the checker was not changed. Two typefaces is a warning: both are from one family, a regular and a condensed cut.
+
+By eye: the three steps under "How it works" are numbered 01, 02, 03 in the accent colour, the pattern the owner has called templated before. The second paragraph under "What it costs" starts one line lower than the first. The five photographs are close in subject and differ in light: a cool daylight opening, a warm lamp over the sewing machine, and a bright studio portrait.
+
+One build. Whether the new rule or chance removed the pinned column cannot be told from it.
