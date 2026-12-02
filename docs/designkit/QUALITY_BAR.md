@@ -103,6 +103,10 @@ Measured on every benchmark run. Marketing means agency, studio, SaaS and store 
 | Images taller than 80% of the window at 1440 by 900. The opening image on the first screen (owner's decision, 2026-12-01) and a full-bleed photograph spanning the page width may be as tall as the window | 0 | 0 | 0 |
 | Main headline | 8 words or fewer, 3 lines or fewer from 1024 to 1920 px | n/a | 3 lines or fewer |
 | Main headline without its web font (0.4.18, after the owner asked on 2026-12-02 why an opening sat in three lines beside a blank half row) | same line count, 3 or fewer | n/a | n/a |
+| A row of pictures directly above or below a row of items (0.4.19, owner 2026-12-02) | one picture for each item, or one picture across the row | same | n/a |
+| Section headings (0.4.19, owner 2026-12-02) | all start on the page's left edge; a column line only when another section's heading shares it | same | n/a |
+| Opening section's padding (0.4.19, owner 2026-12-02) | the same as every other section, 100 px or more below its last thing | n/a | n/a |
+| Photographs far from the set's middle in average brightness or warmth (0.4.19; a rough measure with our limits, 45 of 255 and 40 in red minus blue, so a warning) | 0 | 0 | 0 |
 | Opening words when the photograph is below them and nothing shares their row | span two thirds of the row or more, with and without the web font | n/a | n/a |
 | Photographs that stand out from the page's set in light, warmth or distance, judged by eye with all of them side by side | 0 | n/a | 0 |
 | Sections sharing a background with a fixed navigation bar or side rail they touch | 0 | 0 | 0 |

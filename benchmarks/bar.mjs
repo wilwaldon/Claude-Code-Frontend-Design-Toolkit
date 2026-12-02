@@ -272,6 +272,51 @@ function house() {
   return { colour: { all: coloured.length, first, sample: coloured.slice(0, 3).map(name) }, corners: Object.entries(used).map(([c, g]) => c + ' on ' + [...g].join(', ')), h2: h2.map((t) => ({ text: t.slice(0, 40), words: t.split(' ').length })) };
 }
 
+// A row of pictures directly above or below a row of items (steps, services, people) should hold one
+// picture for each item. Three pictures over five steps line up with nothing.
+function matchedRows() {
+  const flat = (el) => [...el.children].flatMap((k) => (getComputedStyle(k).display === 'contents' ? flat(k) : [k])).filter(vis);
+  const isPic = (e) => e.matches('img,video') && e.getBoundingClientRect().width >= 120;
+  const hasPic = (k) => isPic(k) || [...k.querySelectorAll('img,video')].some(isPic);
+  const found = [];
+  for (const c of document.querySelectorAll('main *, body > section *')) {
+    if (!vis(c) || c.closest('header,nav,footer')) continue;
+    const s = getComputedStyle(c);
+    if (!(s.display.includes('grid') || (s.display.includes('flex') && s.flexDirection.startsWith('row')))) continue;
+    const r = c.getBoundingClientRect(); if (r.width < innerWidth * 0.6) continue;
+    const kids = flat(c); if (kids.length < 2) continue;
+    const a = kids[0].getBoundingClientRect();
+    const side = kids.filter((k) => { const q = k.getBoundingClientRect(); return Math.min(q.bottom, a.bottom) - Math.max(q.top, a.top) > Math.min(q.height, a.height) * 0.5; });
+    if (side.length < 2) continue;
+    const kind = kids.every(hasPic) ? 'pictures' : kids.every((k) => !hasPic(k) && k.textContent.trim().length > 3) ? 'items' : null;
+    if (kind) found.push({ c, kind, n: kids.length, top: r.top + scrollY, bottom: r.bottom + scrollY });
+  }
+  const out = [];
+  for (const p of found.filter((x) => x.kind === 'pictures')) for (const i of found.filter((x) => x.kind === 'items')) {
+    if (p.c.contains(i.c) || i.c.contains(p.c)) continue;
+    const gap = Math.max(i.top - p.bottom, p.top - i.bottom);
+    if (gap < -4 || gap > 160 || p.n === i.n) continue;
+    out.push(p.n + ' picture(s) in ' + name(p.c) + ' beside ' + i.n + ' item(s) in ' + name(i.c));
+  }
+  return { pairs: [...new Set(out)] };
+}
+
+// Average brightness and warmth (red minus blue) of each photograph, to find the one shot in different
+// light from the rest. Rough: a blue sky reads as cool in a daylight frame. Needs the image host to
+// allow cross-origin reads, which the placeholder hosts do; a photograph that cannot be read is skipped.
+async function photoSet() {
+  const shown = [...document.images].filter((i) => { const r = i.getBoundingClientRect(); return vis(i) && r.width * r.height > 40000; });
+  const seenSrc = new Set(); const list = shown.filter((i) => { const u = i.currentSrc || i.src; return u && !seenSrc.has(u) && seenSrc.add(u); });
+  const read = (i) => new Promise((done) => {
+    const im = new Image(); im.crossOrigin = 'anonymous';
+    const label = (i.alt || (i.currentSrc || i.src).split('/').pop().split('?')[0]).slice(0, 36);
+    im.onload = () => { try { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 32, 32); const d = x.getImageData(0, 0, 32, 32).data; let r = 0, g = 0, b = 0; for (let k = 0; k < d.length; k += 4) { r += d[k]; g += d[k + 1]; b += d[k + 2]; } const n = d.length / 4; done({ label, light: Math.round((0.2126 * r + 0.7152 * g + 0.0722 * b) / n), warmth: Math.round((r - b) / n) }); } catch { done(null); } };
+    im.onerror = () => done(null); im.src = i.currentSrc || i.src; setTimeout(() => done(null), 15000);
+  });
+  const got = (await Promise.all(list.map(read))).filter(Boolean);
+  return { photos: got, unread: list.length - got.length };
+}
+
 function deadSpace() {
   const H = document.documentElement.scrollHeight;
   const spans = contentRects(document.body, pinned).map((r) => [r.top + scrollY, r.bottom + scrollY]).filter((s) => s[1] > 0 && s[0] < H).sort((a, b) => a[0] - b[0]);
@@ -500,6 +545,11 @@ await safe('columns', async () => {
   verdict('columns-end-together', c.count === 0, `${c.count} pair(s) of side-by-side columns below the opening ending more than 48 px apart${list(c.worst, 4)}`);
 });
 
+await safe('matched-rows', async () => {
+  const m = need(await ev(matchedRows));
+  verdict('pictures-match-items', m.pairs.length === 0, `${m.pairs.length} row(s) of pictures next to a row of items with a different count${list(m.pairs, 3)} (target one picture for each item, or one picture across the row)`);
+});
+
 await safe('dead-space', async () => {
   const d = need(await ev(deadSpace));
   verdict('dead-space', d.largestPx <= 320, `largest empty band down the page at 1440: ${d.largest.join(', ') || 'none'} (flagged over 320 px)`);
@@ -569,6 +619,17 @@ await safe('pictures', async () => {
   const other = pics.hosts.filter((h) => h !== 'local' && !ALLOWED_HOSTS.includes(h));
   verdict('image-hosts', other.length === 0, `images come from ${pics.hosts.join(', ') || 'nowhere'}${other.length ? `; not on the allow-list: ${other.join(', ')}` : ''}`);
   add('drawn-pictures', pics.drawn.length === 0 ? 'pass' : type === 'dashboard' ? 'info' : 'FAIL', `${pics.drawn.length} large drawn picture(s) in SVG or canvas${list(pics.drawn)}${type === 'dashboard' && pics.drawn.length ? ' (charts of data are allowed)' : ''}`);
+});
+
+// Limits here are ours, so this is a warning: 45 of 255 in brightness, 40 in red minus blue.
+await safe('photo-set', async () => {
+  const s = need(await ev(photoSet));
+  if (s.photos.length < 3) return add('photo-light', 'info', `${s.photos.length} photograph(s) could be read, too few to compare${s.unread ? `; ${s.unread} could not be read` : ''}`);
+  const mid = (k) => { const v = s.photos.map((ph) => ph[k]).sort((a, b) => a - b); return (v[Math.floor((v.length - 1) / 2)] + v[Math.ceil((v.length - 1) / 2)]) / 2; };
+  const L = mid('light'), W = mid('warmth');
+  const odd = s.photos.filter((ph) => Math.abs(ph.light - L) > 45 || Math.abs(ph.warmth - W) > 40);
+  const say = (ph) => `"${ph.label}" ${[Math.abs(ph.light - L) > 45 ? (ph.light > L ? 'brighter' : 'darker') + ` (${ph.light} against ${L})` : '', Math.abs(ph.warmth - W) > 40 ? (ph.warmth > W ? 'warmer' : 'cooler') + ` (${ph.warmth} against ${W})` : ''].filter(Boolean).join(', ')}`;
+  add('photo-light', odd.length ? 'warn' : 'pass', `${odd.length} of ${s.photos.length} photograph(s) far from the set's middle in average brightness or warmth${list(odd.map(say), 4)}${s.unread ? `; ${s.unread} could not be read` : ''} (a rough measure; the side-by-side sheet decides)`);
 });
 
 await safe('words', async () => {

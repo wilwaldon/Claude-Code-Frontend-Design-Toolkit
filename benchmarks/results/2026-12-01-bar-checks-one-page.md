@@ -197,3 +197,18 @@ The page is the one the build left at the 12 minute mark, with none of the fixes
 The two failures on the 0.4.18 page: the approach section's heading starts at 651 px, an edge no other section shares, and the opening section has 86 px below its photograph against the 100 px floor.
 
 This build set the photograph beside the headline, so the new rule for a photograph below the headline was not exercised. Its effect is untested. By eye: the five numbered stages sit under a row of three photographs, so pictures and steps do not line up; the practice section's photograph is dark and cool where the others are daylight.
+
+## Rules from the 0.4.18 architect page (0.4.19)
+
+The owner asked for the two failures and the two by-eye findings on that page to become rules.
+
+| Finding on the page | Cause in its code | Rule in 0.4.19 | Check |
+|---|---|---|---|
+| One section heading starts at 651 px | a picture at the left with the heading in the right-hand column | section headings all start on the page's left edge; with a picture at the left the heading goes above the row | `left-edge`, already there |
+| 86 px under the opening's photograph | the opening had its own smaller padding, the other sections shared a variable | every section, the opening included, takes its padding from one variable | `section-padding`, already there |
+| Five steps under three photographs | two separate rows with different counts | one picture for each item, or one picture across the row | `pictures-match-items`, new |
+| One photograph in different light | chosen slot by slot | name the light in the plan and reject candidates outside it; a slot with none gets another subject or no photograph | `photo-light`, new, a warning |
+
+Run on five existing pages, `pictures-match-items` fails only the 0.4.18 architect page. `photo-light` warns on all five, and on the 0.4.18 page it names the darkest photograph (a roof space, 68 against a median of 124.5), not the desk photograph picked out by eye, which measures close to the middle (127). It is a pointer to candidates and no more.
+
+No page has been built on 0.4.19.

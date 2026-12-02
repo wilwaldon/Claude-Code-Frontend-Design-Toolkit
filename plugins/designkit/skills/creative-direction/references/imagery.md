@@ -42,6 +42,7 @@ Photographs picked one slot at a time look like stock: one warm, one blue, one a
 - Judge candidates against each other, not against the brief alone. A photograph that suits its slot and fights the set is replaced.
 - Then give all of them one grade with the same `filter`, such as a small cut in saturation, so the differences that remain close up. A grade cannot rescue a set that was chosen apart: it will not turn noon into dusk.
 - Check: put every photograph on the page side by side at thumbnail size, in a temporary page or one screenshot, and look at them together. Replace the one your eye goes to first for the wrong reason. Delete the temporary page afterwards.
+- Where you can run script in a page, measure as well as look: draw each photograph to a small canvas, average its pixels, and compare brightness and the balance of red to blue across the set. One photograph far darker, brighter, warmer or cooler than the middle of the set was shot in different light, and is the first to replace. The averages are rough. A blue sky reads as cool in a daylight frame, so use them to find candidates and let the side-by-side look decide.
 
 ## Text over a photograph
 
