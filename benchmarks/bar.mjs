@@ -158,6 +158,44 @@ function h1Lines() {
   return tops.reduce((n, t, i) => n + (i === 0 || t - tops[i - 1] > gap ? 1 : 0), 0);
 }
 
+// The opening's words, measured twice at one width: in the page's own fonts, and with web fonts taken
+// out of the opening's font stacks, which is what a visitor sees while a web font is slow or blocked.
+// Reports the headline's line count and how much of their row the words span. The row is not judged
+// when the headline is set over a photograph, beside one, or centred.
+function opening() {
+  const h = [...document.querySelectorAll('h1')].find(vis); if (!h) return null;
+  const sec = h.closest('section,header,main > div') || document.body;
+  const text = (e) => { const g = document.createRange(); g.selectNodeContents(e); return [...g.getClientRects()].filter((r) => r.width > 1 && r.height > 1); };
+  const box = (rs) => ({ top: Math.min(...rs.map((r) => r.top)), bottom: Math.max(...rs.map((r) => r.bottom)), left: Math.min(...rs.map((r) => r.left)), right: Math.max(...rs.map((r) => r.right)) });
+  const measure = () => {
+    const ht = text(h); if (!ht.length) return null;
+    const tops = ht.map((r) => r.top).sort((a, b) => a - b), gap = parseFloat(getComputedStyle(h).fontSize) / 2;
+    const lines = tops.reduce((n, t, i) => n + (i === 0 || t - tops[i - 1] > gap ? 1 : 0), 0);
+    const hb = box(ht);
+    const pics = [...sec.querySelectorAll('*'), sec].filter(vis).filter((e) => e.matches('img,video') || /url\((?!["']?data:)/.test(getComputedStyle(e).backgroundImage)).map((e) => e.getBoundingClientRect()).filter((r) => r.width >= 150 && r.height >= 100);
+    const behind = pics.some((r) => r.top <= hb.top + 1 && r.bottom >= hb.bottom - 1 && r.left <= hb.left + 1 && r.right >= hb.right - 1);
+    const beside = !behind && pics.some((r) => Math.min(r.bottom, hb.bottom) - Math.max(r.top, hb.top) > (hb.bottom - hb.top) * 0.5 && (r.left >= hb.right - 4 || r.right <= hb.left + 4));
+    const below = pics.filter((r) => r.top >= hb.bottom - 4).sort((a, b) => a.top - b.top)[0];
+    const limit = below ? below.top : sec.getBoundingClientRect().bottom;
+    const parts = [...sec.querySelectorAll('h1,p,a,button')].filter(vis).filter((e) => !e.closest('nav') && !pinned(e)).flatMap((e) => (e.matches('a,button') ? [e.getBoundingClientRect()] : text(e))).filter((r) => r.bottom <= limit + 4);
+    const b = box(parts.length ? parts : ht);
+    const row = below && below.width >= innerWidth * 0.6 ? below.width : innerWidth - 2 * b.left;
+    return { lines, share: Math.round(((b.right - b.left) / row) * 100), behind, beside, centred: ['center', '-webkit-center'].includes(getComputedStyle(h).textAlign) };
+  };
+  const web = measure();
+  const loaded = new Set([...document.fonts].map((f) => f.family.replace(/["']/g, '').toLowerCase()));
+  const stack = (e) => getComputedStyle(e).fontFamily.split(',').map((s) => s.trim());
+  const isWeb = (f) => loaded.has(f.replace(/["']/g, '').toLowerCase());
+  const family = stack(h).find(isWeb);
+  if (!web || !family) return { web, fallback: null, family: null };
+  const changed = [];
+  for (const e of [sec, ...sec.querySelectorAll('*')]) { const keep = stack(e).filter((f) => !isWeb(f)); changed.push([e, e.style.getPropertyValue('font-family'), e.style.getPropertyPriority('font-family')]); e.style.setProperty('font-family', keep.length ? keep.join(', ') : 'sans-serif', 'important'); }
+  const used = stack(h).join(', ').replace(/["']/g, '');
+  const fallback = measure();
+  for (const [e, v, pr] of changed) { if (v) e.style.setProperty('font-family', v, pr); else e.style.removeProperty('font-family'); }
+  return { web, fallback, family: family.replace(/["']/g, ''), used };
+}
+
 function edges() {
   const sectionOf = (e) => e.closest('section,header,footer,article,main > div') || document.body;
   const blocks = [...document.querySelectorAll('h1,h2,h3,h4,p,ul,ol,dl,table,figure,img,form,blockquote')].filter(vis).filter((e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.left < innerWidth; });
@@ -425,6 +463,18 @@ if (T.firstScreen) await safe('first-screen', async () => {
   const f = need(await ev(firstScreen));
   const ok = f.headlines.length === 1 && f.lines.length <= 1 && f.buttons.length + f.links.length <= 1 && f.pictures === 1;
   verdict('first-screen', ok, `first screen at 1440 by 900 holds ${f.headlines.length} headline(s), ${f.lines.length} line(s) of text, ${f.buttons.length} button(s), ${f.links.length} other link(s), ${f.pictures} picture(s) (target one of each, no extras)${f.lines.length > 1 ? list(f.lines, 3) : ''}${f.buttons.length + f.links.length > 1 ? list(f.buttons.concat(f.links), 4) : ''}`);
+});
+
+if (T.firstScreen) await safe('opening', async () => {
+  const o = need(await ev(opening));
+  const judged = (m) => m && !m.behind && !m.beside && !m.centred;
+  const why = (m) => (m.behind ? 'the headline is set over a photograph' : m.beside ? 'a picture shares the headline\'s row' : 'the headline is centred');
+  if (!o.web) return add('opening-row', 'info', 'no headline text found to measure');
+  if (judged(o.web)) verdict('opening-row', o.web.share >= 66, `the opening's words span ${o.web.share}% of their row at 1440 px wide (target two thirds or more when no picture shares the row)`);
+  else add('opening-row', 'info', `row not judged: ${why(o.web)}`);
+  if (!o.fallback) return add('headline-fallback', 'info', 'the headline uses no web font, so there is no fallback to compare');
+  const f = o.fallback, narrow = judged(f) && f.share < 66;
+  add('headline-fallback', f.lines > 3 || narrow ? 'FAIL' : f.lines !== o.web.lines ? 'warn' : 'pass', `without the web font (${o.family} removed, leaving ${o.used}) the h1 sets in ${f.lines} line(s) against ${o.web.lines} with it${judged(f) ? `, and the opening's words span ${f.share}% of their row` : ''} (target the same line count, 3 or fewer, and two thirds of the row)`);
 });
 
 let edgeInfo = null;

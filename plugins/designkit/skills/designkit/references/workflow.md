@@ -56,7 +56,7 @@ Write real copy while building. Headings say what the thing is. Buttons say what
 
 Look at the rendered result when any tool here can render it: a browser tool, a preview, a screenshot command. Check, in this order:
 
-1. Narrow (about 360 wide), medium (about 768), wide (about 1280 or more). Overflow, overlap, clipping, orphaned elements, unreadable line lengths. At the narrow width, measure the height of each button, menu link and form field: 44 px or more.
+1. Narrow (about 360 wide), medium (about 768), wide (about 1280 or more). Overflow, overlap, clipping, orphaned elements, unreadable line lengths. At the narrow width, measure the height of each button, menu link and form field: 44 px or more. At the wide width, set the main headline's `font-family` to its fallback alone and confirm the line count and the row around it hold, because that is what a visitor sees when the web font is slow or blocked.
 2. Hierarchy with eyes half closed: is the first thing seen the most important thing?
 3. Keyboard: tab through. Order follows reading order, focus is always visible, nothing traps. Open each menu, dialog and popover and press Escape: it closes and focus returns to the control that opened it.
 4. Two-column rows at the wide width: measure where the content of each column ends. A pair ending more than about 48 px apart leaves a blank hole beside the longer one. Fix it by restacking the row, with the picture in a row of its own and the text under it. Never shrink a picture or add words to make two columns match. A pinned (`position: sticky`) column counts as a fix only when the longer column is taller than the window.

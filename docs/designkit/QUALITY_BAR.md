@@ -102,6 +102,8 @@ Measured on every benchmark run. Marketing means agency, studio, SaaS and store 
 | Space from a section's last content to its edge, top and bottom. A picture may touch the edge only when it runs the full width of the container or the window; a vertical picture in one column keeps space above and below it (owner, 2026-12-02) | 100 px or more | n/a | 64 px or more |
 | Images taller than 80% of the window at 1440 by 900. The opening image on the first screen (owner's decision, 2026-12-01) and a full-bleed photograph spanning the page width may be as tall as the window | 0 | 0 | 0 |
 | Main headline | 8 words or fewer, 3 lines or fewer from 1024 to 1920 px | n/a | 3 lines or fewer |
+| Main headline without its web font (0.4.18, after the owner asked on 2026-12-02 why an opening sat in three lines beside a blank half row) | same line count, 3 or fewer | n/a | n/a |
+| Opening words when the photograph is below them and nothing shares their row | span two thirds of the row or more, with and without the web font | n/a | n/a |
 | Photographs that stand out from the page's set in light, warmth or distance, judged by eye with all of them side by side | 0 | n/a | 0 |
 | Sections sharing a background with a fixed navigation bar or side rail they touch | 0 | 0 | 0 |
 | Main sections with no link in the page's menu; menu links that land in the same place as another; window widths with no menu | 0 | 0 | 0 |
