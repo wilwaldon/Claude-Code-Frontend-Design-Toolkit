@@ -80,8 +80,12 @@ fi
 limit=()
 if command -v timeout >/dev/null 2>&1; then limit=(timeout --kill-after=30 "${MAX_MINUTES:-40}m"); fi
 
+# The harness's own publishing tool is switched off in both conditions. On 2026-12-03 it appeared in
+# the account, and a build wrote its page as a fragment for that tool, with no doctype, head or
+# viewport, then tried to publish it. The brief asks for a website in files.
 cd "$dir" || exit 2
 ${limit[@]+"${limit[@]}"} "$bin" -p "$prompt" --model "$model" "${plugin_args[@]}" "${tool_args[@]}" \
+  --disallowedTools "Artifact" \
   --setting-sources project --permission-mode acceptEdits \
   --output-format stream-json --verbose --no-session-persistence \
   --max-budget-usd "$budget" >"$runs/$id/$cond-$n.transcript.jsonl" 2>"$runs/$id/$cond-$n.stderr.txt"
