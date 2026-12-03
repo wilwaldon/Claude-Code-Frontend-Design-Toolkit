@@ -1,0 +1,40 @@
+name: Validate DesignKit
+
+on:
+  push:
+    branches: [main, "designkit/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # The README preservation check compares against origin/main.
+      - name: Fetch main
+        run: git fetch origin main:refs/remotes/origin/main || true
+
+      - name: Shared section in sync
+        run: node scripts/sync-shared.mjs --check
+
+      - name: Structural validation
+        run: node scripts/validate.mjs
+
+      - name: Script syntax
+        run: |
+          for f in scripts/*.mjs scripts/lib/*.mjs scripts/research/*.mjs benchmarks/*.mjs; do node --check "$f"; done
+          bash -n scripts/test-install.sh
+          bash -n scripts/research/clone-upstreams.sh
+
+      - name: Benchmark checker self-test
+        run: node benchmarks/selftest.mjs

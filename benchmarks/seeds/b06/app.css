@@ -1,0 +1,12 @@
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--color-bg); color: var(--color-text); }
+main { max-width: 48rem; margin: 0 auto; padding: var(--space-6); }
+.action-link {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-radius: var(--radius-1);
+  text-decoration: none;
+  font-size: var(--text-sm);
+}
+.action-link:hover { background: var(--color-accent-hover); }

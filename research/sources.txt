@@ -1,0 +1,68 @@
+# Upstream repositories referenced by the toolkit README.
+# Format: owner/repo [sparse-path ...]
+# Sparse paths limit the checkout for very large repositories; LICENSE files at the root are always included.
+# Section: listed in docs/designkit/SOURCE_INVENTORY.md at scaffold time
+vercel-labs/skills
+anthropics/claude-code plugins/frontend-design plugins/plugin-dev .claude-plugin
+pbakaus/impeccable
+nextlevelbuilder/ui-ux-pro-max-skill
+Leonxlnx/taste-skill
+Dammyjay93/interface-design
+jakubkrehel/make-interfaces-feel-better
+claudekit/frontend-design-pro-demo
+bencium/bencium-marketplace
+anthropics/skills
+google-labs-code/design.md
+VoltAgent/awesome-design-md
+blencorp/claude-code-kit
+greensock/gsap-skills
+emilkowalski/skills
+freshtechbro/claudedesignskills
+kylezantos/design-motion-principles
+remotion-dev/skills
+aboul3ata/lazyweb-skill
+wondelai/skills
+google-labs-code/stitch-skills
+Jeffallan/claude-skills
+figma/mcp-server-guide
+GLips/Figma-Context-MCP
+figma/code-connect
+nexu-io/open-design
+21st-dev/magic-mcp
+magicuidesign/mcp
+microsoft/playwright-mcp
+microsoft/playwright-cli
+ChromeDevTools/chrome-devtools-mcp
+vercel-labs/agent-browser
+lackeyjb/playwright-skill
+addyosmani/web-quality-skills
+AccessLint/skills
+vercel-labs/agent-skills
+millionco/react-doctor
+benjitaylor/agentation
+aidenybai/react-grab
+upstash/context7
+vercel/next-devtools-mcp
+yusufkaraaslan/Skill_Seekers
+vercel/next.js skills
+ComposioHQ/awesome-claude-skills
+CloudAI-X/threejs-skills
+ibelick/ui-skills
+glitternetwork/pinme
+hesreallyhim/awesome-claude-code
+jqueryscript/awesome-claude-code
+travisvn/awesome-claude-skills
+BehiSecc/awesome-claude-skills
+VoltAgent/awesome-agent-skills
+ComposioHQ/awesome-claude-plugins
+anthropics/claude-plugins-official
+# Section: referenced in the README through non-GitHub links or install commands; added during the audit
+shadcn-ui/ui skills
+storybookjs/mcp
+phrazzld/claude-config
+majesticlabs-dev/majestic-marketplace
+alekspetrov/navigator
+jezweb/claude-skills
+firecrawl/firecrawl-mcp-server
+Useforclaude/skills-claude
+anthropics/claude-cookbooks coding

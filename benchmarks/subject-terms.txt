@@ -1,0 +1,67 @@
+# Words tied to the subjects of benchmark prompts and seeds. One per line, matched case-insensitively
+# on word boundaries. None may appear in plugins/designkit/, so skill examples cannot hand the model
+# the answer to a benchmark task. Add the subject words here whenever a prompt is added.
+soil
+loam
+testing lab
+dispatch
+dispatcher
+warehouse
+deliveries
+bakery
+loaves
+kiln
+pottery
+ferry
+sailings
+allotment
+freight
+swimming
+cycle hire
+tide
+piano
+veterinary
+vet
+clinic
+kennel
+sailing
+reservoir
+hotel
+housekeeping
+cleaner
+fieldnote
+consultancy
+alder
+timber
+architecture studio
+apartment
+cairn
+trail running
+personal finance
+savings goal
+meridian
+influencer
+influencers
+talent agency
+talent agencies
+understudy
+brand deal
+brand deals
+landscaping
+landscaper
+stonecrop
+plumber
+plumbers
+plumbing
+boiler
+boilers
+pipewright
+architect
+architects
+quoin
+tailor
+tailors
+tailoring
+alteration
+alterations
+gusset

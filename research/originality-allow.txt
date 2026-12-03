@@ -1,0 +1,9 @@
+# Attributed adaptations. Format: <plugin file> | <upstream clone directory prefix>
+# The originality check ignores overlaps between a plugin file and the upstream directories listed
+# for it here. Every line must have a matching entry in docs/designkit/ATTRIBUTIONS.md and in the
+# skill's references/notices.md.
+plugins/designkit/skills/creative-direction/SKILL.md | anthropics__claude-plugins-official/
+plugins/designkit/skills/creative-direction/SKILL.md | anthropics__skills/
+plugins/designkit/skills/creative-direction/SKILL.md | Dammyjay93__interface-design/
+plugins/designkit/skills/creative-direction/SKILL.md | pbakaus__impeccable/
+plugins/designkit/skills/creative-direction/references/notices.md | *
