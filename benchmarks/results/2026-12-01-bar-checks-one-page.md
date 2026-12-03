@@ -248,3 +248,44 @@ The owner named a ninth reference for its layouts and approved all five proposal
 `section-variety` on six existing pages: it passes three, warns on the 0.4.17 and 0.4.19 architect pages for two neighbouring sections of one kind, and warns on the 0.4.17 tailor page because a paragraph beside the heading opens four of its five sections, which is the repetition noted by eye on that page. Its names are coarse: on the 0.4.19 page it calls three equal picture cards and a four-picture grid in long and short courses the same arrangement.
 
 No page has been built on 0.4.20.
+
+## Architect rebuilt on 0.4.20
+
+T09 with-9, one build, 19.2 minutes, 91 turns, $9.08. It finished by itself. It cost about a third more than the 0.4.19 build and took four minutes longer.
+
+| | Architect 0.4.19 | Architect 0.4.20 |
+|---|---|---|
+| Opening | headline at the left, line and button at the right, above a container-wide photograph | a framed photograph one page margin below the bar, the headline over its lower left corner, the line and button over its lower right |
+| Sections below the opening | 5, the first two both picture cards | 6, each laid out differently: three picture cards, a wide picture with text under it, four numbered steps, a pinned heading beside four project photographs, a statement alone, a form |
+| Headline lines with and without the web font | 2 and 2 | 2 and 2 |
+| Section headings off the page's left edge | 0 | 0 |
+| Corner radius values in use | 1 (2 px), reported as 2 at the time | 1 (4 px) |
+| Words per screen (target under 90) | 80 | 47 |
+| Pictures' share of the page (target 30%) | 36% | 30% |
+| Photographs | 9 | 9 |
+| Reference files read | workflow, imagery, section-effects | workflow, imagery, section-layouts, section-effects |
+| Checks at build time | 36 passed, 2 failed, 2 warnings | 39 passed, 2 failed, 2 warnings |
+| Checks after the checker was corrected | not rerun | 43 passed, 0 failed, 0 warnings |
+
+Three of the five additions were exercised: the sections vary, the opening is framed, and the pinned heading beside pictures that scroll was built and holds its place. Two were not: the page has no dark or accent band, so framed bands were not tried, and no list swaps a picture. The build read `section-layouts.md` as its sixth tool call, before it wrote any file, which is what the trigger asks for. It still opened 2 of 13 skills.
+
+### Four flags that were the checker's, not the page's
+
+Both failures and both warnings came from the checker not knowing the framed opening, or from a limit of ours set too tight. Each was confirmed on the page before the checker was changed.
+
+| Flag at build time | What the page does | Checker change |
+|---|---|---|
+| `left-edge` failed: headline at 91 px, logo at 48 | the frame starts at 48 px, on the logo's edge, and the headline sits 43 px inside it | a headline over a framed photograph is judged by the frame's edge, up to 96 px of inset |
+| `phone-top-strip` failed: picture 20 px below the bar at 390 px | the photograph is framed on a phone too, with 20 px of page at each side | a picture with page at both sides may sit that far below the bar, plus 8 px |
+| `one-corner` warned: square pictures beside 4 px | the opening photograph has square corners but fills a 4 px box that clips it | a square picture takes the radius of a rounded box it fills |
+| `has-colour` warned: no colour on the page | the buttons are a muted green, (56, 114, 95), a spread of 58 against a limit of 60 | coloured means a spread of 40 or more that is at least 35% of the strongest channel |
+
+`section-shapes` also named the four numbered steps "one figure per card". It now says "numbered steps".
+
+The corrected checker was run again on five older pages (architect 0.4.17, 0.4.18 and 0.4.19, and two of the tailor's). On the four changed checks one verdict moved: the 0.4.19 architect page's corner warning became a pass, because its pictures fill 2 px boxes that clip them. The warning recorded for that page above was this same mistake. Nothing else changed.
+
+### By eye
+
+- Three of the nine photographs are in sun under a blue sky, the opening, the first picture card and one project, among frames in flat light and interiors. The build named two of them in its own report as the first to replace and kept them, where the 0.4.19 rule says to reject a candidate outside the plan's light. `photo-light` passed all nine.
+- The page keeps one ground from top to bottom. Colour is on the buttons, the logo mark and the current menu link, and nowhere else.
+- The form fills the left half of its row and the right half is empty. The text under the wide photograph is one column at the left with the rest of the row empty.

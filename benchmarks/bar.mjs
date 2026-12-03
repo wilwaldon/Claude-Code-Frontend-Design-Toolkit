@@ -201,7 +201,10 @@ function edges() {
   const blocks = [...document.querySelectorAll('h1,h2,h3,h4,p,ul,ol,dl,table,figure,img,form,blockquote')].filter(vis).filter((e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.left < innerWidth; });
   const centred = (e) => { const s = getComputedStyle(e); return s.textAlign === 'center' || s.textAlign === '-webkit-center'; };
   const left = (e) => (e.matches('img,figure,table,form,ul,ol,dl') ? Math.round(e.getBoundingClientRect().left) : textLeft(e));
-  const all = blocks.map((e) => ({ e, x: left(e), s: sectionOf(e) }));
+  // A headline set over a framed photograph is inset by the frame's padding, so the frame's edge is
+  // the one that has to line up with the logo. A photograph that fills the window is not a frame.
+  const frameLeft = (e) => { const hr = e.getBoundingClientRect(); const f = [...document.querySelectorAll('body *')].filter(vis).find((m) => { if (!(m.matches('img,video') || getComputedStyle(m).backgroundImage.includes('url('))) return false; const r = m.getBoundingClientRect(); return r.width < innerWidth * 0.98 && r.left > 4 && r.left <= hr.left && r.right >= hr.right && r.top <= hr.top && r.bottom >= hr.bottom && hr.left - r.left <= 96; }); return f ? Math.round(f.getBoundingClientRect().left) : null; };
+  const all = blocks.map((e) => { const f = e.tagName === 'H1' ? frameLeft(e) : null; return { e, x: f === null ? left(e) : f, s: sectionOf(e), inset: f === null ? null : left(e) - f }; });
   const heads = all.filter((b) => b.e.matches('h1,h2') && !centred(b.e) && !pinned(b.e));
   const orphans = heads.filter((h) => !all.some((b) => b.s !== h.s && Math.abs(b.x - h.x) <= 2)).map((h) => (h.e.textContent.trim().slice(0, 32)) + ' @' + h.x);
   const logo = [...document.querySelectorAll('header a, header img, nav a')].find(vis);
@@ -210,7 +213,7 @@ function edges() {
   const tally = {}; for (const x of h2s) tally[x] = (tally[x] || 0) + 1;
   const mode = Object.entries(tally).sort((a, b) => b[1] - a[1])[0];
   const indents = [...document.querySelectorAll('ul,ol')].filter(vis).filter((e) => { const s = getComputedStyle(e); return parseFloat(s.paddingLeft) === 40 || parseFloat(s.paddingInlineStart) === 40; }).map(name);
-  return { h1Left: h1 ? h1.x : null, h1Centred: !h1 && !![...document.querySelectorAll('h1')].find((e) => vis(e) && centred(e)), logoLeft: logo ? textLeft(logo) : null, h2Left: mode ? +mode[0] : null, h2Edges: Object.keys(tally).map(Number), orphans, indents };
+  return { h1Left: h1 ? h1.x : null, h1Inset: h1 ? h1.inset : null, h1Centred: !h1 && !![...document.querySelectorAll('h1')].find((e) => vis(e) && centred(e)), logoLeft: logo ? textLeft(logo) : null, h2Left: mode ? +mode[0] : null, h2Edges: Object.keys(tally).map(Number), orphans, indents };
 }
 
 function columns() {
@@ -253,7 +256,9 @@ function columns() {
 // House choices added on 2026-12-02 from the property reference: one corner radius, wide content,
 // section headings that are phrases. Reported as warnings: the limits are ours, not the owner's.
 function house() {
-  const corner = (e) => { const r = e.getBoundingClientRect(); const v = parseFloat(getComputedStyle(e).borderTopLeftRadius) || 0; if (v >= Math.min(r.width, r.height) / 2 - 1 && v > 0) return Math.abs(r.width - r.height) < 4 ? null : 'pill'; return Math.round(v) + 'px'; };
+  // A picture with square corners that fills a rounded box which clips it is drawn with the box's corners.
+  const clipped = (e) => { const r = e.getBoundingClientRect(); for (let p = e.parentElement, n = 0; p && n < 4; p = p.parentElement, n++) { const ps = getComputedStyle(p), pr = p.getBoundingClientRect(); if (pr.width > r.width + 4 || pr.height > r.height + 4) return 0; const pv = parseFloat(ps.borderTopLeftRadius) || 0; if (pv > 0 && ps.overflowX !== 'visible') return pv; } return 0; };
+  const corner = (e) => { const r = e.getBoundingClientRect(); let v = parseFloat(getComputedStyle(e).borderTopLeftRadius) || 0; if (v === 0 && e.matches('img,video')) v = clipped(e); if (v >= Math.min(r.width, r.height) / 2 - 1 && v > 0) return Math.abs(r.width - r.height) < 4 ? null : 'pill'; return Math.round(v) + 'px'; };
   const filled = (e) => rgba(getComputedStyle(e).backgroundColor)[3] > 0.5;
   const big = [...document.querySelectorAll('main *, body > section *')].filter(vis).filter((e) => !e.closest('nav,header,footer'));
   const groups = {
@@ -265,9 +270,11 @@ function house() {
   const used = {};
   for (const [g, els] of Object.entries(groups)) for (const e of els) { const c = corner(e); if (c === null) continue; (used[c] = used[c] || new Set()).add(g); }
   const h2 = [...document.querySelectorAll('main h2, body > section h2')].filter(vis).map((h) => h.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean);
-  // Colour that is not a photograph's: a fill or a text colour with clear chroma.
-  const chroma = (c) => (c[3] > 0.5 ? Math.max(c[0], c[1], c[2]) - Math.min(c[0], c[1], c[2]) : 0);
-  const coloured = [...document.querySelectorAll('body *')].filter(vis).filter((e) => { if (e.matches('img,video,picture,svg,canvas')) return false; const cs = getComputedStyle(e); const r = e.getBoundingClientRect(); return (chroma(rgba(cs.backgroundColor)) >= 60 && r.width * r.height >= 400) || (own(e).length > 1 && chroma(rgba(cs.color)) >= 60); });
+  // Colour that is not a photograph's: a fill or a text colour with clear chroma. The spread between
+  // the strongest and weakest channel is measured against the strongest, so a dark or muted accent
+  // counts and a tinted grey or a pale wash does not. The limits are ours.
+  const strong = (c) => { if (c[3] <= 0.5) return false; const mx = Math.max(c[0], c[1], c[2]), d = mx - Math.min(c[0], c[1], c[2]); return d >= 40 && d / mx >= 0.35; };
+  const coloured = [...document.querySelectorAll('body *')].filter(vis).filter((e) => { if (e.matches('img,video,picture,svg,canvas')) return false; const cs = getComputedStyle(e); const r = e.getBoundingClientRect(); return (strong(rgba(cs.backgroundColor)) && r.width * r.height >= 400) || (own(e).length > 1 && strong(rgba(cs.color))); });
   const first = coloured.filter((e) => e.getBoundingClientRect().top + scrollY < innerHeight).length;
   return { colour: { all: coloured.length, first, sample: coloured.slice(0, 3).map(name) }, corners: Object.entries(used).map(([c, g]) => c + ' on ' + [...g].join(', ')), h2: h2.map((t) => ({ text: t.slice(0, 40), words: t.split(' ').length })) };
 }
@@ -369,7 +376,7 @@ function sectionShapes() {
           const stuck = [...best.c.querySelectorAll('*')].some((e) => getComputedStyle(e).position === 'sticky');
           kind = other.querySelector('[aria-expanded]') ? 'list that swaps a picture' : stuck ? 'pinned text beside pictures' : 'picture beside text';
         } else if (p === t) kind = uneven ? 'uneven grid of picture cards' : 'picture cards in a row';
-        else if (p === 0) kind = t === 2 ? 'two columns of text' : best.kids.every(figure) ? 'one figure per card' : uneven ? 'uneven grid of text cards' : 'text items in a row';
+        else if (p === 0) kind = t === 2 ? 'two columns of text' : best.c.matches('ol') || best.kids.every((k, i) => (k.textContent || '').trim().replace(/^0/, '').startsWith(String(i + 1))) ? 'numbered steps' : best.kids.every(figure) ? 'one figure per card' : uneven ? 'uneven grid of text cards' : 'text items in a row';
         else kind = 'mixed grid';
         label = kind + (t === 2 && p === 1 ? '' : ' (' + t + ')');
         if ([...s.querySelectorAll('img,video')].filter(vis).some((m) => !best.c.contains(m) && m.getBoundingClientRect().width >= sr.width * 0.7)) { kind += ' under a wide picture'; label += ' under a wide picture'; }
@@ -413,10 +420,12 @@ function phoneTop() {
   const text = contentRects(document.body, (e) => inHeader(e) || e.matches('img,video,picture,svg,canvas')).filter((r) => r.bottom > 0);
   const firstPic = pics.length ? Math.min(...pics.map((r) => r.top)) : null, firstText = text.length ? Math.min(...text.map((r) => r.top)) : null;
   const pictureFirst = firstPic !== null && (firstText === null || firstPic < firstText);
+  // A framed opening photograph has the page showing at both sides as well as above it.
+  const fp = pics.find((r) => r.top === firstPic), side = fp ? Math.round(Math.min(fp.left, innerWidth - fp.right)) : 0;
   // Buttons, form fields and links drawn as buttons, as a thumb meets them.
   const taps = [...document.querySelectorAll('button,select,textarea,input,a')].filter((e) => vis(e) && !e.matches('input[type=checkbox],input[type=radio],input[type=hidden],input[type=range]') && (e.matches('button,select,textarea,input') || rgba(getComputedStyle(e).backgroundColor)[3] > 0.1));
   const small = taps.filter((e) => e.getBoundingClientRect().height < 43.5).map((e) => name(e) + ' ' + Math.round(e.getBoundingClientRect().height) + 'px');
-  return { taps: taps.length, small: small.length, smallNames: [...new Set(small)].slice(0, 5), headerBottom: Math.round(hb), pictureFirst, strip: pictureFirst ? Math.round(firstPic - hb) : null, textStarts: firstText === null ? null : Math.round(firstText - hb), overflowX: document.documentElement.scrollWidth - innerWidth };
+  return { taps: taps.length, small: small.length, smallNames: [...new Set(small)].slice(0, 5), headerBottom: Math.round(hb), pictureFirst, side, strip: pictureFirst ? Math.round(firstPic - hb) : null, textStarts: firstText === null ? null : Math.round(firstText - hb), overflowX: document.documentElement.scrollWidth - innerWidth };
 }
 
 async function menu() {
@@ -594,7 +603,7 @@ await safe('left-edge', async () => {
   const e = edgeInfo = need(await ev(edges));
   const refs = [e.logoLeft, e.h2Left].filter((v) => v !== null);
   const off = e.h1Left !== null && refs.length > 0 && !refs.some((x) => Math.abs(x - e.h1Left) <= 2);
-  verdict('left-edge', !off && e.orphans.length === 0, `headline starts at ${e.h1Centred ? 'centre' : e.h1Left} px, logo at ${e.logoLeft}, section headings at ${e.h2Edges.join(', ') || 'none'}${e.orphans.length ? '; heading(s) on an edge nothing else shares' + list(e.orphans) : ''}`);
+  verdict('left-edge', !off && e.orphans.length === 0, `${e.h1Inset !== null ? `headline sits ${e.h1Inset} px inside a framed photograph whose edge is at ${e.h1Left}` : `headline starts at ${e.h1Centred ? 'centre' : e.h1Left}`} px, logo at ${e.logoLeft}, section headings at ${e.h2Edges.join(', ') || 'none'}${e.orphans.length ? '; heading(s) on an edge nothing else shares' + list(e.orphans) : ''}`);
   verdict('list-indent', e.indents.length === 0, `${e.indents.length} list(s) left at the browser's 40 px indent${list(e.indents)}`);
 });
 
@@ -674,7 +683,8 @@ await safe('phone', async () => {
   const t = need(await ev(phoneTop, { width: 390, height: 844 }));
   const n = need(await ev(phoneTop, { width: 320, height: 700 }));
   verdict('phone-overflow', t.overflowX <= 0 && n.overflowX <= 0, `sideways scroll: ${Math.max(0, t.overflowX)} px at 390, ${Math.max(0, n.overflowX)} px at 320`);
-  if (t.pictureFirst) verdict('phone-top-strip', t.strip <= 8, `the opening picture starts ${t.strip} px below the bar at 390 px wide (a blank strip over 8 px is flagged)`);
+  const framedPhone = t.pictureFirst && t.side >= 8 && t.strip <= t.side + 8;
+  if (t.pictureFirst) verdict('phone-top-strip', t.strip <= 8 || framedPhone, framedPhone ? `the opening picture is framed at 390 px wide: ${t.side} px of page at each side and ${t.strip} px below the bar (a strip wider than the side margin is flagged)` : `the opening picture starts ${t.strip} px below the bar at 390 px wide (a blank strip over 8 px is flagged)`);
   else add('phone-top-strip', 'info', `text opens the page at 390 px wide, ${t.textStarts} px below the bar`);
   verdict('phone-tap-size', t.small === 0, `${t.small} of ${t.taps} button(s) and form field(s) under 44 px tall at 390 px wide${list(t.smallNames, 5)}`);
   const d = need(await ev(deadSpace, { width: 390, height: 844 }));
