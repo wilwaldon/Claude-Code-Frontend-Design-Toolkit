@@ -13,6 +13,8 @@ import { createInterface } from 'node:readline';
 
 export const PROFILE = `(() => {
   const vis = (e) => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 2 && r.height > 2 && s.visibility !== 'hidden' && s.display !== 'none'; };
+  // The height of a picture that shows, after every ancestor that clips has cut it down.
+  const shownHeight = (e) => { const b = e.getBoundingClientRect(); let top = b.top, bottom = b.bottom; for (let n = e.parentElement; n && n !== document.documentElement; n = n.parentElement) { if (getComputedStyle(n).overflowY !== 'visible') { const r = n.getBoundingClientRect(); top = Math.max(top, r.top); bottom = Math.min(bottom, r.bottom); } } return Math.max(0, bottom - top); };
   const all = [...document.querySelectorAll('body *')].filter(vis);
   const H = document.documentElement.scrollHeight, W = innerWidth;
   const own = (e) => [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent.trim()).join(' ');
@@ -56,7 +58,7 @@ export const PROFILE = `(() => {
     indicators: borders.filter((b) => b.indicator).length,
     thickBorders: borders.filter((b) => b.max >= 2 && !b.indicator).length,
     mediaAreaShare: +(mediaArea / (H * W)).toFixed(2), photos,
-    tallImages: [...document.querySelectorAll('img,video,picture')].filter(vis).filter((e) => e.getBoundingClientRect().height > innerHeight * (e.getBoundingClientRect().top + scrollY < innerHeight * 0.5 || e.getBoundingClientRect().width >= innerWidth * 0.95 ? 1.02 : 0.8)).length,
+    tallImages: [...document.querySelectorAll('img,video,picture')].filter(vis).filter((e) => shownHeight(e) > innerHeight * (e.getBoundingClientRect().top + scrollY < innerHeight * 0.5 || e.getBoundingClientRect().width >= innerWidth * 0.95 ? 1.02 : 0.8)).length,
     shadowed: all.filter((e) => getComputedStyle(e).boxShadow !== 'none').length,
     sectionPadMedian: pads.length ? pads[Math.floor(pads.length / 2)] : null,
     sectionPadMax: pads.length ? pads[pads.length - 1] : null,

@@ -67,6 +67,7 @@ Look at the rendered result when any tool here can render it: a browser tool, a 
 9. Half-empty rows at the wide width: look down the right half of the page below the opening. A paragraph, list, form or picture taller than about five lines of text, with the right two fifths of its row blank, is a hole. Give the row a second column, set a short text larger so it runs past the middle, split two paragraphs into two columns, or lay a form's fields in two columns.
 10. Grounds: on a page of four or more sections, scroll from the top to the footer and count the backgrounds. One background all the way down is too few unless the user asked for it.
 11. Photographs: put every photograph on the page side by side and look at the light. A frame in sun under a blue sky among overcast ones, or one dark frame among bright ones, is replaced, cropped or removed now. It is not left for the user in the report.
+12. The opening's entrance, when it has one: with reduced motion on, and with script off, the first screen shows its photograph, headline, line and action in their finished places. With motion, pause the animations at the start, half-way and at the end and look at each frame: no word over a blank ground, nothing cut, nothing left half shown. A screenshot shows a moment and not the movement, so say the entrance was seen in frames and ask the user to watch it once.
 
 Fix what the check finds, then check the fix. Report what was checked and what could not be.
 

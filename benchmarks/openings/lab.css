@@ -1,0 +1,102 @@
+/* Quoin, architects for old houses. Shared by the approved opening studies:
+   tokens, the bar, buttons, the headline's word reveal, and the sections under each opening.
+   Tokens are named for the materials of the houses the practice works on. */
+
+:root {
+  --limewash: #e8e9e4;        /* page ground */
+  --render: #f3f3ef;          /* light text and raised surfaces */
+  --mortar: #dadcd5;          /* footer */
+  --soot: #1e2124;            /* ink */
+  --ash: #555a5e;             /* quieter ink */
+  --chimney: #191c1e;         /* the bar once the page scrolls */
+  --verdigris: #38725f;       /* weathered copper: the accent */
+  --verdigris-hover: #2d5d4d;
+  --verdigris-deep: #24483c;  /* the closing band */
+  --verdigris-pale: #a9d3c2;
+
+  --font: "Newsreader", Georgia, "Times New Roman", serif;
+  --margin: clamp(20px, 3.4vw, 48px);
+  --pad: clamp(64px, 9vw, 128px);
+  --gap: clamp(24px, 3vw, 40px);
+  --bar: 72px;
+  --radius: 4px;
+
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --inout: cubic-bezier(0.76, 0, 0.24, 1);
+}
+@media (max-width: 899px) { :root { --bar: 64px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--bar); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0; background: var(--limewash); color: var(--soot);
+  font-family: var(--font); font-size: 1.125rem; line-height: 1.55;
+  font-optical-sizing: auto; -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+
+.wrap { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--margin); }
+.skip { position: absolute; left: var(--margin); top: -100px; z-index: 20; padding: 12px 16px; background: var(--soot); color: var(--render); border-radius: var(--radius); }
+.skip:focus { top: 12px; }
+.photo { filter: saturate(0.92); }
+
+/* ---------- bar */
+.bar { position: sticky; top: 0; z-index: 10; height: var(--bar); background: var(--limewash); color: var(--soot); transition: background-color 0.24s, color 0.24s; }
+.bar.solid { background: var(--chimney); color: var(--render); }
+.bar-row { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 1.375rem; font-weight: 500; letter-spacing: -0.01em; text-decoration: none; }
+.mark { display: grid; gap: 2px; width: 18px; }
+.mark i { display: block; height: 4px; background: var(--verdigris); border-radius: 1px; transition: background-color 0.24s; }
+.mark i:nth-child(2) { width: 11px; }
+.bar.solid .mark i { background: var(--verdigris-pale); }
+.menu ul { display: flex; gap: clamp(20px, 2.6vw, 40px); }
+.menu a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.0625rem; text-decoration: none; }
+.menu a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+
+/* ---------- buttons */
+.button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px;
+  background: var(--verdigris); color: #fff; border-radius: var(--radius);
+  font-size: 1.0625rem; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background-color 0.2s;
+}
+.button:hover { background: var(--verdigris-hover); }
+.button.light { background: var(--render); color: var(--soot); }
+.button.light:hover { background: #fff; }
+
+/* ---------- the headline, and its words rising one at a time */
+.display { font-weight: 400; letter-spacing: -0.03em; line-height: 1.02; text-wrap: balance; }
+.display .l { display: block; }
+.display .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.16em; margin-bottom: -0.16em; }
+.display .w > span { display: inline-block; }
+@media (max-width: 699px) { .display .l { display: inline; } }
+
+@keyframes rise { from { transform: translateY(130%); } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(18px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .rise .w > span { animation: rise 0.95s var(--out) backwards; animation-delay: calc(var(--t, 0s) + var(--i, 0) * 60ms); }
+  .fade-up { animation: fade-up 0.85s var(--out) backwards; animation-delay: var(--t, 0s); }
+  /* The entrance waits for the opening photograph, so it never plays over an empty box. */
+  html.js:not(.go) .hero, html.js:not(.go) .hero * { animation-play-state: paused !important; }
+}
+
+/* ---------- sections under the opening */
+.section { padding-block: var(--pad); }
+.heading { font-size: clamp(1.875rem, 1.25rem + 1.6vw, 3rem); font-weight: 400; line-height: 1.1; letter-spacing: -0.025em; max-width: 22em; text-wrap: balance; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(32px, 4vw, 56px); }
+.card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+.card h3 { margin-top: 20px; font-size: 1.5rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; }
+.card p { margin-top: 6px; max-width: 34ch; color: var(--ash); }
+@media (max-width: 799px) { .cards { grid-template-columns: 1fr; } }
+
+.closing { background: var(--verdigris-deep); color: var(--render); }
+.closing-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--gap); }
+.closing .heading { max-width: 15em; }
+
+.foot { background: var(--mortar); color: var(--ash); padding-block: 28px; font-size: 1rem; }
+.foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px var(--gap); }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; }

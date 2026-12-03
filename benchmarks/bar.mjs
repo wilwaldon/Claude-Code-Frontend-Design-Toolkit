@@ -61,18 +61,38 @@ function lib() {
   const backdrop = (e) => { for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const s = getComputedStyle(n); if (n.matches('img,video,canvas,picture') || s.backgroundImage.includes('url(') || s.backgroundImage.includes('gradient(')) return 'image'; const c = rgba(s.backgroundColor); if (c[3] > 0.5) return c; } return [255, 255, 255, 1]; };
   const name = (e) => e.tagName.toLowerCase() + (e.id ? '#' + e.id : e.classList[0] ? '.' + e.classList[0] : '');
   const textLeft = (e) => { const g = document.createRange(); g.selectNodeContents(e); const rs = [...g.getClientRects()].filter((r) => r.width > 1); return rs.length ? Math.round(Math.min(...rs.map((r) => r.left))) : Math.round(e.getBoundingClientRect().left); };
+  // The part of an element that shows: its box cut down by every ancestor that clips. A photograph made
+  // taller than its frame so that it can be cropped or moved is only as tall as the frame to a person.
+  const shown = (e) => {
+    const b = e.getBoundingClientRect(); let top = b.top, bottom = b.bottom, left = b.left, right = b.right;
+    for (let n = e.parentElement; n && n !== document.documentElement; n = n.parentElement) {
+      const s = getComputedStyle(n), r = n.getBoundingClientRect();
+      if (s.overflowY !== 'visible') { top = Math.max(top, r.top); bottom = Math.min(bottom, r.bottom); }
+      if (s.overflowX !== 'visible') { left = Math.max(left, r.left); right = Math.min(right, r.right); }
+    }
+    return { top, bottom, left, right, width: Math.max(0, right - left), height: Math.max(0, bottom - top) };
+  };
   // Rectangles of everything a person reads or looks at: text, pictures, controls.
   const contentRects = (root, skip) => {
     const out = [];
     for (const e of root.querySelectorAll('*')) {
       if (!vis(e) || (skip && skip(e))) continue;
       const s = getComputedStyle(e);
-      if (e.matches('img,video,canvas,svg,picture,input,select,textarea,button,iframe') || s.backgroundImage.includes('url(')) { out.push(e.getBoundingClientRect()); continue; }
+      if (e.matches('img,video,canvas,svg,picture,input,select,textarea,button,iframe') || s.backgroundImage.includes('url(')) { const r = shown(e); if (r.width > 1 && r.height > 1) out.push(r); continue; }
       if (own(e).length > 1) { const g = document.createRange(); g.selectNodeContents(e); for (const r of g.getClientRects()) if (r.width > 1 && r.height > 1) out.push(r); }
     }
     return out;
   };
-  const pinned = (e) => { for (let n = e; n && n.nodeType === 1; n = n.parentElement) if (['fixed', 'sticky'].includes(getComputedStyle(n).position)) return true; return false; };
+  // Inside something fixed or sticky. A sticky block about the size of the window is left out: that is an
+  // opening the rest of the page slides over, and its words and photograph are content like any other.
+  const pinned = (e) => {
+    for (let n = e; n && n.nodeType === 1; n = n.parentElement) {
+      const p = getComputedStyle(n).position;
+      if (p === 'fixed') return true;
+      if (p === 'sticky') { const r = n.getBoundingClientRect(); if (!(r.width >= innerWidth * 0.95 && r.height >= innerHeight * 0.6)) return true; }
+    }
+    return false;
+  };
   return { vis, own, wait, rgba, backdrop, name, textLeft, contentRects, pinned };
 }
 
@@ -194,6 +214,36 @@ function opening() {
   const fallback = measure();
   for (const [e, v, pr] of changed) { if (v) e.style.setProperty('font-family', v, pr); else e.style.removeProperty('font-family'); }
   return { web, fallback, family: family.replace(/["']/g, ''), used };
+}
+
+// The opening's entrance, read from computed styles, because an animation that has finished is no longer
+// in getAnimations(). Counts the animations set on anything in the first window and when the last finite
+// one ends, and says whether the headline is fully shown. Run under reduced motion it answers whether
+// the first screen is then simply finished.
+function entrance() {
+  const secs = (v) => v.split(',').map((t) => (t.trim().endsWith('ms') ? parseFloat(t) / 1000 : parseFloat(t) || 0));
+  let ends = 0, count = 0, endless = 0;
+  for (const e of document.querySelectorAll('body *')) {
+    const r = e.getBoundingClientRect(); if (r.bottom <= 0 || r.top >= innerHeight || r.width === 0) continue;
+    const s = getComputedStyle(e), names = s.animationName.split(',').map((n) => n.trim());
+    if (names.every((n) => n === 'none')) continue;
+    const d = secs(s.animationDuration), l = secs(s.animationDelay), it = s.animationIterationCount.split(',').map((n) => n.trim());
+    names.forEach((n, i) => {
+      if (n === 'none') return;
+      const k = it[i % it.length];
+      if (k === 'infinite') { endless++; return; }
+      count++; ends = Math.max(ends, l[i % l.length] + d[i % d.length] * (parseFloat(k) || 1));
+    });
+  }
+  const h = [...document.querySelectorAll('h1')].find(vis);
+  let shown = null;
+  if (h) {
+    let o = 1; for (let n = h; n && n.nodeType === 1; n = n.parentElement) o *= +getComputedStyle(n).opacity;
+    const faint = [...h.querySelectorAll('*')].some((n) => +getComputedStyle(n).opacity < 0.99);
+    const hr = h.getBoundingClientRect();
+    shown = o >= 0.99 && !faint && hr.height > 0 && hr.top < innerHeight;
+  }
+  return { count, endless, ends: Math.round(ends * 100) / 100, shown };
 }
 
 function edges() {
@@ -551,7 +601,8 @@ async function barBlend() {
     const s = getComputedStyle(bar); const c = rgba(s.backgroundColor); if (c[3] < 0.5) continue;
     const r = bar.getBoundingClientRect();
     const pt = side ? [r.left > innerWidth / 2 ? r.left - 6 : r.right + 6, innerHeight / 2] : [innerWidth / 2, r.bottom + 6];
-    const under = document.elementsFromPoint(pt[0], pt[1]).find((e) => !bar.contains(e)); if (!under) continue;
+    const stack = document.elementsFromPoint(pt[0], pt[1]).filter((e) => !bar.contains(e)); const under = stack[0]; if (!under) continue;
+    if (stack.some((e) => e.matches('img,video,canvas,picture'))) continue;
     const b = backdrop(under); if (!same(c, b)) continue;
     const sec = under.closest('section,footer,main,article') || under;
     const lined = (side ? ['Left', 'Right'] : ['Bottom']).some((k) => s['border' + k + 'Style'] !== 'none' && parseFloat(s['border' + k + 'Width']) > 0 && rgba(s['border' + k + 'Color'])[3] > 0.05) || s.boxShadow !== 'none';
@@ -667,6 +718,14 @@ if (T.firstScreen) await safe('opening', async () => {
   if (!o.fallback) return add('headline-fallback', 'info', 'the headline uses no web font, so there is no fallback to compare');
   const f = o.fallback, narrow = judged(f) && f.share < 66;
   add('headline-fallback', f.lines > 3 || narrow ? 'FAIL' : f.lines !== o.web.lines ? 'warn' : 'pass', `without the web font (${o.family} removed, leaving ${o.used}) the h1 sets in ${f.lines} line(s) against ${o.web.lines} with it${judged(f) ? `, and the opening's words span ${f.share}% of their row` : ''} (target the same line count, 3 or fewer, and two thirds of the row)`);
+});
+
+if (T.firstScreen) await safe('opening-entrance', async () => {
+  const m = need(await ev(entrance)), calm = need(await ev(entrance, { reduced: true }));
+  if (m.count === 0) add('opening-entrance', 'info', `no entrance animation on the first screen${m.endless ? `; ${m.endless} endless animation(s)` : ''}`);
+  else add('opening-entrance', m.ends > 3.5 ? 'warn' : 'pass', `${m.count} entrance animation(s) on the first screen, the last ending ${m.ends} s after it starts (flagged over 3.5 s)${m.endless ? `; ${m.endless} endless animation(s) after it` : ''}`);
+  const moving = calm.count + calm.endless;
+  add('opening-reduced-motion', calm.shown === false ? 'FAIL' : moving ? 'warn' : 'pass', `under reduced motion the headline is ${calm.shown === false ? 'not fully shown' : calm.shown ? 'fully shown' : 'not found'} and ${moving} animation(s) are still set on the first screen (target shown, 0)`);
 });
 
 let edgeInfo = null;

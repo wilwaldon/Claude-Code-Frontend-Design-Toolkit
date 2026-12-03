@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quoin · Architects for old houses</title>
+<meta name="description" content="Quoin designs extensions and renovations of old houses for the people who live in them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lab.css">
+<style>
+/* Opening D: a doorway at the foot of the page opens onto the whole window, the words arrive in its sky,
+   and the page slides up over it. */
+.bar--over { position: absolute; left: 0; right: 0; top: 0; background: transparent; }
+html.js .bar--over { position: fixed; }
+.bar--over.solid { background: var(--chimney); }
+
+.hero { --p: 0; position: sticky; top: 0; height: 100svh; min-height: 540px; overflow: hidden; background: var(--limewash); }
+.shot { position: absolute; inset: 0; overflow: hidden; }
+.shot img {
+  position: absolute; left: 0; top: 0; width: 100%; height: 114%; object-fit: cover; object-position: 50% 0;
+  transform-origin: 50% 100%;
+  scale: calc(1 + var(--p) * 0.05); filter: saturate(0.92) brightness(calc(1 - var(--p) * 0.18));
+}
+.hero .words { position: relative; padding-top: calc(var(--bar) + clamp(24px, 6.5vh, 72px)); translate: 0 calc(var(--p) * -64px); opacity: calc(1 - var(--p) * 1.9); }
+.hero h1 { font-size: clamp(2.75rem, 1.1rem + 3.9vw, 4.5rem); max-width: 13em; }
+.hero .lede { margin-top: clamp(18px, 2.4vw, 32px); max-width: 34ch; font-size: 1.25rem; line-height: 1.45; color: #2c3134; text-wrap: balance; }
+.hero .button { margin-top: clamp(18px, 2.2vw, 28px); }
+.over { position: relative; z-index: 1; background: var(--limewash); }
+@media (max-width: 699px) {
+  .shot img { object-position: 64% 0; }
+  .hero .lede { font-size: 1.125rem; max-width: 30ch; }
+}
+
+@keyframes doorway { from { clip-path: inset(36% 38% 0 38% round 4px 4px 0 0); } to { clip-path: inset(0 0 0 0 round 0 0 0 0); } }
+@keyframes doorway-phone { from { clip-path: inset(56% 30% 0 30% round 4px 4px 0 0); } to { clip-path: inset(0 0 0 0 round 0 0 0 0); } }
+@keyframes step-back { from { transform: scale(1.2); } }
+@media (prefers-reduced-motion: no-preference) {
+  .shot { animation: doorway 1.6s var(--inout) backwards; }
+  .shot img { animation: step-back 1.6s var(--inout) backwards; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 699px) {
+  .shot { animation-name: doorway-phone; }
+}
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar bar--over" id="top">
+  <div class="wrap bar-row">
+    <a class="brand" href="#top" aria-label="Quoin, back to top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Quoin</a>
+    <nav class="menu" aria-label="Page sections">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" data-recede aria-labelledby="hero-h">
+    <div class="shot">
+      <img class="photo" data-opening
+        src="https://images.unsplash.com/photo-1776163656728-d52c9cbf29f0?w=1800&q=80&auto=format&fit=crop"
+        srcset="https://images.unsplash.com/photo-1776163656728-d52c9cbf29f0?w=900&q=80&auto=format&fit=crop 900w,
+                https://images.unsplash.com/photo-1776163656728-d52c9cbf29f0?w=1800&q=80&auto=format&fit=crop 1800w,
+                https://images.unsplash.com/photo-1776163656728-d52c9cbf29f0?w=2600&q=80&auto=format&fit=crop 2600w"
+        sizes="100vw" width="1800" height="1200" fetchpriority="high"
+        alt="An old red brick house with tall chimneys and white windows under a wide grey sky"
+        data-placeholder="One of the practice's own houses under an overcast sky, with the upper half of the frame empty">
+    </div>
+    <div class="wrap words">
+      <h1 id="hero-h" class="display rise" style="--t: 1.1s">
+        <span class="l"><span class="w" style="--i:0"><span>More</span></span> <span class="w" style="--i:1"><span>room,</span></span> <span class="w" style="--i:2"><span>in</span></span> <span class="w" style="--i:3"><span>the</span></span> <span class="w" style="--i:4"><span>house</span></span></span>
+        <span class="l"><span class="w" style="--i:5"><span>you</span></span> <span class="w" style="--i:6"><span>already</span></span> <span class="w" style="--i:7"><span>love</span></span></span>
+      </h1>
+      <p class="lede fade-up" style="--t: 1.75s">Quoin designs extensions and renovations of old houses for the people who live in them.</p>
+      <a class="button fade-up" style="--t: 1.9s" href="#contact">Tell us about your house</a>
+    </div>
+  </section>
+
+  <div class="over">
+    <section class="section" id="work" aria-labelledby="work-h">
+      <div class="wrap">
+        <h2 id="work-h" class="heading">Extensions, renovations and repairs to old houses</h2>
+        <div class="cards">
+          <article class="card">
+            <img class="photo" loading="lazy" width="1200" height="900"
+              src="https://images.unsplash.com/photo-1663337048816-2cac387bee81?w=1200&q=80&auto=format&fit=crop&ar=4:3"
+              alt="A white kitchen with a long island and a timber worktop in a new extension"
+              data-placeholder="A finished extension seen from inside, in daylight">
+            <h3>Extensions</h3>
+            <p>A kitchen or a garden room added at the back, in brick, timber or glass that suits the house.</p>
+          </article>
+          <article class="card">
+            <img class="photo" loading="lazy" width="1200" height="900"
+              src="https://images.unsplash.com/photo-1504624720567-64a41aa25d70?w=1200&q=80&auto=format&fit=crop&ar=4:3"
+              alt="A converted loft with old oak beams, rooflights and a timber table"
+              data-placeholder="A converted loft or reworked room, in daylight">
+            <h3>Renovations</h3>
+            <p>Rooms opened up, lofts converted and old plans reworked for the way you live now.</p>
+          </article>
+          <article class="card">
+            <img class="photo" loading="lazy" width="1200" height="900"
+              src="https://images.unsplash.com/photo-1780547300423-c6a539738adb?w=1200&q=80&auto=format&fit=crop&ar=4:3"
+              alt="A living room in an old house with a bay window, a brick fireplace and a timber floor"
+              data-placeholder="A repaired room with its original windows, in daylight">
+            <h3>Repairs</h3>
+            <p>Sash windows, lime plaster and roofs put right with the materials the house was built with.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section closing" id="contact" aria-labelledby="contact-h">
+      <div class="wrap closing-row">
+        <h2 id="contact-h" class="heading">Tell us about your house, and we will come and see it</h2>
+        <a class="button light" href="mailto:hello@quoin.example">Write to Quoin</a>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="wrap foot-row">
+        <p>Quoin, architects for old houses</p>
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<script src="lab.js" defer></script>
+</body>
+</html>

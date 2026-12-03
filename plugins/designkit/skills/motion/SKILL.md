@@ -54,7 +54,7 @@ Keyboard-initiated actions and anything a power user repeats should feel instant
 | Large or full-screen change | 300 to 500 ms | ease-in-out |
 | Expressive, once | Up to about 800 ms | authored curve or spring |
 
-Rules behind the table: duration grows with distance travelled and size of the element, and shrinks with frequency of use. Entering elements decelerate into place. Elements moving from one point to another on screen accelerate and decelerate. Exits are quicker than entrances because the user has already decided. Linear easing is for continuous things such as spinners and progress, not for movement. Before writing motion tokens, a spring, a stagger, a loading indicator or a scroll-linked effect, read [references/timing.md](references/timing.md).
+Rules behind the table: duration grows with distance travelled and size of the element, and shrinks with frequency of use. The one longer case is a page's opening entrance, played once when the page loads: a photograph that opens or settles across the whole first screen may take 1.5 to 2.6 s, with every part arrived within about 3 s, because it covers the largest distance on the page and nobody is waiting on it to act. That is a house choice, and it applies to nothing a person triggers. Entering elements decelerate into place. Elements moving from one point to another on screen accelerate and decelerate. Exits are quicker than entrances because the user has already decided. Linear easing is for continuous things such as spinners and progress, not for movement. Before writing motion tokens, a spring, a stagger, a loading indicator or a scroll-linked effect, read [references/timing.md](references/timing.md).
 
 ### 4. Choreograph by subtraction
 

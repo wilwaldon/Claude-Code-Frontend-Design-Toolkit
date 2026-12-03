@@ -148,12 +148,24 @@ Measured on every benchmark run. Marketing means agency, studio, SaaS and store 
 | Sideways rows of images that cannot be swiped on touch, dragged with a mouse, and moved with arrow keys | 0 | 0 | 0 |
 | Marquees that show buttons (owner's decision, 2026-12-01: none are needed when the row moves and can be swiped), that keep moving under a pointer or under reduced motion, or that show a jump at the loop. One pause button, hidden until keyboard focus, is kept for keyboard and screen-reader users | 0 | 0 | 0 |
 | First screen | one headline, one line, one action, one image | n/a | lead story and its image |
+| The opening's entrance (0.4.22): the time from its start to the end of its last animation, read from the styles. The 3.5 s limit is ours, so a warning | 3.5 s or less | n/a | n/a |
+| Under reduced motion, the main headline fully shown and no animation set on the first screen (0.4.22) | shown, 0 | n/a | n/a |
 
 How borders are counted, since 2026-12-01: a side counts only if it is visible (it has a style, a width and a colour that is not transparent). Round markers of 16 px or less are not borders. A one-sided underline on a link, button or tab is an indicator: it is reported separately and may be 2 px or thicker, as may a focus ring. Border counts in the measured-profile table above were taken before this change and include transparent borders.
 
 These are floors for looking designed, taken from the references. Meeting them does not make a page good. The owner's eye is the final test.
 
 `node benchmarks/bar.mjs <run-dir>` checks a built page against this table and prints one pass or fail line per row, so that a fault the owner has already named is caught before the owner sees it again. Four rows stay with the eye and are printed as such: text over a photograph clear of its subject, photographs as one set, display text filling its row, and a moving row's behaviour under a pointer. TESTING.md lists what each check measures and its limits.
+
+## Approved openings
+
+On 2026-12-02 the owner asked for work on the opening itself. Three first screens for one page were built by hand and shown live: A, a framed photograph whose frame opens like a door; B, one photograph filling the window with the headline in its sky and the page sliding up over it; and C, a very large headline with a photograph under it that widens as the page scrolls. The owner called A and B a tie. D was then built to join them: A's door, standing on the bottom edge of the window, opening onto B's full window.
+
+The owner's answer on D, 2026-12-02: this is not a final decision; add it to the list of good things; keep D and A and B.
+
+So all three are approved and none is chosen over the others. They are options a build may reach for, in the same way the full-window opening is an option and not a default. C was not picked and is not on the list. The pages are kept in `benchmarks/openings/`, and how to build each is in `creative-direction/references/section-effects.md` under "Opening entrances".
+
+What the owner approved is how these look and move in a browser. Whether a build that follows the written recipe produces the same thing has not been tested: no page has been built on 0.4.22.
 
 ## The imagery problem
 

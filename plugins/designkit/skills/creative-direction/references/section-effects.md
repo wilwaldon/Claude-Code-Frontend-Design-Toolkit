@@ -40,11 +40,57 @@ Build it on the same native scroll area as the strip, so swiping and dragging ke
 
 Check, with a browser tool: `scrollLeft` grows over two seconds with nothing touching the row; it stays still while a pointer is over it and after the hidden pause button is pressed; it stays still under reduced motion; a drag and an arrow key each move it; no button in the section is visible until it has keyboard focus; pushing `scrollLeft` past one set's width brings it back by that width. Report each as measured, or say it was not checked.
 
-## Opening image that grows
+## Opening entrances
 
-On the first screen, the main photograph starts slightly small or slightly cropped and settles to its full size over 600 to 900 ms as the page loads. Once, on load, never again on scroll. Animate `transform` or `clip-path`, not width and height. Under reduced motion the image is simply there.
+The first screen's one composed entrance. The owner approved three on 2026-12-02. All three are good and none is the default: pick the one that fits the opening the plan chose, say which in the plan, and do not give a second page for the same user the same one without a reason. A plainer entrance is still right for a quiet page or a first screen that already has another moving part: the photograph settles from slightly large over 600 to 900 ms and the words are simply there.
 
-Suits a page whose first screen is one large photograph. Skip it when the first screen already has another moving part.
+Every entrance is built the same way:
+
+1. **The finished page is the base style.** Write the first screen as it looks when the entrance is over. Add the entrance as `@keyframes` that give only a `from` state, with `animation-fill-mode: backwards`, inside `@media (prefers-reduced-motion: no-preference)`. With script off, and under reduced motion, the first screen is finished and complete. Never hide content with a class that script has to remove.
+2. **Wait for the photograph.** An entrance that plays over an empty box is worse than none. An inline script in the `head` puts a class on `html`. While that class is there and a second one is not, every animation in the opening has `animation-play-state: paused`. Add the second class when the opening image's `decode()` settles, or after 1.5 s, whichever comes first. Give that image `fetchpriority="high"` and never `loading="lazy"`.
+3. **One order.** The photograph moves first and the words follow it: the headline, then the supporting line, then the action. Everything has arrived within about 3 s of the photograph being ready. That is longer than the 800 ms usually allowed for one expressive moment, and it is a choice: the entrance plays once, covers the whole first screen, and nothing waits on it. After that nothing on the first screen moves by itself, except a drift too slow to notice at a glance.
+4. **The headline rises word by word.** Each word sits in an `inline-block` mask with `overflow: hidden`. The word inside rises from `translateY(130%)` over about 900 ms, each word 60 ms after the one before. Started closer than 130%, the tops of the waiting words show in the mask. Give the mask `padding-bottom: 0.16em` and the same negative margin so descenders are not cut. The `h1` stays one element with real spaces between the words, so it is read aloud as one sentence. The line and the action fade up over 18 px.
+5. **Two easings.** A shape that opens starts slowly and ends slowly: `cubic-bezier(0.76, 0, 0.24, 1)`. Words and fades start fast and settle for a long time: `cubic-bezier(0.16, 1, 0.3, 1)`.
+6. **Parts that follow the scroll are small.** Where an entrance below says a part follows the scroll, set one custom property from 0 to 1 on the opening, from a passive scroll listener that writes inside `requestAnimationFrame`. Let CSS `calc()` turn it into `scale`, `translate` or `filter`. Use the separate `scale` and `translate` properties for this, so they do not fight the entrance's `transform`. Leave the property at 0 under reduced motion. Never change the scroll itself.
+
+### A frame that opens
+
+For the framed opening: a photograph in a frame the width of the content, the headline over its lower left corner on a scrim that rises from the bottom, and the line and the action at the lower right from about 1024 px, or under the frame below that.
+
+- The frame starts as a narrow upright slot in its own middle, `clip-path: inset(9% 41% 9% 41% round 4px)` with the frame's own radius, and opens to the whole frame over about 1.5 s. Meanwhile the photograph inside settles from `scale: 1.24` to 1, so the picture seems to step back as the frame widens.
+- The headline starts as the frame finishes, about 1 s in. The line and the action follow half a second later.
+- Afterwards the photograph may drift by about 5% over half a minute, back and forth.
+- On scroll: make the photograph 112% of the frame's height and move it down by up to 4.5% of its height as the first screen leaves. The frame then reads as a window with depth behind it.
+
+### Words in the calm, and the page slides over
+
+For the full-window opening when the upper half of the photograph is calm and pale: open sky, a plain wall, still water. The headline, the line and the action sit at the top left over the calm part in the page's own ink, with no scrim. The subject fills the lower half.
+
+- The photograph settles from `scale(1.08)` over about 2.6 s. The headline starts 350 ms in, the line and the action about 700 ms after it.
+- The opening is `position: sticky; top: 0` at the height of the window. Everything after it, the footer included, sits in one wrapper with `position: relative`, a `z-index` above the opening and the page's ground as its background. The rest of the page then slides up over the photograph, which stays where it is.
+- On scroll: the words lift by up to 64 px and have faded out by half-way, and the photograph grows by 5% and dims by up to 18%. Dimmed further, a pale photograph turns muddy.
+- The menu bar sits over the photograph with no background of its own, and takes a solid ground once the page has covered the opening.
+- Crop with `object-position`, and where needed a picture taller than its box, so a sign, a face or a number plate at an edge is out of the window.
+
+### A doorway onto the full window
+
+The two above joined: the frame's opening, onto the full window. The finished state is the same as "Words in the calm".
+
+- The first screen starts as the page's plain ground, with the photograph showing through a narrow doorway that stands on the bottom edge of the window: `clip-path: inset(36% 38% 0 38% round 4px 4px 0 0)` on a wrapper round the image. On a phone the doorway is lower and narrower, about `inset(56% 30% 0 30%)`.
+- It opens to the whole window over 1.6 s, while the photograph steps back from `scale(1.2)` with `transform-origin` at the bottom centre, so the subject stays standing on the bottom edge.
+- The headline starts at about 1.1 s, when the opening has already passed where the words sit, so no word rises over the plain ground. The line and the action follow about 700 ms later.
+- Then the page slides over it, as above.
+
+Choosing between them: a page that is light and framed elsewhere takes the frame. A photograph with a calm upper half takes the words in the calm, and takes the doorway when the page can afford a slower, more staged first second. A photograph that is busy all over takes none of these with words on it: put the words beside or above it.
+
+Check, with a browser tool:
+
+- Under reduced motion, and again with script off, the first screen shows the photograph, the headline, the line and the action in their finished places, and no animation is running.
+- With motion, pause the opening's animations at the start, half-way and at the end, and look at each frame. No word sits over a blank ground or is cut by a clip, and nothing is left half shown at the end.
+- At 390 px wide the same holds, and the headline's line count is the same with and without its web font.
+- After scrolling one window down, the section that follows covers the opening fully and its text is on its own ground.
+
+Screenshots show moments, not movement. Report the timings as built and the frames as seen, and ask the user to watch the entrance once.
 
 ## Statement revealed in parts
 
@@ -82,4 +128,4 @@ Check, with a browser tool at 1440 by 900: scroll through the section in steps a
 
 ## Adding to this list
 
-An effect is added when the owner asks for it or approves it in a finished page. Each entry says what it is for, what it is not for, how people operate it by hand, what happens under reduced motion and how to check it.
+An effect is added when the owner asks for it or approves it in a finished page or a study. Being on this list means it is good to use, not that it must be used: the owner has kept several openings side by side without choosing one. Each entry says what it is for, what it is not for, how people operate it by hand, what happens under reduced motion and how to check it.
