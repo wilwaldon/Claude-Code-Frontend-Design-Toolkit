@@ -53,12 +53,20 @@ Photographs picked one slot at a time look like stock: one warm, one blue, one a
 This is one way to open a page and a choice made per page. Use this section when the plan chose it: one photograph fills the window, and the headline, one line and the action sit over it. When no photograph passes the first point below, open with the picture beside the headline.
 
 - Choose the photograph for this job. A third or more of it is calm, such as sky, wall, water, mist or floor, and the subject sits in the rest. Place the text over the calm part and keep it off the subject.
+- The text is all three: the headline, the line and the action. Each sits on the calm part with 16 px or more between it and the subject, at every width. A phone is the hard case. Its window is upright, so a wide photograph keeps its height and loses its sides, and the three stacked need about half the window. A photograph whose calm part is under half its height will not hold them there.
+- When the calm part is too short at some width, take the first of these that works, then look again:
+  1. Move the picture. At that width make it taller than its box and align it to the top, such as `height: 125%` with `object-position: 50% 0`. The calm part grows and the subject moves down. Stop before the subject loses more than its lower fifth, or a side that matters.
+  2. Set the words smaller at that width: the headline at the small end of its range and the line at body size. Keep the line 28 characters or more wide.
+  3. Move the line and the action to the foot of the window, on the page's left edge, over a scrim that rises from the bottom edge and is only as strong as the line needs. The headline keeps the calm part to itself. This is a choice: it keeps the photograph whole and puts the action near the thumb.
+  4. Find another photograph, or open with the picture beside the headline.
+- Never leave the action on the subject, and never squeeze the line into a narrow column to pass between parts of the subject. A button over a roof or a face hides what the photograph is of.
 - The text holds a contrast of 4.5:1 at its worst point. Use a gradient scrim only as strong as that needs, and only on the text's side. A dark veil over the whole picture throws the photograph away.
 - The headline is quiet: 48 to 64 px on desktop at regular or medium weight. The picture is the loud thing.
 - On the first screen the menu may sit over the photograph with no bar of its own. Once the page scrolls it takes a solid background that differs from every section it passes.
 - The text block starts on the page's own left edge, the one the logo and the section headings below use. It is not moved to an edge of its own to dodge the subject: move the picture instead, with `object-position`, or choose another photograph.
 - The picture is no taller than the window, and its subject stays in frame on a phone: set `object-position` and look at it 390 px wide.
-- Check: take a screenshot of the first screen at 1440 and at 390 px wide and look at where the words fall. If any line of the headline crosses the subject, such as a face, a building or a product, the opening is not finished. Fix it and look again.
+- Check: take a screenshot of the first screen at 1440 and at 390 px wide and look at where the words fall. If any line of the headline or of the supporting line, or any part of the action, crosses the subject, such as a face, a building or a product, or comes within 16 px of it, the opening is not finished. Fix it and look again.
+- Where you can run script in the page, measure as well as look. For each of the three, read the photograph's pixels under it and 16 px round it. A calm area is one tone and smooth. When more than about 5% of those pixels are far from the area's middle brightness, or change sharply within two pixels, part of the subject is under the words. Say in the report whether this was measured or only seen.
 
 ## Using Unsplash placeholders
 

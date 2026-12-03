@@ -71,6 +71,7 @@ For the full-window opening when the upper half of the photograph is calm and pa
 - On scroll: the words lift by up to 64 px and have faded out by half-way, and the photograph grows by 5% and dims by up to 18%. Dimmed further, a pale photograph turns muddy.
 - The menu bar sits over the photograph with no background of its own, and takes a solid ground once the page has covered the opening.
 - Crop with `object-position`, and where needed a picture taller than its box, so a sign, a face or a number plate at an edge is out of the window.
+- The calm part holds the headline, the line and the action at every width, each 16 px or more from the subject. On a phone it often cannot, because the three stacked need about half the window. "Text over a photograph" in imagery.md gives the order to follow then: move the picture, set the words smaller, then move the line and the action to the foot of the window. The entrance is unchanged by any of them.
 
 ### A doorway onto the full window
 
@@ -88,6 +89,7 @@ Check, with a browser tool:
 - Under reduced motion, and again with script off, the first screen shows the photograph, the headline, the line and the action in their finished places, and no animation is running.
 - With motion, pause the opening's animations at the start, half-way and at the end, and look at each frame. No word sits over a blank ground or is cut by a clip, and nothing is left half shown at the end.
 - At 390 px wide the same holds, and the headline's line count is the same with and without its web font.
+- With the entrance over, at 1440 and at 390 px wide, the headline, the line and the action each sit on the calm part of the photograph, 16 px or more from its subject. Measure it where script can run, as imagery.md describes.
 - After scrolling one window down, the section that follows covers the opening fully and its text is on its own ground.
 
 Screenshots show moments, not movement. Report the timings as built and the frames as seen, and ask the user to watch the entrance once.

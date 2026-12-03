@@ -93,7 +93,7 @@ function lib() {
     }
     return false;
   };
-  return { vis, own, wait, rgba, backdrop, name, textLeft, contentRects, pinned };
+  return { vis, own, wait, rgba, backdrop, name, textLeft, contentRects, pinned, shown };
 }
 
 function words() {
@@ -244,6 +244,67 @@ function entrance() {
     shown = o >= 0.99 && !faint && hr.height > 0 && hr.top < innerHeight;
   }
   return { count, endless, ends: Math.round(ends * 100) / 100, shown };
+}
+
+// Where the opening's words fall on the photograph behind them. For the headline, the line and the
+// action, reads the photograph's pixels under each box with 16 px round it, and reports the share that
+// is not calm: far from the box's middle brightness (more than 40 of 255), or rough (brightness changing
+// by more than 16 across 2 px). The larger of the two is reported, because a box wholly over a roof is
+// all one tone and only its texture gives it away. Sky, a wall or still water read as almost nothing.
+// Also the contrast of the text against the worst twentieth of what is behind it. Only read when the
+// words sit straight on the photograph: a scrim or a ground of their own is not in the photograph's
+// pixels. Needs the image host to allow cross-origin reads. The thresholds are ours.
+async function openingWords() {
+  const h = [...document.querySelectorAll('h1')].find(vis); if (!h) return { why: 'no headline' };
+  const sec = h.closest('section,header,main > div') || document.body;
+  const text = (e) => { const g = document.createRange(); g.selectNodeContents(e); return [...g.getClientRects()].filter((r) => r.width > 1 && r.height > 1); };
+  const box = (rs) => ({ top: Math.min(...rs.map((r) => r.top)), bottom: Math.max(...rs.map((r) => r.bottom)), left: Math.min(...rs.map((r) => r.left)), right: Math.max(...rs.map((r) => r.right)) });
+  const hb = box(text(h).length ? text(h) : [h.getBoundingClientRect()]);
+  const img = [...sec.querySelectorAll('img')].filter(vis).find((i) => { const r = i.getBoundingClientRect(); return r.width >= 150 && r.top <= hb.top + 1 && r.bottom >= hb.bottom - 1 && r.left <= hb.left + 1 && r.right >= hb.right - 1; });
+  if (!img) return { why: 'the headline is not set over a photograph' };
+  const ground = (s) => rgba(s.backgroundColor)[3] > 0.03 || s.backgroundImage !== 'none';
+  const veil = [...sec.querySelectorAll('*'), sec].some((e) => ['::before', '::after'].some((q) => { const s = getComputedStyle(e, q); return s.content !== 'none' && s.display !== 'none' && ground(s) && parseFloat(s.width) * parseFloat(s.height) > 40000; }));
+  if (veil) return { why: 'a scrim is drawn over the photograph' };
+  const els = [[h, 'headline']];
+  for (const e of sec.querySelectorAll('p')) if (vis(e) && !e.closest('nav,h1') && !pinned(e) && own(e).length > 2) els.push([e, 'line']);
+  for (const e of sec.querySelectorAll('a,button')) { const para = e.closest('p'); if (vis(e) && !e.closest('nav,h1') && !(para && own(para).length > 2) && !pinned(e) && !e.matches('.skip,[class*="skip"]')) els.push([e, 'action']); }
+  const im = new Image(); im.crossOrigin = 'anonymous';
+  const ok = await new Promise((done) => { im.onload = () => done(true); im.onerror = () => done(false); im.src = img.currentSrc || img.src; setTimeout(() => done(false), 15000); });
+  if (!ok) return { why: 'the photograph could not be read' };
+  const R = img.getBoundingClientRect(), V = shown(img), cs = getComputedStyle(img);
+  const fit = cs.objectFit, sc = fit === 'fill' ? null : fit === 'contain' ? Math.min(R.width / im.naturalWidth, R.height / im.naturalHeight) : Math.max(R.width / im.naturalWidth, R.height / im.naturalHeight);
+  const dw = sc ? im.naturalWidth * sc : R.width, dh = sc ? im.naturalHeight * sc : R.height;
+  const pos = cs.objectPosition.split(' '), at = (v, free) => (v.endsWith('%') ? free * parseFloat(v) / 100 : parseFloat(v) || 0);
+  const ox = R.left + at(pos[0] || '50%', R.width - dw), oy = R.top + at(pos[1] || '50%', R.height - dh);
+  const lum = (r, g, b) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+  const pad = 16, parts = [];
+  for (const [e, what] of els) {
+    const rs = what === 'action' ? [e.getBoundingClientRect()] : text(e); if (!rs.length) continue;
+    const b = box(rs);
+    const L = Math.max(b.left - pad, V.left, 0), T = Math.max(b.top - pad, V.top, 0), Rt = Math.min(b.right + pad, V.right, innerWidth), B = Math.min(b.bottom + pad, V.bottom, innerHeight);
+    const w = Math.round(Rt - L), ht = Math.round(B - T); if (w < 8 || ht < 8) continue;
+    const stack = document.elementsFromPoint((b.left + b.right) / 2, (b.top + b.bottom) / 2), upto = stack.indexOf(img);
+    if (upto < 0) continue;
+    const s = getComputedStyle(e), filled = what === 'action' && rgba(s.backgroundColor)[3] > 0.5;
+    const backed = stack.slice(0, upto).some((n) => !(filled && (n === e || e.contains(n))) && ground(getComputedStyle(n)));
+    if (backed) { parts.push({ what, backed: true }); continue; }
+    const c = document.createElement('canvas'); c.width = w; c.height = ht;
+    const x = c.getContext('2d', { willReadFrequently: true }); if (cs.filter && cs.filter !== 'none') x.filter = cs.filter;
+    x.drawImage(im, ox - L, oy - T, dw, dh);
+    let d; try { d = x.getImageData(0, 0, w, ht).data; } catch { return { why: 'the photograph could not be read' }; }
+    const ys = new Float32Array(w * ht); for (let k = 0; k < ys.length; k++) ys[k] = 0.2126 * d[k * 4] + 0.7152 * d[k * 4 + 1] + 0.0722 * d[k * 4 + 2];
+    const mid = Float32Array.from(ys).sort()[ys.length >> 1];
+    let off = 0, rough = 0; for (let yy = 0; yy < ht; yy++) for (let xx = 0; xx < w; xx++) { const k = yy * w + xx; if (Math.abs(ys[k] - mid) > 40) off++; if (xx + 2 < w && yy + 2 < ht && Math.abs(ys[k + 2] - ys[k]) + Math.abs(ys[k + 2 * w] - ys[k]) > 16) rough++; }
+    let worst = null;
+    if (!filled) {
+      const t = rgba(s.color), tl = lum(t[0], t[1], t[2]), cr = [];
+      const x0 = Math.round(b.left - L), x1 = Math.round(b.right - L), y0 = Math.round(b.top - T), y1 = Math.round(b.bottom - T);
+      for (let yy = Math.max(0, y0); yy < Math.min(ht, y1); yy += 2) for (let xx = Math.max(0, x0); xx < Math.min(w, x1); xx += 2) { const k = (yy * w + xx) * 4, pl = lum(d[k], d[k + 1], d[k + 2]); cr.push((Math.max(tl, pl) + 0.05) / (Math.min(tl, pl) + 0.05)); }
+      cr.sort((a, b2) => a - b2); worst = cr.length ? Math.round(cr[Math.floor(cr.length * 0.05)] * 10) / 10 : null;
+    }
+    parts.push({ what, label: (what === 'action' ? e.textContent.trim() : own(e) || e.textContent.trim()).slice(0, 28), busy: Math.round(Math.max(off, rough) / ys.length * 1000) / 10, worst, large: parseFloat(s.fontSize) >= 24, filled });
+  }
+  return { parts };
 }
 
 function edges() {
@@ -656,7 +717,7 @@ createInterface({ input: proc.stdout }).on('line', (l) => { const m = JSON.parse
 let seq = 1;
 const call = (tool, a) => new Promise((ok) => { const id = seq++; pending.set(id, ok); proc.stdin.write(JSON.stringify({ jsonrpc: '2.0', id, method: 'tools/call', params: { name: tool, arguments: a } }) + '\n'); });
 const settle = 'new Promise((r) => setTimeout(r, 1200))';
-const wrap = (fn) => `(async () => { const { vis, own, wait, rgba, backdrop, name, textLeft, contentRects, pinned } = (${lib.toString()})(); return await (${fn.toString()})(); })()`;
+const wrap = (fn) => `(async () => { const { vis, own, wait, rgba, backdrop, name, textLeft, contentRects, pinned, shown } = (${lib.toString()})(); return await (${fn.toString()})(); })()`;
 const parse = (r) => { const t = r?.content?.[0]?.text || ''; if (r?.isError || t.startsWith('Error')) return { error: t.slice(0, 300) }; try { return JSON.parse(t.slice(t.indexOf('\n') + 1)); } catch { return { error: t.slice(0, 300) }; } };
 const ev = async (fn, o = {}) => parse(await call('browser_evaluate', { path: o.path || page, width: o.width || 1440, height: o.height || 900, reduced_motion: !!o.reduced, before: settle, script: typeof fn === 'string' ? fn : wrap(fn) }));
 
@@ -726,6 +787,25 @@ if (T.firstScreen) await safe('opening-entrance', async () => {
   else add('opening-entrance', m.ends > 3.5 ? 'warn' : 'pass', `${m.count} entrance animation(s) on the first screen, the last ending ${m.ends} s after it starts (flagged over 3.5 s)${m.endless ? `; ${m.endless} endless animation(s) after it` : ''}`);
   const moving = calm.count + calm.endless;
   add('opening-reduced-motion', calm.shown === false ? 'FAIL' : moving ? 'warn' : 'pass', `under reduced motion the headline is ${calm.shown === false ? 'not fully shown' : calm.shown ? 'fully shown' : 'not found'} and ${moving} animation(s) are still set on the first screen (target shown, 0)`);
+});
+
+if (T.firstScreen) await safe('opening-words', async () => {
+  const say = [], low = [], over = [];
+  let why = null, read = 0;
+  for (const [w, hgt] of [[1440, 900], [390, 844]]) {
+    const o = need(await ev(openingWords, { width: w, height: hgt, reduced: true }));
+    if (o.why) { why = o.why; continue; }
+    for (const p of o.parts) {
+      if (p.backed) continue;
+      read++;
+      say.push(`${w} px ${p.what} ${p.busy}%`);
+      if (p.busy > 5) over.push(`the ${p.what} "${p.label}" at ${w} px, ${p.busy}%`);
+      if (p.worst !== null && p.worst < (p.large ? 3 : 4.5)) low.push(`the ${p.what} at ${w} px, ${p.worst}:1`);
+    }
+  }
+  if (!read) return add('opening-words', 'info', `not measured: ${why || 'the words sit on a ground of their own'}`);
+  add('opening-words', over.length ? 'FAIL' : 'pass', `share of the photograph behind each of the opening's words, with 16 px round it, that is not calm: ${say.join(', ')} (target 5% or less; more means part of the subject is under the words)${list(over, 4)}`);
+  add('opening-words-contrast', low.length ? 'warn' : 'pass', low.length ? `text against the worst twentieth of the photograph behind it${list(low, 4)} (target 4.5:1, or 3:1 for text of 24 px or more)` : 'the opening\'s text holds 4.5:1, or 3:1 at 24 px or more, against the worst twentieth of the photograph behind it');
 });
 
 let edgeInfo = null;

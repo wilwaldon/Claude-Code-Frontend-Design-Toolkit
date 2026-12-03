@@ -150,6 +150,8 @@ Measured on every benchmark run. Marketing means agency, studio, SaaS and store 
 | First screen | one headline, one line, one action, one image | n/a | lead story and its image |
 | The opening's entrance (0.4.22): the time from its start to the end of its last animation, read from the styles. The 3.5 s limit is ours, so a warning | 3.5 s or less | n/a | n/a |
 | Under reduced motion, the main headline fully shown and no animation set on the first screen (0.4.22) | shown, 0 | n/a | n/a |
+| Words set straight on the opening photograph (0.4.23, owner 2026-12-03): for the headline, the line and the action, the share of the photograph under each and 16 px round it that is not calm, at 1440 and 390 px wide. The 5% limit is ours | 5% or less | n/a | n/a |
+| The same words against the worst twentieth of the photograph behind them (0.4.23; a warning) | 4.5:1, or 3:1 at 24 px or more | n/a | n/a |
 
 How borders are counted, since 2026-12-01: a side counts only if it is visible (it has a style, a width and a colour that is not transparent). Round markers of 16 px or less are not borders. A one-sided underline on a link, button or tab is an indicator: it is reported separately and may be 2 px or thicker, as may a focus ring. Border counts in the measured-profile table above were taken before this change and include transparent borders.
 
@@ -165,7 +167,9 @@ The owner's answer on D, 2026-12-02: this is not a final decision; add it to the
 
 So all three are approved and none is chosen over the others. They are options a build may reach for, in the same way the full-window opening is an option and not a default. C was not picked and is not on the list. The pages are kept in `benchmarks/openings/`, and how to build each is in `creative-direction/references/section-effects.md` under "Opening entrances".
 
-What the owner approved is how these look and move in a browser. Whether a build that follows the written recipe produces the same thing has not been tested: no page has been built on 0.4.22.
+What the owner approved is how these look and move in a browser. Whether a build that follows the written recipe produces the same thing was tested once, on 2026-12-03: the architect page was rebuilt on 0.4.22 by Fable 5.1 with opening D asked for in the brief. In frozen frames the build has D's parts in D's order: the doorway on the bottom edge, the headline rising word by word, the page sliding over the photograph, and a finished first screen under reduced motion. Nobody has yet compared the two in motion. A and B have not been built from the recipe.
+
+That build showed what the recipe left out. Its photograph has less calm sky than the one in the study, and on a phone the button lies on the roof, and the line is held to 200 px wide, in four short lines, with a chimney at each side of it. The recipe said where the words go and not what to do when the calm part is too short for them. On 2026-12-03 the owner approved a rule for it (0.4.23): the headline, the line and the action each sit on the calm part at every width, 16 px or more from the subject, and when the calm part is too short the build moves the picture, then sets the words smaller, then moves the line and the action to the foot of the window over a scrim, then changes the photograph. The order, and the foot of the window as the place, are our choices and have not been seen by the owner in a built page.
 
 ## The imagery problem
 
