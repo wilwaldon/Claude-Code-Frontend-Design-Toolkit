@@ -289,3 +289,32 @@ The corrected checker was run again on five older pages (architect 0.4.17, 0.4.1
 - Three of the nine photographs are in sun under a blue sky, the opening, the first picture card and one project, among frames in flat light and interiors. The build named two of them in its own report as the first to replace and kept them, where the 0.4.19 rule says to reject a candidate outside the plan's light. `photo-light` passed all nine.
 - The page keeps one ground from top to bottom. Colour is on the buttons, the logo mark and the current menu link, and nowhere else.
 - The form fills the left half of its row and the right half is empty. The text under the wide photograph is one column at the left with the rest of the row empty.
+
+## Three rules from that page (0.4.21)
+
+The owner approved a rule for each of the three faults on 2026-12-02. Each has a check in `bar.mjs`, reported as a warning because its limits are ours.
+
+| Fault on the 0.4.20 page | Rule in 0.4.21 | Check |
+|---|---|---|
+| Three sunny frames among overcast ones, two of them named in the build's report and kept | The set's light is taken from the opening photograph, candidates are looked at before use, blue sky is the tell, and no frame the build can name as outside the set is left for the user | `photo-sky`: a fifth or more of a photograph's top half blue, in fewer than half the set |
+| One ground from the menu bar to the footer | A page of four or more sections has one band or panel on a dark or coloured ground, on a section with no photograph | `ground-change`: a fill three fifths of the window wide and 200 px tall that is dark, a strong colour, or 48 of 255 from the page |
+| A form and a column of text in the left half of their rows | Below the opening, nothing taller than about five lines sits at the left with the right two fifths of the row blank | `half-empty-rows`: 140 px or more of content, headings not counted, ending within the left three fifths |
+
+Why the build kept the sunny frames, read from its transcript: it planned for overcast light, then chose from search results that give a description and not the light. It saw the mismatch only once the page was built, replaced one frame, and wrote the other two into its report as the first for the user to replace. Both the form and the text under the wide photograph followed the skill as it read in 0.4.20, so those two were the skill's faults and not the build's.
+
+The three checks on six pages, none of them built on 0.4.21:
+
+| Page | `photo-sky` | `ground-change` | `half-empty-rows` |
+|---|---|---|---|
+| Architect 0.4.20 | warn: 4 of 9 | warn: no band | warn: 2, the text under the wide photograph (160 px) and the form (510 px) |
+| Architect 0.4.19 | pass: 0 of 9 | pass: dark contact band | pass |
+| Architect 0.4.18 | warn: 3 of 10, one of them a blue drawing on a desk | pass: dark process band | pass |
+| Architect 0.4.17 | warn: 2 of 7 | pass: dark band | warn: 3, a heading's five-line paragraph, a stack of steps down the left, and the form |
+| Tailor, with-5 | pass: 0 of 5 | pass: dark band | warn: 1, the form |
+| Tailor, with-6 | pass: 0 of 5 | pass: dark band | warn: 1, the form |
+
+Three of the older pages' stretches were looked at in screenshots, and each is a real hole: the form on the first tailor page, and the steps and the paragraph on the 0.4.17 architect page. The other two forms were not looked at. On the 0.4.20 page `photo-sky` names four frames where the eye picked three: the fourth is a stone roof under broken cloud with blue showing. No other check changed its verdict on the five older pages.
+
+On every one of the six pages the largest thing in a strong colour is a button. The check reports that and gives no verdict on it.
+
+No page has been built on 0.4.21, so whether the rules change what a build does is not known.

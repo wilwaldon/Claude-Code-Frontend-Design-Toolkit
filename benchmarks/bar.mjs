@@ -279,6 +279,76 @@ function house() {
   return { colour: { all: coloured.length, first, sample: coloured.slice(0, 3).map(name) }, corners: Object.entries(used).map(([c, g]) => c + ' on ' + [...g].join(', ')), h2: h2.map((t) => ({ text: t.slice(0, 40), words: t.split(' ').length })) };
 }
 
+// Bands and panels below the opening whose ground is plainly different from the page's: dark, in a
+// strong colour, or 48 of 255 or more away from the page in some channel. A page of several sections
+// on one background from the menu bar to the footer was called flat by eye on 2026-12-02. Also the
+// largest thing that carries a strong colour, to tell an accent kept to buttons from one used at size.
+function grounds() {
+  const page = (() => { for (const n of [document.body, document.documentElement]) { const c = rgba(getComputedStyle(n).backgroundColor); if (c[3] > 0.5) return c; } return [255, 255, 255, 1]; })();
+  const luma = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  const far = (a, b) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]), Math.abs(a[2] - b[2]));
+  const strong = (c) => { const mx = Math.max(c[0], c[1], c[2]), d = mx - Math.min(c[0], c[1], c[2]); return d >= 40 && d / mx >= 0.35; };
+  const h1 = [...document.querySelectorAll('h1')].find(vis);
+  const out = [];
+  for (const e of document.querySelectorAll('body *')) {
+    if (!vis(e) || e.matches('img,video,picture,svg,canvas,input,textarea,select,button') || pinned(e) || e.closest('header,nav') || (h1 && e.contains(h1))) continue;
+    const c = rgba(getComputedStyle(e).backgroundColor); if (c[3] <= 0.5) continue;
+    const r = e.getBoundingClientRect(); if (r.width < innerWidth * 0.6 || r.height < 200) continue;
+    // A box that only holds a picture shows the picture, not its own fill.
+    if ([...e.querySelectorAll('img,video')].some((m) => { const mr = m.getBoundingClientRect(); return mr.width * mr.height >= r.width * r.height * 0.8; })) continue;
+    const kind = luma(c) <= 110 ? 'dark' : strong(c) ? 'coloured' : far(c, page) >= 48 ? 'toned' : null;
+    if (!kind || far(c, page) < 24) continue;
+    out.push({ where: name(e), rgb: c.slice(0, 3).join(','), kind, footer: !!e.closest('footer'), framed: r.width < innerWidth * 0.98, top: Math.round(r.top + scrollY), h: Math.round(r.height) });
+  }
+  // A wrapper and the element inside it with the same fill count once.
+  const bands = out.filter((o, i) => !out.slice(0, i).some((q) => q.rgb === o.rgb && o.top >= q.top - 2 && o.top + o.h <= q.top + q.h + 2));
+  const sections = [...document.querySelectorAll('main > section, body > section, main > div > section, main > article > section')].filter(vis).filter((s) => s.getBoundingClientRect().height >= 200).length;
+  let biggest = null;
+  for (const e of document.querySelectorAll('body *')) {
+    if (!vis(e) || e.matches('img,video,picture,svg,canvas')) continue;
+    const cs = getComputedStyle(e), r = e.getBoundingClientRect(), a = Math.round(r.width * r.height);
+    const bg = rgba(cs.backgroundColor), fg = rgba(cs.color);
+    const how = bg[3] > 0.5 && strong(bg) ? `a fill ${Math.round(r.width)} by ${Math.round(r.height)} px` : own(e).length > 1 && fg[3] > 0.5 && strong(fg) && parseFloat(cs.fontSize) >= 32 ? `text at ${Math.round(parseFloat(cs.fontSize))} px` : null;
+    if (how && (!biggest || a > biggest.area)) biggest = { where: name(e), area: a, how };
+  }
+  return { page: page.slice(0, 3).join(','), sections, bands, biggest };
+}
+
+// Stretches down the page, below the opening, where everything sits in the left three fifths of the
+// content and the right two fifths is blank: a form 680 px wide alone in its row, one column of text
+// under a wide picture. Headings are left out of the count, since display text has a rule of its own,
+// and so are rows that open (details), whose marker at the row's end is often drawn in CSS.
+// Measured in 10 px bands at 1440 px wide. The limits are ours.
+function halfRows() {
+  const items = [];
+  for (const e of document.body.querySelectorAll('*')) {
+    if (!vis(e) || pinned(e) || e.closest('header,nav,footer')) continue;
+    const s = getComputedStyle(e), head = !!e.closest('h1,h2,h3,h4,h5,h6,details');
+    if (e.matches('img,video,canvas,svg,picture,input,select,textarea,button,iframe') || s.backgroundImage.includes('url(')) { items.push({ e, head, r: e.getBoundingClientRect() }); continue; }
+    if (own(e).length > 1) { const g = document.createRange(); g.selectNodeContents(e); for (const r of g.getClientRects()) if (r.width > 1 && r.height > 1) items.push({ e, head, r }); }
+  }
+  const abs = items.map(({ e, head, r }) => ({ e, head, l: Math.max(0, r.left), rt: Math.min(innerWidth, r.right), t: r.top + scrollY, b: r.bottom + scrollY })).filter((x) => x.rt > x.l);
+  if (!abs.length) return { runs: [] };
+  const L = Math.min(...abs.map((x) => x.l)), R = Math.min(Math.max(...abs.map((x) => x.rt)), innerWidth - L), W = R - L;
+  const h1 = [...document.querySelectorAll('h1')].find(vis);
+  const sec = h1 ? h1.closest('section,header,main > div') : null, sb = sec ? sec.getBoundingClientRect() : null;
+  const start = Math.max(sb && sb.height <= innerHeight * 2 ? sb.bottom + scrollY : 0, innerHeight * 0.6);
+  const end = Math.max(...abs.map((x) => x.b));
+  const STEP = 10, runs = []; let run = null, blank = 0;
+  const close = () => { if (run && run.tall > 0) runs.push(run); run = null; };
+  for (let y = start; y < end; y += STEP) {
+    const here = abs.filter((x) => x.t < y + STEP && x.b > y);
+    if (!here.length) { blank += STEP; if (blank >= 96) close(); continue; }
+    blank = 0;
+    const right = Math.max(...here.map((x) => x.rt));
+    if (right > L + W * 0.6) { close(); continue; }
+    if (!run) run = { y: Math.round(y), tall: 0, right: 0, first: here[0].e };
+    if (here.some((x) => !x.head)) { run.tall += STEP; run.right = Math.max(run.right, right); }
+  }
+  close();
+  return { left: Math.round(L), right: Math.round(R), runs: runs.map((u) => ({ y: u.y, tall: u.tall, share: Math.round((u.right - L) / W * 100), where: (u.first.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 32) || name(u.first) })) };
+}
+
 // A row of pictures directly above or below a row of items (steps, services, people) should hold one
 // picture for each item. Three pictures over five steps line up with nothing.
 function matchedRows() {
@@ -317,7 +387,8 @@ async function photoSet() {
   const read = (i) => new Promise((done) => {
     const im = new Image(); im.crossOrigin = 'anonymous';
     const label = (i.alt || (i.currentSrc || i.src).split('/').pop().split('?')[0]).slice(0, 36);
-    im.onload = () => { try { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 32, 32); const d = x.getImageData(0, 0, 32, 32).data; let r = 0, g = 0, b = 0; for (let k = 0; k < d.length; k += 4) { r += d[k]; g += d[k + 1]; b += d[k + 2]; } const n = d.length / 4; done({ label, light: Math.round((0.2126 * r + 0.7152 * g + 0.0722 * b) / n), warmth: Math.round((r - b) / n) }); } catch { done(null); } };
+    // sky: the share of the top half that is blue (blue 30 or more above red, no lower than green, not dark).
+    im.onload = () => { try { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 32, 32); const d = x.getImageData(0, 0, 32, 32).data; let r = 0, g = 0, b = 0, sky = 0; for (let k = 0; k < d.length; k += 4) { r += d[k]; g += d[k + 1]; b += d[k + 2]; if (k < d.length / 2 && d[k + 2] - d[k] >= 30 && d[k + 2] >= d[k + 1] && 0.2126 * d[k] + 0.7152 * d[k + 1] + 0.0722 * d[k + 2] >= 90) sky++; } const n = d.length / 4; done({ label, light: Math.round((0.2126 * r + 0.7152 * g + 0.0722 * b) / n), warmth: Math.round((r - b) / n), sky: Math.round(sky / (n / 2) * 100) }); } catch { done(null); } };
     im.onerror = () => done(null); im.src = i.currentSrc || i.src; setTimeout(() => done(null), 15000);
   });
   const got = (await Promise.all(list.map(read))).filter(Boolean);
@@ -621,6 +692,22 @@ await safe('columns', async () => {
   verdict('columns-end-together', c.count === 0, `${c.count} pair(s) of side-by-side columns below the opening ending more than 48 px apart${list(c.worst, 4)}`);
 });
 
+// Both rules are the owner's (0.4.21, from the architect page of 2026-12-02). The limits are ours, so both warn.
+if (type === 'marketing') await safe('grounds', async () => {
+  const g = need(await ev(grounds));
+  const mid = g.bands.filter((b) => !b.footer);
+  const say = (b) => `${b.where} ${b.kind} (${b.rgb})${b.framed ? ', framed' : ''}`;
+  const accent = g.biggest ? `; the largest thing in a strong colour is ${g.biggest.where}, ${g.biggest.how}` : '; nothing on the page carries a strong colour';
+  if (g.sections < 4) return add('ground-change', 'info', `${g.sections} section(s), too few to ask for a band; ${mid.length} band(s) or panel(s) on another ground${list(mid.map(say))}${accent}`);
+  add('ground-change', mid.length ? 'pass' : 'warn', `${mid.length} band(s) or panel(s) below the opening on a ground plainly different from the page's (${g.page})${list(mid.map(say))}${accent}${mid.length ? '' : ' (the skill asks for one dark or coloured band on a page of four or more sections)'}`);
+});
+
+if (type === 'marketing') await safe('half-rows', async () => {
+  const h = need(await ev(halfRows));
+  const bad = h.runs.filter((r) => r.tall >= 140);
+  add('half-empty-rows', bad.length ? 'warn' : 'pass', `${bad.length} stretch(es) below the opening, 140 px or taller, where the right two fifths of the row is blank beside content at the left${list(bad.map((r) => `"${r.where}" ${r.tall} px of content reaching ${r.share}% of the row at y=${r.y}`), 4)} (headings not counted; content runs from ${h.left} to ${h.right} px)`);
+});
+
 await safe('matched-rows', async () => {
   const m = need(await ev(matchedRows));
   verdict('pictures-match-items', m.pairs.length === 0, `${m.pairs.length} row(s) of pictures next to a row of items with a different count${list(m.pairs, 3)} (target one picture for each item, or one picture across the row)`);
@@ -720,6 +807,11 @@ await safe('photo-set', async () => {
   const odd = s.photos.filter((ph) => Math.abs(ph.light - L) > 45 || Math.abs(ph.warmth - W) > 40);
   const say = (ph) => `"${ph.label}" ${[Math.abs(ph.light - L) > 45 ? (ph.light > L ? 'brighter' : 'darker') + ` (${ph.light} against ${L})` : '', Math.abs(ph.warmth - W) > 40 ? (ph.warmth > W ? 'warmer' : 'cooler') + ` (${ph.warmth} against ${W})` : ''].filter(Boolean).join(', ')}`;
   add('photo-light', odd.length ? 'warn' : 'pass', `${odd.length} of ${s.photos.length} photograph(s) far from the set's middle in average brightness or warmth${list(odd.map(say), 4)}${s.unread ? `; ${s.unread} could not be read` : ''} (a rough measure; the side-by-side sheet decides)`);
+  // Blue sky in a few frames and in none of the rest is sun among overcast, which the averages above
+  // miss. When most frames show it the set is a sunny one and the frames without it may be interiors.
+  const blue = s.photos.filter((ph) => ph.sky >= 20);
+  const mixed = blue.length > 0 && blue.length < s.photos.length / 2;
+  add('photo-sky', mixed ? 'warn' : 'pass', `${blue.length} of ${s.photos.length} photograph(s) with a fifth or more of the top half blue${list(blue.map((ph) => `"${ph.label}" ${ph.sky}%`), 4)}${mixed ? ' (blue sky in a few frames and not the rest reads as sun among overcast; the side-by-side sheet decides)' : ''}`);
 });
 
 await safe('words', async () => {

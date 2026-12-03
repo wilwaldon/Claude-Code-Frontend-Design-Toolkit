@@ -59,11 +59,14 @@ Look at the rendered result when any tool here can render it: a browser tool, a 
 1. Narrow (about 360 wide), medium (about 768), wide (about 1280 or more). Overflow, overlap, clipping, orphaned elements, unreadable line lengths. At the narrow width, measure the height of each button, menu link and form field: 44 px or more. At the wide width, set the main headline's `font-family` to its fallback alone and confirm the line count and the row around it hold, because that is what a visitor sees when the web font is slow or blocked.
 2. Hierarchy with eyes half closed: is the first thing seen the most important thing?
 3. Keyboard: tab through. Order follows reading order, focus is always visible, nothing traps. Open each menu, dialog and popover and press Escape: it closes and focus returns to the control that opened it.
-4. Two-column rows at the wide width: measure where the content of each column ends. A pair ending more than about 48 px apart leaves a blank hole beside the longer one. Fix it by restacking the row, with the picture in a row of its own and the text under it. Never shrink a picture or add words to make two columns match. A pinned (`position: sticky`) column counts as a fix only when the longer column is taller than the window.
+4. Two-column rows at the wide width: measure where the content of each column ends. A pair ending more than about 48 px apart leaves a blank hole beside the longer one. Fix it by restacking the row, with the picture in a row of its own and the text under it across the row. Never shrink a picture or add words to make two columns match. A pinned (`position: sticky`) column counts as a fix only when the longer column is taller than the window.
 5. Contrast of text and of control boundaries, in each theme.
 6. States: trigger each one that can be triggered.
 7. The defaults audit: would any part of this have appeared without a decision being made?
 8. On a page of several sections, list them in order with how each is laid out under its heading. No two neighbours are laid out the same way, and no layout is used more than twice.
+9. Half-empty rows at the wide width: look down the right half of the page below the opening. A paragraph, list, form or picture taller than about five lines of text, with the right two fifths of its row blank, is a hole. Give the row a second column, set a short text larger so it runs past the middle, split two paragraphs into two columns, or lay a form's fields in two columns.
+10. Grounds: on a page of four or more sections, scroll from the top to the footer and count the backgrounds. One background all the way down is too few unless the user asked for it.
+11. Photographs: put every photograph on the page side by side and look at the light. A frame in sun under a blue sky among overcast ones, or one dark frame among bright ones, is replaced, cropped or removed now. It is not left for the user in the report.
 
 Fix what the check finds, then check the fix. Report what was checked and what could not be.
 

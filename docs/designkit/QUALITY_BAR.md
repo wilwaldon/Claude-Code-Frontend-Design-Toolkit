@@ -79,6 +79,12 @@ On 2026-12-02 the owner approved five things from this reference for the skills 
 
 Not taken: the heavy headline, outlined cards, centred headings, capitalised headings and the drawing built up by scrolling, which would be a drawn illustration. The figure cards are specified as tonal fills, and only for figures the brief or the project supplies. What counts as one arrangement is our reading, so `bar.mjs` reports section variety as a warning.
 
+The first page built on 0.4.20 was the architect page. Three faults were found on it by eye, none of them by `bar.mjs`, and on 2026-12-02 the owner approved a rule for each (0.4.21):
+
+- **Photographs in one light, finished before the report.** Three of nine photographs were in sun under a blue sky among overcast frames. The build had planned for overcast light, chosen from search descriptions that do not show the light, replaced one sunny frame, and listed two more in its report as the first for the user to replace. The rule now takes the set's light from the opening photograph, which is the hardest to find, asks for candidates to be looked at before they go on the page, names blue sky as the quickest tell, and forbids finishing with a frame the build can name as outside the set.
+- **More than one ground.** The page kept one pale grey from the menu bar to the footer, with colour only on buttons, the logo mark and the current menu link. A page of four or more sections now has at least one band or panel below the opening on a dark or coloured ground, on a section that holds no photograph. Preferring a deep shade of the accent to a neutral black, when the accent otherwise shows only on buttons and links, is our choice and not the owner's words.
+- **No half-empty rows.** The contact form filled the left half of its row and the text under the wide photograph was one column at the left. Both followed the skill as it then read: a form in a row of its own at 640 to 720 px, and text under a wide picture on the left edge. Below the opening, nothing taller than about five lines of text now sits at the left with the right two fifths of the row blank. The ways to use the row are ours: a lead paragraph at about 28 px, the heading at the left with the paragraph at the right, two columns of text, a form's fields in two columns, or a photograph beside the form.
+
 ## What separates them from our output
 
 1. **Imagery.** Five of the six are built on photography that fills a third to four fifths of the page. Our pages contain no photographs at all and small line diagrams. This is the largest gap and the one behind "basic graphics" and "cheap".
@@ -131,6 +137,9 @@ Measured on every benchmark run. Marketing means agency, studio, SaaS and store 
 | Section headings (0.4.19, owner 2026-12-02) | all start on the page's left edge; a column line only when another section's heading shares it | same | n/a |
 | Opening section's padding (0.4.19, owner 2026-12-02) | the same as every other section, 100 px or more below its last thing | n/a | n/a |
 | Photographs far from the set's middle in average brightness or warmth (0.4.19; a rough measure with our limits, 45 of 255 and 40 in red minus blue, so a warning) | 0 | 0 | 0 |
+| Blue sky in fewer than half of the photographs and in none of the rest, taken as a fifth or more of a photograph's top half being blue (0.4.21, owner 2026-12-02; a rough measure with our limits, so a warning) | 0 | 0 | 0 |
+| Bands or panels below the opening on a ground plainly different from the page's, on a page of four or more sections: dark, a strong colour, or 48 of 255 or more from the page (0.4.21, owner 2026-12-02; what counts as plainly different is ours, so a warning) | 1 or more | n/a | n/a |
+| Stretches below the opening with 140 px or more of content, headings not counted, where the right two fifths of the row is blank beside content at the left (0.4.21, owner 2026-12-02; the limits are ours, so a warning) | 0 | n/a | n/a |
 | Opening words when the photograph is below them and nothing shares their row | span two thirds of the row or more, with and without the web font | n/a | n/a |
 | Photographs that stand out from the page's set in light, warmth or distance, judged by eye with all of them side by side | 0 | n/a | 0 |
 | Sections sharing a background with a fixed navigation bar or side rail they touch | 0 | 0 | 0 |

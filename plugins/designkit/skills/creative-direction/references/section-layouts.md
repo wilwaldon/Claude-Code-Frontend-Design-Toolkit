@@ -13,6 +13,8 @@ This list is drawn from pages the project's owner judged good. Use it to choose 
 5. A paragraph set to the right of the heading is itself an arrangement. Use it on two sections at most. As the opener of every section it becomes the template.
 6. One or two sections on a page may be operated by the visitor or pinned. More than that and the page is a demonstration of effects.
 7. Do not add a section so that a shape can be used. A page of four sections has four arrangements and stops.
+8. On a page of four or more sections, choose one section to be the page's band: a ground plainly different from the page, in a deep shade of the accent, the accent itself or a near-black. Choose a section that holds no photograph, such as the statement, the figures, the steps or the closing panel. A page on one background from the menu bar to the footer reads as unfinished however good its sections are.
+9. Every arrangement uses its row. Below the opening, nothing taller than about five lines of text sits at the left with the right two fifths of the row blank.
 
 | The section holds | Arrangements that suit it |
 |---|---|
@@ -26,7 +28,7 @@ This list is drawn from pages the project's owner judged good. Use it to choose 
 | Many short questions or services | Stacked rows that open. |
 | One claim that needs no support | A statement alone. |
 | What other people said | Words beside a picture, or a sideways row of quotes. |
-| The last ask | A closing panel. A form in a row of its own when details are collected. |
+| The last ask | A closing panel. A form that fills its row when details are collected. |
 
 ## The arrangements
 
@@ -42,7 +44,13 @@ One large picture and one block of text that come out about the same height unfo
 
 ### Wide picture with text under it
 
-One picture across the content, cropped to 2:1 or wider, with the text under it on the page's left edge. The safe choice when the text is short.
+One picture across the content, cropped to 2:1 or wider, with the text under it starting on the page's left edge. The safe choice when the text is short. The text uses the row in one of three ways:
+
+- Up to about 50 words: one lead paragraph at about 28 px. At its 65 character limit it runs to about two thirds of the row.
+- One paragraph with the section's heading: the heading at the left and the paragraph at the right, ending on the picture's right edge. This counts as a paragraph beside the heading.
+- Two paragraphs: two columns side by side, each within the 65 character limit.
+
+Never one column of body-size text at the left with the rest of the row blank.
 
 ### A list that swaps a picture
 
@@ -62,11 +70,11 @@ Three to five cards of different sizes locked into one rectangle: one large card
 
 ### Numbered steps
 
-For a sequence and nothing else. One row, or two rows of equal count. With pictures, one for each step on the same columns, or a single picture across the row.
+For a sequence and nothing else. One row, or two rows of equal count, across the width of the content. Not a stack of steps down the left with the right half of the row blank. With pictures, one for each step on the same columns, or a single picture across the row.
 
 ### Stacked rows that open
 
-Rows divided by hairlines, each opening to show an answer or a description. Build each with `details` and `summary`, so it works without script and with a keyboard. A small thumbnail at the row's end is optional. Suits six or more short items that would be a wall of text if all shown.
+Rows divided by hairlines, each opening to show an answer or a description. Build each with `details` and `summary`, so it works without script and with a keyboard. The row runs the width of the content, with its name at the left edge and its open and close marker at the right end, so the row is used. A small thumbnail at the row's end is optional. Suits six or more short items that would be a wall of text if all shown.
 
 ### A sideways row
 
@@ -84,9 +92,14 @@ Something a named person said, set large, beside a picture of the person or of t
 
 The last section before the footer: a heading at the left and one action at the right, ending level with each other, in a dark or accent band. Nothing else in it.
 
-### A form in a row of its own
+### A form that fills its row
 
-A form with its heading and one line above it, at a width of about 640 to 720 px on the page's left edge. Not beside a column of details that runs to only a few lines.
+A form with its heading and one line above it on the page's left edge. A form 680 px wide alone at the left leaves half the row blank, so the form uses the row in one of two ways:
+
+- Fields in two columns across the content. Short fields pair up, such as name and email. The message field and the row that holds the button span both columns.
+- The form at one side, 560 to 720 px wide, and a photograph at the other, filling its column to the form's height with `object-fit: cover` and no taller than the image limit. A form is tall enough that this crop keeps the picture.
+
+Not beside a column of details that runs to only a few lines. On a phone the fields stack in one column and the photograph goes above the form or is left out.
 
 ## Framed bands
 
@@ -119,6 +132,8 @@ After building, list the sections in order, each with its arrangement, and read 
 - No two neighbours match, and none appears more than twice.
 - No more than two sections put a paragraph beside the heading.
 - Every band is the same form, framed or stripe.
+- The page has at least one band or panel on a dark or colored ground below the opening, unless the user asked for a page that is light throughout.
+- At 1440 px wide, look down the right half of the page below the opening. No paragraph, list, form or picture taller than about five lines of text has the right two fifths of its row blank.
 - At 390 px wide each arrangement has taken its phone form, and the page has no sideways scroll.
 - Sections the visitor operates work with a keyboard.
 
