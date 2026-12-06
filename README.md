@@ -163,6 +163,16 @@ Anthropic's own brand colors and typography as a skill. Limited use by itself, a
 | **Author** | Anthropic |
 | **Source** | [anthropics/skills/.../brand-guidelines](https://github.com/anthropics/skills/tree/main/skills/brand-guidelines) |
 
+### Cinematic UI
+
+Plans a page the way a film is made before any code: cast a director and a reference film, pick a medium and a grade, write a shot list for every section, build on a scroll-driven kit (GSAP, Lenis, Three.js), then screen the rendered frames and fix what fails before handing over. Best on brand sites, launch and portfolio pages where a generic layout is the problem.
+
+| | |
+|---|---|
+| **Author** | AK SEO Labs (akseolabs-seo) |
+| **Install** | `git clone https://github.com/akseolabs-seo/cinematic-ui ~/.claude/skills/cinematic-ui` |
+| **Source** | [akseolabs-seo/cinematic-ui](https://github.com/akseolabs-seo/cinematic-ui) |
+
 ---
 
 ## Site-Wide Theming & Design Tokens
