@@ -456,6 +456,18 @@ User research, personas, user flows, wireframing, prototyping, usability testing
 |---|---|
 | **Source** | [claude-plugins.dev](https://claude-plugins.dev/skills/@Useforclaude/skills-claude/ui-ux-design-skill) |
 
+### Wunderlust
+
+A hand-picked library of design inspiration with a free MCP server and a skill. Before it builds, the agent can search sites, UI components, motion and 3D tools, and ask for design examples for a brief, with approximate design tokens for some sites. No account or key for public reads.
+
+| | |
+|---|---|
+| **Author** | Leonardo Eloi (leonardoeloi) |
+| **Install** | `claude plugin marketplace add wunderlustxyz/wunderlust`, then `claude plugin install wunderlust@wunderlust` |
+| **Source** | [wunderlustxyz/wunderlust](https://github.com/wunderlustxyz/wunderlust) · [wunderlust.xyz](https://wunderlust.xyz) |
+
+Try it with: "Find award-winning sites with scroll-driven storytelling." Pair it with a taste skill such as Impeccable: the skill says to call `get_examples` first and name which card each design choice comes from.
+
 ---
 
 ## Design-to-Code Pipeline
