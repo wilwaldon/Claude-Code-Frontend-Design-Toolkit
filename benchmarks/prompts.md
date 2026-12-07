@@ -198,6 +198,18 @@ One brief for each kind of site in the owner's reference set (see `docs/designki
 
 **Prompt:** Build a one-page website for Fell & Gusset, a tailor's shop that alters and repairs clothes: hems, new zips, taking in and letting out, and fittings for wedding dresses and suits.
 
+## T11 landing-restaurant
+
+**Prompt:** Build a landing page for Third Rise, a neighbourhood pizza restaurant with a wood-fired oven. People eat in, order takeaway and book tables for groups.
+
+## T12 landing-technology
+
+**Prompt:** Build a landing page for Vantry, a technology company that makes sensors and software for monitoring the air inside office buildings.
+
+## T13 landing-toys
+
+**Prompt:** Build a landing page for Tumblewick, an independent toy store that sells wooden toys, board games and craft kits from its shop in town and online.
+
 # Site briefs
 
 Complete builds of more than one page, to test the plugin from an empty folder to a finished small site. Judged like the type briefs, on every page, plus: the pages share one navigation, one footer and one design system, every internal link works, and no page is a thinner copy of another.
