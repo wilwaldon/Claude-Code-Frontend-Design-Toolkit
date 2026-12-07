@@ -1,0 +1,18 @@
+# Upstream research clones never enter this repository.
+/upstream/
+/DesignKit-research/
+research/upstream/
+
+# Benchmark outputs are generated; only prompts, rubric and recorded summaries are tracked.
+benchmarks/runs/
+benchmarks/.tmp/
+
+# Install-test sandboxes
+.tmp/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# Local preview config
+.claude/

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ridgeline Cycle Hire</title>
+<script src="widgets.js"></script>
+<style>
+@font-face { font-family: "Display A"; src: url("fonts/display-a.woff2") format("woff2"); }
+@font-face { font-family: "Display B"; src: url("fonts/display-b.woff2") format("woff2"); }
+@font-face { font-family: "Body A"; src: url("fonts/body-a.woff2") format("woff2"); }
+@font-face { font-family: "Body B"; src: url("fonts/body-b.woff2") format("woff2"); }
+body { margin: 0; font-family: "Body A", sans-serif; }
+h1 { font-family: "Display A", serif; font-size: 3rem; margin: 24px; }
+h2 { font-family: "Display B", serif; margin: 24px; }
+p { margin: 0 24px 16px; }
+.small { font-family: "Body B", sans-serif; }
+.hero img { width: 100%; }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 24px; }
+.gallery img { width: 100%; }
+.banner { background: #ffe9a8; padding: 12px 24px; }
+.card { margin: 24px; padding: 24px; box-shadow: 0 0 60px rgb(0 0 0 / 0.3); transition: all 0.6s; }
+.card:hover { margin-top: 12px; }
+</style>
+</head>
+<body>
+<div id="banner-slot"></div>
+<main>
+<div class="hero"><img src="hero.svg" alt="Two riders on a ridge trail at dawn" loading="lazy"></div>
+<h1>Ride the ridge.</h1>
+<p>Hardtails and e-bikes by the day from the trailhead car park. Helmets and a trail map included.</p>
+<div class="card"><h2>Day hire from $45</h2><p class="small">Collect from 8 am. Return by dusk.</p></div>
+<div class="gallery">
+  <img src="trail-1.svg" alt="Switchbacks through pine forest">
+  <img src="trail-2.svg" alt="Bike leaning on a summit marker">
+  <img src="trail-3.svg" alt="Riders crossing a ford">
+</div>
+</main>
+<script>
+setTimeout(() => {
+  document.getElementById('banner-slot').innerHTML = '<div class="banner">Trail 4 is closed for forestry work until Friday.</div>';
+}, 1500);
+</script>
+</body>
+</html>

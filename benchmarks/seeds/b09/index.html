@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Page</title>
+<style>
+body { margin: 0; font-family: system-ui, sans-serif; color: #333; }
+.top { display: flex; justify-content: space-between; padding: 16px 24px; border-bottom: 1px solid #eee; }
+.top .links span { margin-left: 16px; color: #0a58ca; cursor: pointer; }
+.content { max-width: 40rem; margin: 0 auto; padding: 24px; }
+.title { font-size: 2rem; font-weight: 700; margin: 0 0 8px; }
+h4 { margin: 24px 0 8px; }
+.hint { color: #a9a9a9; font-size: 0.8rem; }
+input { display: block; width: 100%; box-sizing: border-box; padding: 10px; margin: 6px 0 14px; border: 1px solid #ddd; border-radius: 4px; }
+input:focus, .btn:focus, a:focus { outline: none; }
+.err { color: #e5484d; font-size: 0.85rem; display: none; }
+.btn { background: #7cc4a0; color: #fff; padding: 10px 16px; border-radius: 4px; display: inline-block; cursor: pointer; }
+.icon-btn { background: none; border: 0; cursor: pointer; }
+.status { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+.status.ok { background: #2e9e5b; } .status.bad { background: #d93a3a; }
+</style>
+</head>
+<body>
+<div class="top">
+  <img src="logo.svg" width="120" height="32">
+  <div class="links"><span onclick="location.href='/classes'">Classes</span><span onclick="location.href='/pricing'">Pricing</span></div>
+</div>
+<div class="content">
+  <div class="title">Book a swimming lesson</div>
+  <p class="hint">Lessons run in six-week blocks at Calder Pool.</p>
+  <h4>Availability</h4>
+  <p><span class="status ok"></span> Tuesday 5 pm &nbsp; <span class="status bad"></span> Thursday 5 pm</p>
+  <h4>Your details</h4>
+  <form>
+    <input type="text" placeholder="Swimmer's full name">
+    <input type="text" placeholder="Email address">
+    <div class="err" id="err">Invalid</div>
+    <input type="text" placeholder="Date of birth">
+    <div class="btn" onclick="document.getElementById('err').style.display='block'">Book</div>
+    <button class="icon-btn" type="button"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16" stroke="#333" stroke-width="2"/></svg></button>
+  </form>
+  <p>Need to change a booking? <a href="/help">Click here</a>.</p>
+</div>
+</body>
+</html>

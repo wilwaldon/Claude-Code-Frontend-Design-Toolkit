@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shift planner</title>
+<style>
+:root { --bg: #f7f7f5; --surface: #fff; --text: #1c1c1a; --border: #dcdcd6; --accent: #2f5d50; }
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
+header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; background: var(--surface); border-bottom: 1px solid var(--border); }
+.menu { position: relative; }
+.menu-list { position: absolute; right: 0; top: calc(100% + 4px); min-width: 12rem; margin: 0; padding: 0.25rem; list-style: none; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
+.menu-list[hidden] { display: none; }
+.menu-list button { display: block; width: 100%; text-align: left; padding: 0.5rem 0.75rem; background: none; border: 0; font: inherit; border-radius: 4px; }
+.menu-list button:hover { background: var(--bg); }
+button.primary { background: var(--accent); color: white; border: 0; padding: 0.6rem 1rem; border-radius: 6px; font: inherit; }
+main { padding: 1.5rem; }
+.toast { position: fixed; bottom: 1.5rem; left: 50%; translate: -50% 0; background: var(--text); color: white; padding: 0.75rem 1rem; border-radius: 6px; }
+.toast[hidden] { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <strong>Shift planner</strong>
+  <div class="menu">
+    <button id="menu-button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-list">Week 48</button>
+    <ul class="menu-list" id="menu-list" role="menu" hidden>
+      <li role="none"><button role="menuitem">Previous week</button></li>
+      <li role="none"><button role="menuitem">Next week</button></li>
+      <li role="none"><button role="menuitem">Jump to date</button></li>
+    </ul>
+  </div>
+</header>
+<main>
+  <p>Three shifts are unassigned on Thursday.</p>
+  <button class="primary" id="publish">Publish rota</button>
+</main>
+<div class="toast" id="toast" role="status" hidden>Rota published to 14 people.</div>
+<script>
+const btn = document.getElementById('menu-button');
+const list = document.getElementById('menu-list');
+btn.addEventListener('click', () => {
+  const open = btn.getAttribute('aria-expanded') === 'true';
+  btn.setAttribute('aria-expanded', String(!open));
+  list.hidden = open;
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { btn.setAttribute('aria-expanded', 'false'); list.hidden = true; btn.focus(); }
+});
+const toast = document.getElementById('toast');
+document.getElementById('publish').addEventListener('click', () => {
+  toast.hidden = false;
+  setTimeout(() => { toast.hidden = true; }, 4000);
+});
+</script>
+</body>
+</html>

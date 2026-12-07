@@ -1,0 +1,17 @@
+:root {
+  --color-bg: oklch(0.985 0.004 230);
+  --color-surface: oklch(1 0 0);
+  --color-text: oklch(0.22 0.02 230);
+  --color-text-muted: oklch(0.48 0.02 230);
+  --color-border: oklch(0.88 0.01 230);
+  --color-accent: oklch(0.47 0.12 240);
+  --color-accent-hover: oklch(0.41 0.12 240);
+  --color-on-accent: oklch(0.99 0 0);
+  --color-danger: oklch(0.5 0.17 27);
+  --color-focus: oklch(0.6 0.15 240);
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-6: 1.5rem;
+  --radius-1: 0.25rem;
+  --text-sm: 0.875rem; --text-base: 1rem;
+  --duration-fast: 120ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}

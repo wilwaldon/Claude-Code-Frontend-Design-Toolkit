@@ -1,0 +1,13 @@
+{
+  "name": "designkit",
+  "version": "0.4.23",
+  "description": "Modular frontend design skills for Claude: an orchestrator plus twelve specialists for creative direction, UX, typography, color, layout, components, motion, responsive design, accessibility, visual QA, performance and design systems. Framework-agnostic, skill-only, no network access, no telemetry.",
+  "author": {
+    "name": "Wil Waldon",
+    "url": "https://wilwaldon.com"
+  },
+  "homepage": "https://github.com/wilwaldon/Claude-Code-Frontend-Design-Toolkit/tree/main/plugins/designkit",
+  "repository": "https://github.com/wilwaldon/Claude-Code-Frontend-Design-Toolkit",
+  "license": "MIT",
+  "keywords": ["design", "frontend", "ui", "ux", "typography", "color", "accessibility", "motion", "design-system", "responsive"]
+}

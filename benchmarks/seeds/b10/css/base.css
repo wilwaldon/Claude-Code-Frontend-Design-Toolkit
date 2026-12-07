@@ -1,0 +1,35 @@
+:root {
+  --ink: #2a211c;
+  --ink-soft: #5e5148;
+  --crust: #a9502b;
+  --crust-dark: #8a3f20;
+  --flour: #fbf8f3;
+  --card: #ffffff;
+  --line: #e6ddd0;
+  --header-h: 64px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f3ece2;
+    --ink-soft: #c9bdaf;
+    --flour: #1c1613;
+    --line: #3a2f28;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: var(--flour); color: var(--ink); line-height: 1.5; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+p { margin: 0; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+
+:focus-visible { outline: 2px solid var(--flour); outline-offset: 2px; }
+
+button { font: inherit; cursor: pointer; }
+
+@media print {
+  .site-header, .basket-button, .add { display: none !important; }
+}
