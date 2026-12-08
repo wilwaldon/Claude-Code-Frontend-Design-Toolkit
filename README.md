@@ -307,6 +307,19 @@ More presets you can adapt:
 | **Organic/Natural** | Earth tones, rounded shapes, warm shadows, serif body |
 | **Art Deco** | Gold + black, geometric patterns, Playfair Display, symmetry |
 
+### Goop
+
+Design systems for AI coding agents: two complete React + Tailwind themes (Trail and Meadow, light and dark) that Claude Code installs and builds with. The free design skill gives Claude the theme's colours, type and spacing before the first screen; the parts install as source files next to your own; the MCP server plans a page from the theme's parts. One small token set, so every screen matches.
+
+| | |
+|---|---|
+| **Author** | Goop |
+| **Install** | `/plugin marketplace add goop-so/skills`, then `/plugin install goop@goop` |
+| **Requires** | A Goop account (free, email sign-in) for the parts and page plans |
+| **Source** | [goop-so/skills](https://github.com/goop-so/skills) · [goop.so](https://goop.so) |
+
+Free: the design skill, DESIGN.md and the everyday parts (MIT). Goop Pro adds the big parts, page plans and the templates.
+
 ### When to use what
 
 | You want... | Use this |
@@ -320,6 +333,7 @@ More presets you can adapt:
 | AI picks the right style for your product | UI/UX Pro Max |
 | Named aesthetic presets | Frontend Design Pro Demo |
 | Commands for steering an existing page | Impeccable |
+| Finished components and pages in one look | Goop |
 
 ---
 
@@ -1016,6 +1030,7 @@ claude plugin marketplace add accesslint/skills && claude plugin install accessl
 | UI Styling (ClaudeKit) | Skill | Theming | Manual copy |
 | CLAUDE.md Theme Block | Config | Theming | Copy-paste |
 | Create Design System Rules | Skill | Theming | Figma MCP needed |
+| Goop | Plugin (skill + MCP) | Theming | Two commands + sign-in |
 | GSAP Skills | Skill | Animation | One command |
 | Emil Kowalski's Skills | Skill | Animation | One command |
 | Animation Skills (freshtechbro) | Skill | Animation | Two commands |
