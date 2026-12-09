@@ -415,6 +415,15 @@ A reference library of 281k+ real app screens, user flows, and product patterns,
 
 Start with `/lazyweb`. `/lazyweb-search-flows` studies complete multi-step journeys. Mobbin also ships an official MCP if you already pay for it.
 
+### Stringers
+
+Open-source mobile UI & UX reference pack for Claude Code, Cursor, and Codex: 301 curated iOS design systems (`DESIGN.md`), 100 on-device 60fps SwiftUI/Expo animations with source code, 166 real iPhone onboarding & paywall flow teardowns (`FLOW.md`), and 1,000 US App Store storefront references — browsable with zero login and exposed via both an Agent Skill and a remote OAuth 2.1 MCP server.
+
+| | |
+|---|---|
+| **Install** | `npx skills add komako-workshop/stringers` or `/plugin marketplace add komako-workshop/stringers` |
+| **Source** | [komako-workshop/stringers](https://github.com/komako-workshop/stringers) · [stringers.io/en/styles](https://stringers.io/en/styles/) |
+
 ### Wondelai Skills
 
 66 skills based on books. The `ux-design` plugin bundles Refactoring UI, iOS HIG, UX Heuristics, Hooked, and Web Typography. Other plugins cover marketing/CRO, product strategy, and sales.
