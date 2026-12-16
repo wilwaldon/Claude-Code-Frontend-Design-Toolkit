@@ -17,7 +17,7 @@ If this is useful, star it so others can find it. PRs welcome. See [Contributing
 - [Animation & Motion](#animation--motion): GSAP, Motion, scroll effects
 - [UI/UX Intelligence](#uiux-intelligence): patterns, references, research
 - [Design-to-Code](#design-to-code-pipeline): Figma pipeline
-- [Components & Registries](#components--registries): shadcn, 21st, Magic UI
+- [Components & Registries](#components--registries): shadcn, 21st, Magic UI, Velox Themes
 - [Testing & Browser Automation](#testing--browser-automation): give Claude a browser
 - [Visual Feedback](#visual-feedback): point at the element you mean
 - [Docs & Context](#docs--context): stop hallucinating APIs
@@ -582,6 +582,17 @@ Official MCP for the Magic UI animated component library.
 | **Install** | `npx @magicuidesign/cli@latest install claude` |
 | **Source** | [magicuidesign/mcp](https://github.com/magicuidesign/mcp) |
 
+### Velox Themes MCP
+
+Official MCP for the Velox Themes library of website sections, components, and templates. Claude searches the library, then adds the React or HTML code to your project with its motion included. Built for marketing sites. The free plan covers free sections and components, 3 copies a day.
+
+| | |
+|---|---|
+| **Author** | Velox Themes |
+| **Install** | `claude mcp add --transport http velox https://mcp.veloxthemes.com/mcp` |
+| **Requires** | Free Velox Themes account (sign in with `/mcp`) |
+| **Docs** | [veloxthemes.com/mcp](https://veloxthemes.com/mcp) |
+
 ---
 
 ## Testing & Browser Automation
@@ -1030,6 +1041,7 @@ claude plugin marketplace add accesslint/skills && claude plugin install accessl
 | shadcn/ui Skill + MCP | Skill + MCP | Components | One command each |
 | 21st MCP | MCP | Components | API key needed |
 | Magic UI MCP | MCP | Components | One command |
+| Velox Themes MCP | MCP | Components | One command + sign in |
 | Playwright MCP | MCP | Testing | One command |
 | Chrome DevTools MCP | MCP | Debug | One command |
 | agent-browser | CLI + Skill | Testing | Two commands |
