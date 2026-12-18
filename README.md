@@ -582,6 +582,18 @@ Official MCP for the Magic UI animated component library.
 | **Install** | `npx @magicuidesign/cli@latest install claude` |
 | **Source** | [magicuidesign/mcp](https://github.com/magicuidesign/mcp) |
 
+### Gelatin UI Skill + MCP
+
+Claude Code can compare components, look up their props, plan a shadcn install and check generated code against the library’s usage rules.
+
+| | |
+|---|---|
+| **Author** | Gelatin UI |
+| **MCP** | `claude mcp add --transport http gelatin-ui https://gelatinui.com/mcp` |
+| **Optional skill** | `npx skills add https://gelatinui.com -a claude-code` |
+| **Requires** | No key for free items. Pro items require an API key. |
+| **Docs** | [Connect the server](https://gelatinui.com/docs/mcp-server) · [Install the skill](https://gelatinui.com/docs/agent-skill) |
+
 ---
 
 ## Testing & Browser Automation
