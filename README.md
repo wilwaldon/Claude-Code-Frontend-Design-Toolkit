@@ -307,6 +307,19 @@ More presets you can adapt:
 | **Organic/Natural** | Earth tones, rounded shapes, warm shadows, serif body |
 | **Art Deco** | Gold + black, geometric patterns, Playfair Display, symmetry |
 
+### Goop
+
+Goop (goop.so) is a library of beautifully designed websites and apps, rebuilt as working code that your AI builds from. The plugin adds Goop's MCP server, which shows the designs and gives the install commands for any part, and a free design skill with colours, type, spacing and plain CSS for app screens. The parts are React and Tailwind source files that sit next to your own.
+
+| | |
+|---|---|
+| **Author** | Goop |
+| **Install** | `/plugin marketplace add goop-so/skills`, then `/plugin install goop@goop` |
+| **Requires** | A Goop account (free, email sign-in) for the parts |
+| **Source** | [goop-so/skills](https://github.com/goop-so/skills) · [goop.so](https://goop.so) |
+
+Free: the design skill (MIT), and single components and website sections within a daily limit. Whole pages, whole designs and page plans are paid.
+
 ### When to use what
 
 | You want... | Use this |
@@ -320,6 +333,7 @@ More presets you can adapt:
 | AI picks the right style for your product | UI/UX Pro Max |
 | Named aesthetic presets | Frontend Design Pro Demo |
 | Commands for steering an existing page | Impeccable |
+| Real website and app designs, as code to build from | Goop |
 
 ---
 
@@ -1016,6 +1030,7 @@ claude plugin marketplace add accesslint/skills && claude plugin install accessl
 | UI Styling (ClaudeKit) | Skill | Theming | Manual copy |
 | CLAUDE.md Theme Block | Config | Theming | Copy-paste |
 | Create Design System Rules | Skill | Theming | Figma MCP needed |
+| Goop | Plugin (skill + MCP) | Theming | Two commands + sign-in |
 | GSAP Skills | Skill | Animation | One command |
 | Emil Kowalski's Skills | Skill | Animation | One command |
 | Animation Skills (freshtechbro) | Skill | Animation | Two commands |
