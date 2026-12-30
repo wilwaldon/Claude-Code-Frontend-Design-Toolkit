@@ -309,16 +309,16 @@ More presets you can adapt:
 
 ### Goop
 
-Design systems for AI coding agents: two complete React + Tailwind themes (Trail and Meadow, light and dark) that Claude Code installs and builds with. The free design skill gives Claude the theme's colours, type and spacing before the first screen; the parts install as source files next to your own; the MCP server plans a page from the theme's parts. One small token set, so every screen matches.
+Goop (goop.so) is a library of beautifully designed websites and apps, rebuilt as working code that your AI builds from. The plugin adds Goop's MCP server, which shows the designs and gives the install commands for any part, and a free design skill with colours, type, spacing and plain CSS for app screens. The parts are React and Tailwind source files that sit next to your own.
 
 | | |
 |---|---|
 | **Author** | Goop |
 | **Install** | `/plugin marketplace add goop-so/skills`, then `/plugin install goop@goop` |
-| **Requires** | A Goop account (free, email sign-in) for the parts and page plans |
+| **Requires** | A Goop account (free, email sign-in) for the parts |
 | **Source** | [goop-so/skills](https://github.com/goop-so/skills) · [goop.so](https://goop.so) |
 
-Free: the design skill, DESIGN.md and the everyday parts (MIT). Goop Pro adds the big parts, page plans and the templates.
+Free: the design skill (MIT), and single components and website sections within a daily limit. Whole pages, whole designs and page plans are paid.
 
 ### When to use what
 
@@ -333,7 +333,7 @@ Free: the design skill, DESIGN.md and the everyday parts (MIT). Goop Pro adds th
 | AI picks the right style for your product | UI/UX Pro Max |
 | Named aesthetic presets | Frontend Design Pro Demo |
 | Commands for steering an existing page | Impeccable |
-| Finished components and pages in one look | Goop |
+| Real website and app designs, as code to build from | Goop |
 
 ---
 
