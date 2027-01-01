@@ -171,6 +171,7 @@ Builds three complete directions (A/B/C) from one brief inside your own project.
 |---|---|
 | **Author** | YuqingNicole |
 | **Install** | `/plugin marketplace add YuqingNicole/variant-design-skill`, then `/plugin install variant-design@variant-design` |
+| **Reference MCP** | `claude mcp add --transport http variant-library https://variantdesign.xyz/api/mcp` |
 | **Requires** | Node.js 22+ |
 | **Source** | [YuqingNicole/variant-design-skill](https://github.com/YuqingNicole/variant-design-skill) |
 
@@ -1020,7 +1021,7 @@ claude plugin marketplace add accesslint/skills && claude plugin install accessl
 | Make Interfaces Feel Better | Skill | Design | One command |
 | Frontend Design Pro | Skill | Design | Two commands |
 | Bencium UX Designer | Skill | Design | Two commands |
-| Variant Design | Skill | Design | Two commands |
+| Variant Design | Skill + MCP | Design | Two commands, MCP optional |
 | DESIGN.md | Format + CLI | Theming | Copy-paste |
 | Awesome DESIGN.md | Templates | Theming | Copy-paste |
 | Design System Architect | Skill | Theming | Manual copy |
