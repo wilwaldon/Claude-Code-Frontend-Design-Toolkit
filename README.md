@@ -163,6 +163,20 @@ Anthropic's own brand colors and typography as a skill. Limited use by itself, a
 | **Author** | Anthropic |
 | **Source** | [anthropics/skills/.../brand-guidelines](https://github.com/anthropics/skills/tree/main/skills/brand-guidelines) |
 
+### Variant Design
+
+Builds three complete directions (A/B/C) from one brief inside your own project. All three keep the same task, data and functions, and each says what it optimizes and what it gives up. Compare them on one page, edit one section of one direction, then pick.
+
+| | |
+|---|---|
+| **Author** | YuqingNicole |
+| **Install** | `/plugin marketplace add YuqingNicole/variant-design-skill`, then `/plugin install variant-design@variant-design` |
+| **Reference MCP** | `claude mcp add --transport http variant-library https://variantdesign.xyz/api/mcp` |
+| **Requires** | Node.js 22+ |
+| **Source** | [YuqingNicole/variant-design-skill](https://github.com/YuqingNicole/variant-design-skill) |
+
+It takes a snapshot before each edit to a direction. Undo and rollback refuse to run if you have changed the files since. It can also search the [Variant Design reference library](https://variantdesign.xyz) for examples, with a source and check date for each one.
+
 ---
 
 ## Site-Wide Theming & Design Tokens
@@ -1007,6 +1021,7 @@ claude plugin marketplace add accesslint/skills && claude plugin install accessl
 | Make Interfaces Feel Better | Skill | Design | One command |
 | Frontend Design Pro | Skill | Design | Two commands |
 | Bencium UX Designer | Skill | Design | Two commands |
+| Variant Design | Skill + MCP | Design | Two commands, MCP optional |
 | DESIGN.md | Format + CLI | Theming | Copy-paste |
 | Awesome DESIGN.md | Templates | Theming | Copy-paste |
 | Design System Architect | Skill | Theming | Manual copy |
